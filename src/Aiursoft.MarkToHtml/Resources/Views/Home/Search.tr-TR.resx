@@ -39,6 +39,9 @@
   <data name="Edit" xml:space="preserve">
     <value>Düzenle</value>
   </data>
+  <data name="Found {0} document(s) across all folders." xml:space="preserve">
+    <value>Tüm klasörlerde {0} belge bulundu.</value>
+  </data>
   <data name="Go to folder" xml:space="preserve">
     <value>Klasöre git</value>
   </data>
@@ -62,6 +65,9 @@
   </data>
   <data name="Public" xml:space="preserve">
     <value>Herkese açık</value>
+  </data>
+  <data name="Search results for &apos;{0}&apos;" xml:space="preserve">
+    <value>&apos;{0}&apos; için arama sonuçları</value>
   </data>
   <data name="Share" xml:space="preserve">
     <value>Paylaş</value>

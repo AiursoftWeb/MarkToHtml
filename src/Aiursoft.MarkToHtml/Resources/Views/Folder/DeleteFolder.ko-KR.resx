@@ -27,6 +27,9 @@
   <data name="Contents of this folder:" xml:space="preserve">
     <value>이 폴더의 내용:</value>
   </data>
+  <data name="Delete &quot;{0}&quot;?" xml:space="preserve">
+    <value>&quot;{0}&quot;(으)를 삭제하시겠습니까?</value>
+  </data>
   <data name="Delete Folder" xml:space="preserve">
     <value>폴더 삭제</value>
   </data>
@@ -41,6 +44,15 @@
   </data>
   <data name="This folder is empty." xml:space="preserve">
     <value>이 폴더는 비어 있습니다.</value>
+  </data>
+  <data name="{0} document(s)" xml:space="preserve">
+    <value>{0}개 문서</value>
+  </data>
+  <data name="{0} document(s) and {1} subfolder(s) in total" xml:space="preserve">
+    <value>총 {0}개 문서 및 {1}개 하위 폴더</value>
+  </data>
+  <data name="{0} subfolder(s)" xml:space="preserve">
+    <value>{0}개 하위 폴더</value>
   </data>
 
 </root>

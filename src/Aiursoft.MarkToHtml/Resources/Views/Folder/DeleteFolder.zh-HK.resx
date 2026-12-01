@@ -27,6 +27,9 @@
   <data name="Contents of this folder:" xml:space="preserve">
     <value>此資料夾的內容：</value>
   </data>
+  <data name="Delete &quot;{0}&quot;?" xml:space="preserve">
+    <value>刪除「{0}」？</value>
+  </data>
   <data name="Delete Folder" xml:space="preserve">
     <value>刪除資料夾</value>
   </data>
@@ -41,6 +44,15 @@
   </data>
   <data name="This folder is empty." xml:space="preserve">
     <value>此資料夾為空。</value>
+  </data>
+  <data name="{0} document(s)" xml:space="preserve">
+    <value>{0} 份文件</value>
+  </data>
+  <data name="{0} document(s) and {1} subfolder(s) in total" xml:space="preserve">
+    <value>{0} 份文件及 {1} 個子資料夾，總共</value>
+  </data>
+  <data name="{0} subfolder(s)" xml:space="preserve">
+    <value>{0} 個子資料夾</value>
   </data>
 
 </root>

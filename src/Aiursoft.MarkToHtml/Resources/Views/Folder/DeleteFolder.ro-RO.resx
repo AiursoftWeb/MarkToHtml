@@ -27,6 +27,9 @@
   <data name="Contents of this folder:" xml:space="preserve">
     <value>Conținutul acestui folder:</value>
   </data>
+  <data name="Delete &quot;{0}&quot;?" xml:space="preserve">
+    <value>Ștergeți „{0}”?</value>
+  </data>
   <data name="Delete Folder" xml:space="preserve">
     <value>Șterge dosarul</value>
   </data>
@@ -41,6 +44,15 @@
   </data>
   <data name="This folder is empty." xml:space="preserve">
     <value>Acest dosar este gol.</value>
+  </data>
+  <data name="{0} document(s)" xml:space="preserve">
+    <value>{0} document(e)</value>
+  </data>
+  <data name="{0} document(s) and {1} subfolder(s) in total" xml:space="preserve">
+    <value>{0} document(e) și {1} subdosar(e) în total</value>
+  </data>
+  <data name="{0} subfolder(s)" xml:space="preserve">
+    <value>{0} subdirector(e)</value>
   </data>
 
 </root>

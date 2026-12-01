@@ -27,6 +27,9 @@
   <data name="Contents of this folder:" xml:space="preserve">
     <value>เนื้อหาในโฟลเดอร์นี้:</value>
   </data>
+  <data name="Delete &quot;{0}&quot;?" xml:space="preserve">
+    <value>ลบ &quot;{0}&quot; หรือไม่?</value>
+  </data>
   <data name="Delete Folder" xml:space="preserve">
     <value>ลบโฟลเดอร์</value>
   </data>
@@ -41,6 +44,15 @@
   </data>
   <data name="This folder is empty." xml:space="preserve">
     <value>โฟลเดอร์นี้ว่างเปล่า</value>
+  </data>
+  <data name="{0} document(s)" xml:space="preserve">
+    <value>{0} เอกสาร</value>
+  </data>
+  <data name="{0} document(s) and {1} subfolder(s) in total" xml:space="preserve">
+    <value>เอกสาร {0} รายการ และโฟลเดอร์ย่อย {1} รายการ รวมทั้งหมด</value>
+  </data>
+  <data name="{0} subfolder(s)" xml:space="preserve">
+    <value>โฟลเดอร์ย่อย {0} รายการ</value>
   </data>
 
 </root>

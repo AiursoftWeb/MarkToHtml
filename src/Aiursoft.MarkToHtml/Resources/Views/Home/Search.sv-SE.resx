@@ -39,6 +39,9 @@
   <data name="Edit" xml:space="preserve">
     <value>Redigera</value>
   </data>
+  <data name="Found {0} document(s) across all folders." xml:space="preserve">
+    <value>Hittade {0} dokument i alla mappar.</value>
+  </data>
   <data name="Go to folder" xml:space="preserve">
     <value>Gå till mapp</value>
   </data>
@@ -62,6 +65,9 @@
   </data>
   <data name="Public" xml:space="preserve">
     <value>Allmän</value>
+  </data>
+  <data name="Search results for &apos;{0}&apos;" xml:space="preserve">
+    <value>Sökresultat för &apos;{0}&apos;</value>
   </data>
   <data name="Share" xml:space="preserve">
     <value>Dela</value>

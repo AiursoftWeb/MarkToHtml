@@ -27,6 +27,9 @@
   <data name="Contents of this folder:" xml:space="preserve">
     <value>Περιεχόμενα αυτού του φακέλου:</value>
   </data>
+  <data name="Delete &quot;{0}&quot;?" xml:space="preserve">
+    <value>Διαγραφή του «{0}»;</value>
+  </data>
   <data name="Delete Folder" xml:space="preserve">
     <value>Διαγραφή φακέλου</value>
   </data>
@@ -41,6 +44,15 @@
   </data>
   <data name="This folder is empty." xml:space="preserve">
     <value>Αυτός ο φάκελος είναι άδειος.</value>
+  </data>
+  <data name="{0} document(s)" xml:space="preserve">
+    <value>{0} έγγραφο(α)</value>
+  </data>
+  <data name="{0} document(s) and {1} subfolder(s) in total" xml:space="preserve">
+    <value>Σύνολο: {0} έγγραφο/έγγραφα και {1} υποφάκελο/υποφάκελοι</value>
+  </data>
+  <data name="{0} subfolder(s)" xml:space="preserve">
+    <value>{0} υποκατάλογος/υποκατάλογοι</value>
   </data>
 
 </root>

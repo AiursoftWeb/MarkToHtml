@@ -27,6 +27,9 @@
   <data name="Contents of this folder:" xml:space="preserve">
     <value>Содержимое этой папки:</value>
   </data>
+  <data name="Delete &quot;{0}&quot;?" xml:space="preserve">
+    <value>Удалить «{0}»?</value>
+  </data>
   <data name="Delete Folder" xml:space="preserve">
     <value>Удалить папку</value>
   </data>
@@ -41,6 +44,15 @@
   </data>
   <data name="This folder is empty." xml:space="preserve">
     <value>Эта папка пуста.</value>
+  </data>
+  <data name="{0} document(s)" xml:space="preserve">
+    <value>{0} документ(ов)</value>
+  </data>
+  <data name="{0} document(s) and {1} subfolder(s) in total" xml:space="preserve">
+    <value>Всего: {0} документ(ов) и {1} подпапок(и)</value>
+  </data>
+  <data name="{0} subfolder(s)" xml:space="preserve">
+    <value>{0} подпапок</value>
   </data>
 
 </root>

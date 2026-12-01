@@ -75,6 +75,9 @@
   <data name="Orientation" xml:space="preserve">
     <value>แนวกระดาษ</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>หน้า</value>
+  </data>
   <data name="Page 1" xml:space="preserve">
     <value>หน้า 1</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Title Header" xml:space="preserve">
     <value>ส่วนหัวแบบชื่อเรื่อง</value>
+  </data>
+  <data name="of" xml:space="preserve">
+    <value>ของ</value>
   </data>
 
 </root>
