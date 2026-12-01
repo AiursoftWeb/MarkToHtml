@@ -33,6 +33,9 @@
   <data name="Clear" xml:space="preserve">
     <value>Clear</value>
   </data>
+  <data name="Contents of {0}" xml:space="preserve">
+    <value>Contents of {0}</value>
+  </data>
   <data name="Create Folder" xml:space="preserve">
     <value>Create Folder</value>
   </data>

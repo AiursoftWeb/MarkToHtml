@@ -33,6 +33,9 @@
   <data name="Clear" xml:space="preserve">
     <value>साफ़ करें</value>
   </data>
+  <data name="Contents of {0}" xml:space="preserve">
+    <value>{0} की सामग्री</value>
+  </data>
   <data name="Create Folder" xml:space="preserve">
     <value>फ़ोल्डर बनाएं</value>
   </data>

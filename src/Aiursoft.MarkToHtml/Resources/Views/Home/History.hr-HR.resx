@@ -27,6 +27,9 @@
   <data name="All My Documents" xml:space="preserve">
     <value>Svi moji dokumenti</value>
   </data>
+  <data name="Contents of {0}" xml:space="preserve">
+    <value>Sadržaj od {0}</value>
+  </data>
   <data name="Create Folder" xml:space="preserve">
     <value>Izradi mapu</value>
   </data>
