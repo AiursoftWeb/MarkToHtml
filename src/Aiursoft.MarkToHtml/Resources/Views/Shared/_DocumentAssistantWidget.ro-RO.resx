@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>Se analizează întrebarea dumneavoastră…</value>
+  </data>
+  <data name="Analyzing your request with this document…" xml:space="preserve">
+    <value>Se analizează cererea dumneavoastră cu acest document…</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>Aplicat</value>
+  </data>
+  <data name="Applying approved edit…" xml:space="preserve">
+    <value>Se aplică editarea aprobată…</value>
+  </data>
+  <data name="Approve &amp; Apply" xml:space="preserve">
+    <value>Aprobă și aplică</value>
+  </data>
+  <data name="Ask Document Assistant" xml:space="preserve">
+    <value>Interoghează asistentul de documente</value>
+  </data>
+  <data name="Ask a question across your own and shared documents…" xml:space="preserve">
+    <value>Pune o întrebare în documentele tale și cele partajate…</value>
+  </data>
+  <data name="Ask about any doc or describe changes to this document…" xml:space="preserve">
+    <value>Întreabă despre orice document sau descrie modificările aduse acestui document…</value>
+  </data>
+  <data name="Ask about your documents or describe an edit" xml:space="preserve">
+    <value>Întreabă despre documentele tale sau descrie o editare</value>
+  </data>
+  <data name="Ask across your docs or edit this document." xml:space="preserve">
+    <value>Întreabă în documentele tale sau editează acest document.</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Conexiune întreruptă. Se reconectează…</value>
+  </data>
+  <data name="Could not apply" xml:space="preserve">
+    <value>Nu s-a putut aplica</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Curent</value>
+  </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>Asistent pentru documente</value>
+  </data>
+  <data name="Document updated and saved (Ctrl+Z to undo)." xml:space="preserve">
+    <value>Document actualizat și salvat (Ctrl+Z pentru a anula).</value>
+  </data>
+  <data name="Documents Q&amp;A" xml:space="preserve">
+    <value>Întrebări și răspunsuri despre documente</value>
+  </data>
+  <data name="Find related documents I can access" xml:space="preserve">
+    <value>Găsește documente conexe pe care le pot accesa</value>
+  </data>
+  <data name="Find related documents and compare key points" xml:space="preserve">
+    <value>Găsiți documente conexe și comparați punctele cheie</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Se generează…</value>
+  </data>
+  <data name="Hi! Ask me anything across your documents." xml:space="preserve">
+    <value>Salut! Întreabă-mă orice despre documentele tale.</value>
+  </data>
+  <data name="I can answer questions about this document and search across your own and shared documents with clickable citations." xml:space="preserve">
+    <value>Pot răspunde la întrebări despre acest document și pot căuta prin documentele proprii și cele partajate, cu citări pe care le puteți accesa.</value>
+  </data>
+  <data name="I can search your own and shared documents with citations, and propose diff-reviewed edits to the document you are editing." xml:space="preserve">
+    <value>Pot căuta în documentele proprii și partajate, cu citări, și propune modificări verificate prin diferențe (diff) pentru documentul pe care îl editați.</value>
+  </data>
+  <data name="I search strictly across your own and shared documents and attach clickable source references to every answer." xml:space="preserve">
+    <value>Caut strict în documentele proprii și cele partajate și atașez referințe sursă cu linkuri la fiecare răspuns.</value>
+  </data>
+  <data name="List my recent documents and documents shared with me" xml:space="preserve">
+    <value>Listează documentele mele recente și documentele partajate cu mine</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Minimizează asistentul</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Conversație nouă</value>
+  </data>
+  <data name="No direct match" xml:space="preserve">
+    <value>Nicio potrivire directă</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Nicio conversație recentă încă.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>În așteptarea aprobării</value>
+  </data>
+  <data name="Polish the wording and fix any typos in this document" xml:space="preserve">
+    <value>Perfecționează formulările și corectează orice greșeli de tastare din acest document</value>
+  </data>
+  <data name="Proposed Edit" xml:space="preserve">
+    <value>Editare propusă</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Interogare</value>
+  </data>
+  <data name="Read &amp; Edit" xml:space="preserve">
+    <value>Citește și editează</value>
+  </data>
+  <data name="Read-only" xml:space="preserve">
+    <value>Doar citire</value>
+  </data>
+  <data name="Reading matched documents and drafting answer…" xml:space="preserve">
+    <value>Se citesc documentele corespunzătoare și se redactează răspunsul…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Conversații recente</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Respinge</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Respins</value>
+  </data>
+  <data name="Rejecting proposed edit…" xml:space="preserve">
+    <value>Se respinge editarea propusă…</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>Șterge conversația</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Înlocuiește</value>
+  </data>
+  <data name="Review the proposed edit below before applying." xml:space="preserve">
+    <value>Revizuiți modificarea propusă de mai jos înainte de a o aplica.</value>
+  </data>
+  <data name="Review this document and propose clear, focused improvements" xml:space="preserve">
+    <value>Analizați acest document și propuneți îmbunătățiri clare și focalizate</value>
+  </data>
+  <data name="Search activity" xml:space="preserve">
+    <value>Activitate de căutare</value>
+  </data>
+  <data name="Search your own &amp; shared documents" xml:space="preserve">
+    <value>Căutați în documentele proprii și partajate</value>
+  </data>
+  <data name="Searching your documents…" xml:space="preserve">
+    <value>Se caută în documentele dumneavoastră…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Trimite mesajul</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Surse</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Oprește generarea</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Generare oprită.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Se oprește runda curentă…</value>
+  </data>
+  <data name="Summarize the key takeaways of this document" xml:space="preserve">
+    <value>Rezumați punctele esențiale ale acestui document</value>
+  </data>
+  <data name="Summarize what topics are covered in my documents" xml:space="preserve">
+    <value>Rezumați ce subiecte sunt acoperite în documentele mele</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>Cererea nu a putut fi finalizată. Vă rugăm să încercați din nou.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Această conversație a expirat. Începeți o conversație nouă pentru a continua.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Comută lățimea panoului</value>
+  </data>
+  <data name="Up to 10 recent chats" xml:space="preserve">
+    <value>Până la 10 conversații recente</value>
+  </data>
+  <data name="With" xml:space="preserve">
+    <value>Cu</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>turi</value>
+  </data>
+
+</root>
