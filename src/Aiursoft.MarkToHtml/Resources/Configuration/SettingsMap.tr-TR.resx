@@ -42,6 +42,9 @@
   <data name="Anthropic Messages API endpoint for the AI editor assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
     <value>Yapay zeka editör asistanı için Anthropic Messages API uç noktası (örn. https://api.anthropic.com/v1/messages). Devre dışı bırakmak için boş bırakın.</value>
   </data>
+  <data name="Anthropic Messages API endpoint for the AI workspace assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
+    <value>Yapay zekâ çalışma alanı asistanı için Anthropic Messages API uç noktası (ör. https://api.anthropic.com/v1/messages). Devre dışı bırakmak için boş bırakın.</value>
+  </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
     <value>Embedding Endpoint için Bearer token. Yetkilendirme gerektirmediği durumda boş bırakın.
 ```
@@ -411,6 +414,9 @@ Veritabanında (LRU) önbelleğe alınmış en yüksek arama sorgusu embeddings 
   <data name="Model name for the AI editor assistant, e.g. claude-sonnet-5." xml:space="preserve">
     <value>Yapay zeka düzenleyici asistanı için model adı, örn. claude-sonnet-5.</value>
   </data>
+  <data name="Model name for the AI workspace assistant, e.g. claude-sonnet-5." xml:space="preserve">
+    <value>Yapay zekâ çalışma alanı asistanı için model adı, örn. claude-sonnet-5.</value>
+  </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
     <value>Ollama API temel URL, belge ve sorgu embedding&apos;lerini oluşturmak için kullanılır (örn. https://ollama.example.com). /api/embed otomatik olarak eklenir.```
 
@@ -458,6 +464,9 @@ Thus answer:
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
     <value>Yapay zeka düzenleyici asistanı için sistem istemi. Yer tutucu olarak {{documentTitle}} ve {{documentContentLength}} kullanın.</value>
+  </data>
+  <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
+    <value>Yapay zekâ çalışma alanı asistanı için sistem istemi. Yer tutucular olarak {{documentTitle}} ve {{documentContentLength}} kullanın.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Çin ana karasında kullanıcılar için ICP lisans numarası. Gizlemek için boş bırakın.</value>

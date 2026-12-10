@@ -42,6 +42,9 @@
   <data name="Anthropic Messages API endpoint for the AI editor assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
     <value>Điểm cuối Anthropic Messages API cho trợ lý chỉnh sửa AI (ví dụ: https://api.anthropic.com/v1/messages). Để trống để tắt.</value>
   </data>
+  <data name="Anthropic Messages API endpoint for the AI workspace assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
+    <value>Điểm cuối API Messages của Anthropic cho trợ lý không gian làm việc AI (ví dụ: https://api.anthropic.com/v1/messages). Để trống để vô hiệu hóa.</value>
+  </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
     <value>`Bearer token cho Embedding Endpoint. Để trống nếu không cần xác thực.````
 
@@ -415,6 +418,9 @@ Số tối đa các vector truy vấn tìm kiếm được lưu vào bộ nhớ 
   <data name="Model name for the AI editor assistant, e.g. claude-sonnet-5." xml:space="preserve">
     <value>Tên mô hình cho trợ lý biên tập AI, ví dụ: claude-sonnet-5.</value>
   </data>
+  <data name="Model name for the AI workspace assistant, e.g. claude-sonnet-5." xml:space="preserve">
+    <value>Tên mô hình cho trợ lý AI của không gian làm việc, ví dụ: claude-sonnet-5.</value>
+  </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
     <value>Translated word here...
 ```
@@ -512,6 +518,9 @@ URL cơ sở của Ollama API để tạo embeddings cho tài liệu và truy v�
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
     <value>Lời nhắc hệ thống cho trợ lý chỉnh sửa AI. Sử dụng {{documentTitle}} và {{documentContentLength}} làm chỗ giữ chỗ.</value>
+  </data>
+  <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
+    <value>Lệnh hệ thống cho trợ lý không gian làm việc AI. Sử dụng {{documentTitle}} và {{documentContentLength}} làm giá trị thay thế.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Số giấy phép ICP cho người dùng Trung Quốc đại lục. Để trống để ẩn.</value>

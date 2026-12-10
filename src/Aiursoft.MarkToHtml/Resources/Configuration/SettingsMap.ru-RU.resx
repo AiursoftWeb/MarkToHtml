@@ -42,6 +42,9 @@
   <data name="Anthropic Messages API endpoint for the AI editor assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
     <value>Конечная точка Anthropic Messages API для AI-ассистента редактора (например, https://api.anthropic.com/v1/messages). Оставьте пустым, чтобы отключить.</value>
   </data>
+  <data name="Anthropic Messages API endpoint for the AI workspace assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
+    <value>Точка входа API Messages Anthropic для ИИ-ассистента рабочего пространства (напр., https://api.anthropic.com/v1/messages). Оставьте пустым, чтобы отключить.</value>
+  </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
     <value>Bearer token for the Embedding Endpoint. Оставьте пустым, если аутентификация не требуется.
 ```
@@ -456,6 +459,9 @@ Thus final answer.
   <data name="Model name for the AI editor assistant, e.g. claude-sonnet-5." xml:space="preserve">
     <value>Название модели для AI-помощника редактора, например, claude-sonnet-5.</value>
   </data>
+  <data name="Model name for the AI workspace assistant, e.g. claude-sonnet-5." xml:space="preserve">
+    <value>Название модели для ИИ-ассистента рабочего пространства, например claude-sonnet-5.</value>
+  </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
     <value>Базовый URL API Ollama для создания эмбеддингов документов и запросов (например, https://ollama.example.com). /api/embed добавляется автоматически.
 ```
@@ -505,6 +511,9 @@ Now final answer.
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
     <value>Системный промпт для ИИ-ассистента редактора. Используйте {{documentTitle}} и {{documentContentLength}} в качестве заполнителей.</value>
+  </data>
+  <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
+    <value>Системный промпт для ИИ-ассистента рабочего пространства. Используйте {{documentTitle}} и {{documentContentLength}} в качестве подстановочных значений.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Номер лицензии ICP для пользователей из материкового Китая. Оставьте пустым, чтобы скрыть.</value>
