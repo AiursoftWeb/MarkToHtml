@@ -9,6 +9,10 @@
     var isDarkMode = Context.Request.Cookies[ThemeController.ThemeCookieKey] == true.ToString();
     var printLogoUrl = await GlobalSettings.GetLogoUrlAsync();
     var ttsEnabled = !string.IsNullOrWhiteSpace(TtsOptions.Value.ApiToken);
+    var agentEnabled = User.Identity?.IsAuthenticated == true &&
+        AgentController.IsAgentConfigured(
+            await GlobalSettings.GetSettingValueAsync(SettingsMap.AgentApiEndpoint),
+            await GlobalSettings.GetSettingValueAsync(SettingsMap.AgentApiModel));
 }
 
 @if (Model.SavedSuccessfully)
@@ -93,9 +97,12 @@
 
             @if ((User.Identity?.IsAuthenticated ?? false) && Model.IsEditing)
             {
-                <button type="button" id="ai-assistant-button" class="btn btn-sm btn-white text-primary shadow-sm" title="@Localizer["AI Assistant"]">
-                    <i class="align-middle" data-lucide="bot"></i> <span class="d-none d-xxl-inline">@Localizer["AI"]</span>
-                </button>
+                @if (agentEnabled)
+                {
+                    <button type="button" id="ai-assistant-button" class="btn btn-sm btn-white text-primary shadow-sm" title="@Localizer["AI Assistant"]">
+                        <i class="align-middle" data-lucide="bot"></i> <span class="d-none d-xxl-inline">@Localizer["AI"]</span>
+                    </button>
+                }
 
                 <a asp-action="ManageShares" asp-route-id="@Model.DocumentId" class="btn btn-sm btn-white text-dark shadow-sm" target="_blank" title="@Localizer["Share"]">
                     <i class="align-middle" data-lucide="share-2"></i> <span class="d-none d-xxl-inline">@Localizer["Share"]</span>
@@ -169,15 +176,12 @@
     </div>
 </form>
 
-@* AI Assistant chat widget *@
-<partial name="~/Views/Agent/Chat.cshtml" />
-
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
     <link rel="stylesheet" href="~/node_modules/@@fontsource/cascadia-code/index.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/styles/markdown-reader.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/styles/markdown-print.css"  asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/agent-chat.css" asp-append-version="true" />    @if (isDarkMode)
+    @if (isDarkMode)
     {
         <link rel="stylesheet" href="~/node_modules/@@highlightjs/cdn-assets/styles/github-dark.min.css" asp-append-version="true" />
     }
@@ -346,12 +350,14 @@
     @* markdown-it, mermaid, hljs MUST be loaded before Monaco's loader.js,
        because Monaco's AMD loader hijacks global require/define, causing UMD
        modules loaded after it to register via AMD instead of setting window globals. *@
-    <script src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
+    @if (ViewData["MarkdownUiLoaded"] as bool? != true)
+    {
+        <script src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
+    }
     <script src="~/node_modules/mermaid/dist/mermaid.min.js" asp-append-version="true"></script>
     <script src="~/node_modules/@@highlightjs/cdn-assets/highlight.min.js" asp-append-version="true"></script>
     <script src="~/scripts/tts-player.js" asp-append-version="true"></script>
     <script src="~/node_modules/monaco-editor/min/vs/loader.js" asp-append-version="true"></script>
-    <script src="~/js/agent-chat.js" asp-append-version="true"></script>
     <script src="~/scripts/document-editor.js" asp-append-version="true"></script>
     <script id="MathJax-script" defer src="~/node_modules/mathjax/es5/tex-mml-chtml.js" asp-append-version="true"></script>
 }

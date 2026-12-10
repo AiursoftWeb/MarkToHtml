@@ -210,7 +210,10 @@
     <script id="MathJax-script" defer src="~/node_modules/mathjax/es5/tex-mml-chtml.js" asp-append-version="true"></script>
     <script src="~/node_modules/mermaid/dist/mermaid.min.js" asp-append-version="true"></script>
     <script src="~/node_modules/@@highlightjs/cdn-assets/highlight.min.js" asp-append-version="true"></script>
-    <script src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
+    @if (ViewData["MarkdownUiLoaded"] as bool? != true)
+    {
+        <script src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
+    }
     <script src="~/scripts/tts-player.js" asp-append-version="true"></script>
     <script src="~/scripts/public-source-copy.js" asp-append-version="true" defer></script>
     <script>
