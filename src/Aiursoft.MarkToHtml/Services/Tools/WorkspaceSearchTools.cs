@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Globalization;
 using System.Text;
 using Aiursoft.MarkToHtml.Entities;
 using Aiursoft.MarkToHtml.Services.Agent;
@@ -166,7 +167,7 @@ public class WorkspaceSearchTools(
             sb.AppendLine();
             sb.AppendLine($"  DocumentId: {doc.Id}");
             sb.AppendLine($"  Access: {accessLabel}" + (folderName != null ? $" | Folder: {folderName}" : ""));
-            sb.AppendLine($"  UpdatedAt: {doc.UpdatedAt:yyyy-MM-dd HH:mm} UTC");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"  UpdatedAt: {doc.UpdatedAt:yyyy-MM-dd HH:mm} UTC");
             if (!string.IsNullOrWhiteSpace(excerpt))
             {
                 sb.AppendLine($"  Excerpt: {excerpt}");
@@ -255,7 +256,7 @@ public class WorkspaceSearchTools(
             {
                 var title = string.IsNullOrWhiteSpace(d.Title) ? "Untitled Document" : d.Title;
                 var currentMark = d.Id == currentUser.DocumentId ? " (currently open)" : "";
-                sb.AppendLine($"- {title}{currentMark} | DocumentId: {d.Id} | Updated: {d.UpdatedAt:yyyy-MM-dd HH:mm} UTC");
+                sb.AppendLine(CultureInfo.InvariantCulture, $"- {title}{currentMark} | DocumentId: {d.Id} | Updated: {d.UpdatedAt:yyyy-MM-dd HH:mm} UTC");
             }
         }
 
@@ -269,7 +270,7 @@ public class WorkspaceSearchTools(
                 var title = string.IsNullOrWhiteSpace(d.Title) ? "Untitled Document" : d.Title;
                 var accessLabel = DocumentAccessService.GetAccessDisplayLabel(level);
                 var currentMark = d.Id == currentUser.DocumentId ? " (currently open)" : "";
-                sb.AppendLine($"- {title}{currentMark} | DocumentId: {d.Id} | Access: {accessLabel} | Updated: {d.UpdatedAt:yyyy-MM-dd HH:mm} UTC");
+                sb.AppendLine(CultureInfo.InvariantCulture, $"- {title}{currentMark} | DocumentId: {d.Id} | Access: {accessLabel} | Updated: {d.UpdatedAt:yyyy-MM-dd HH:mm} UTC");
             }
         }
 
