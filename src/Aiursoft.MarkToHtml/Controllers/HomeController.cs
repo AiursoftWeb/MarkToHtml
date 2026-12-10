@@ -408,7 +408,7 @@ public class HomeController(
         var rateLimited = false;
 
         // Try vector search first.
-        var ip = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        var ip = SearchRateLimiter.NormalizeIpForRateLimit(HttpContext.Connection.RemoteIpAddress);
 
         if (rateLimiter.TryConsume(ip))
         {

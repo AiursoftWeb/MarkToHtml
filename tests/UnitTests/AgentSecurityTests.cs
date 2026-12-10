@@ -1,5 +1,7 @@
 using System.Collections.Concurrent;
+using System.Net;
 using System.Reflection;
+using Aiursoft.MarkToHtml.Services;
 using System.Security.Claims;
 using System.Text.Json;
 using Aiursoft.MarkToHtml.Controllers;
@@ -277,10 +279,102 @@ public class AgentSecurityTests
             service.RejectAdvice(conversationId, adviceId);
     }
 
-    private static AgentController CreateController(IAgentService agent, UserManager<User> users, string userId)
+    private sealed class FakeClock(DateTimeOffset initial) : TimeProvider
+    {
+        private DateTimeOffset _now = initial;
+        public override DateTimeOffset GetUtcNow() => _now;
+        public void Advance(TimeSpan delta) => _now += delta;
+    }
+
+    [TestMethod]
+    public void AgentRequestLimiter_AllowsTwentyPerFifteenMinutesPerUserAndResetsAfterWindow()
+    {
+        var clock = new FakeClock(new DateTimeOffset(2026, 12, 10, 12, 0, 0, TimeSpan.Zero));
+        var limiter = new AgentRequestLimiter(clock);
+
+        for (var i = 0; i < 20; i++)
+        {
+            var result = limiter.TryAcquire("user-a");
+            Assert.IsTrue(result.Allowed);
+        }
+
+        var blocked = limiter.TryAcquire("user-a");
+        Assert.IsFalse(blocked.Allowed);
+        Assert.IsNotNull(blocked.RetryAfter);
+        Assert.IsTrue(blocked.RetryAfter.Value > TimeSpan.FromMinutes(14));
+
+        // Different user is unaffected.
+        Assert.IsTrue(limiter.TryAcquire("user-b").Allowed);
+
+        // Still blocked at 14 minutes; allowed again after 15 minutes.
+        clock.Advance(TimeSpan.FromMinutes(14));
+        Assert.IsFalse(limiter.TryAcquire("user-a").Allowed);
+
+        clock.Advance(TimeSpan.FromMinutes(1));
+        Assert.IsTrue(limiter.TryAcquire("user-a").Allowed);
+    }
+
+    [TestMethod]
+    public async Task SendMessage_ExceedingTwentyMessagesInFifteenMinutes_Returns429WithRetryAfter()
+    {
+        var clock = new FakeClock(new DateTimeOffset(2026, 12, 10, 12, 0, 0, TimeSpan.Zero));
+        var limiter = new AgentRequestLimiter(clock);
+        var conversation = CreateConversation("owner", AgentState.Completed);
+        var agent = new FakeAgentService(conversation);
+        using var users = CreateUserManager();
+        var controller = CreateController(agent, users, "owner", limiter);
+
+        for (var i = 0; i < 20; i++)
+        {
+            var ok = await controller.SendMessage(new SendMessageRequest
+            {
+                ConversationId = conversation.Id,
+                Message = $"Turn {i}"
+            });
+            Assert.IsInstanceOfType<OkObjectResult>(ok);
+        }
+
+        var limited = await controller.SendMessage(new SendMessageRequest
+        {
+            ConversationId = conversation.Id,
+            Message = "Turn 21"
+        });
+
+        Assert.IsInstanceOfType<ObjectResult>(limited);
+        var objectResult = (ObjectResult)limited;
+        Assert.AreEqual(StatusCodes.Status429TooManyRequests, objectResult.StatusCode);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(controller.Response.Headers.RetryAfter));
+        var payload = JsonSerializer.SerializeToElement(objectResult.Value);
+        Assert.AreEqual("RateLimited", payload.GetProperty("Code").GetString());
+        Assert.IsTrue(payload.GetProperty("RetryAfterSeconds").GetInt32() > 0);
+        Assert.AreEqual(20, agent.ContinueCalls);
+    }
+
+    [TestMethod]
+    public void SearchRateLimiter_NormalizesIpv6ToSlash64AndPreservesIpv4AndLoopback()
+    {
+        Assert.AreEqual("unknown", SearchRateLimiter.NormalizeIpForRateLimit(null));
+        Assert.AreEqual("203.0.113.10", SearchRateLimiter.NormalizeIpForRateLimit(IPAddress.Parse("203.0.113.10")));
+        Assert.AreEqual("203.0.113.10", SearchRateLimiter.NormalizeIpForRateLimit(IPAddress.Parse("::ffff:203.0.113.10")));
+        Assert.AreEqual("::1", SearchRateLimiter.NormalizeIpForRateLimit(IPAddress.IPv6Loopback));
+
+        var key1 = SearchRateLimiter.NormalizeIpForRateLimit(IPAddress.Parse("2001:db8:abcd:12::1"));
+        var key2 = SearchRateLimiter.NormalizeIpForRateLimit(IPAddress.Parse("2001:db8:abcd:12:ffff:eeee:dddd:cccc"));
+        var other = SearchRateLimiter.NormalizeIpForRateLimit(IPAddress.Parse("2001:db8:abcd:13::1"));
+
+        Assert.AreEqual("2001:db8:abcd:12::/64", key1);
+        Assert.AreEqual(key1, key2);
+        Assert.AreNotEqual(key1, other);
+    }
+
+    private static AgentController CreateController(
+        IAgentService agent,
+        UserManager<User> users,
+        string userId,
+        AgentRequestLimiter? limiter = null)
     {
         // Continuation must not need a database or an advice service.
-        return new AgentController(agent, null!, null!, users)
+        return new AgentController(agent, null!, null!, users, limiter ?? new AgentRequestLimiter())
         {
             ControllerContext = new ControllerContext
             {
