@@ -10,7 +10,6 @@ using Newtonsoft.Json;
 
 namespace Aiursoft.MarkToHtml.Controllers;
 
-[LimitPerMin]
 [Authorize]
 public class AgentController(
     IAgentService agentService,
@@ -25,6 +24,7 @@ public class AgentController(
         StatusCode(StatusCodes.Status403Forbidden, new { Error = "Access denied." });
 
     [HttpPost]
+    [LimitPerMin(60)]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SendMessage([FromBody] SendMessageRequest request)
     {
@@ -94,7 +94,7 @@ public class AgentController(
     }
 
     [HttpGet]
-    [LimitPerMin(120)]
+    [LimitPerMin(240)]
     public IActionResult Status(Guid conversationId)
     {
         var conversation = agentService.GetConversation(conversationId);
@@ -203,6 +203,7 @@ public class AgentController(
     }
 
     [HttpGet]
+    [LimitPerMin(120)]
     public IActionResult Conversations()
     {
         var userId = userManager.GetUserId(User)!;
@@ -223,6 +224,7 @@ public class AgentController(
     }
 
     [HttpPost]
+    [LimitPerMin(60)]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ApproveAdvice(Guid conversationId, Guid adviceId)
     {
@@ -274,6 +276,7 @@ public class AgentController(
     }
 
     [HttpPost]
+    [LimitPerMin(60)]
     [ValidateAntiForgeryToken]
     public IActionResult RejectAdvice(Guid conversationId, Guid adviceId)
     {
@@ -288,6 +291,7 @@ public class AgentController(
     }
 
     [HttpPost]
+    [LimitPerMin(60)]
     [ValidateAntiForgeryToken]
     public IActionResult Stop(Guid conversationId)
     {
@@ -302,6 +306,7 @@ public class AgentController(
     }
 
     [HttpPost]
+    [LimitPerMin(60)]
     [ValidateAntiForgeryToken]
     public IActionResult Delete(Guid conversationId)
     {
@@ -316,6 +321,7 @@ public class AgentController(
     }
 
     [HttpPost]
+    [LimitPerMin(60)]
     [ValidateAntiForgeryToken]
     public IActionResult Cancel(Guid conversationId)
     {

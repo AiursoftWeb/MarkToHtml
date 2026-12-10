@@ -50,6 +50,13 @@ public class AdviceService : ISingletonDependency
             .ToList();
     }
 
+    public bool HasUnresolvedForConversation(Guid conversationId)
+    {
+        return _advice.Values.Any(a =>
+            a.ConversationId == conversationId &&
+            a.Status is AdviceStatus.Pending or AdviceStatus.Approved);
+    }
+
     public void UpdateStatus(Guid adviceId, AdviceStatus status)
     {
         if (_advice.TryGetValue(adviceId, out var advice))

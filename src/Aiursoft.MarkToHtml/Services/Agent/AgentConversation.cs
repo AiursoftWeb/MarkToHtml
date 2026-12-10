@@ -43,6 +43,22 @@ public class AgentConversation
     [Newtonsoft.Json.JsonIgnore]
     public object SyncRoot { get; } = new();
 
+    /// <summary>
+    /// Serializes approved advice execution within the same conversation so rapid multi-advice approvals
+    /// never race against the database or clobber each other.
+    /// </summary>
+    [JsonIgnore]
+    [Newtonsoft.Json.JsonIgnore]
+    public SemaphoreSlim AdviceExecutionLock { get; } = new(1, 1);
+
+    /// <summary>
+    /// SHA-256 hashes of prior document snapshots already superseded by an executed server-side edit.
+    /// Used to ignore stale client editor snapshots sent when approving multiple advices back-to-back.
+    /// </summary>
+    [JsonIgnore]
+    [Newtonsoft.Json.JsonIgnore]
+    public HashSet<string> SupersededServerContentHashes { get; } = new(StringComparer.Ordinal);
+
     [JsonIgnore]
     [Newtonsoft.Json.JsonIgnore]
     public CancellationTokenSource? ActiveTurnCts { get; set; }

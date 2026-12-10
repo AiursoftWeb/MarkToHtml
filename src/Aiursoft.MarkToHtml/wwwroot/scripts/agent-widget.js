@@ -746,6 +746,11 @@
                     saveState();
                     return;
                 }
+                if (response.status === 429) {
+                    delay = Math.min(Math.max(delay * 2, 2000), 10000);
+                    schedule(currentGeneration);
+                    return;
+                }
                 if (!response.ok) throw new Error('status');
 
                 const stateData = await response.json();
@@ -765,7 +770,7 @@
 
                 if (stateData.State === 'Thinking') {
                     setBusy(true);
-                    delay = 650;
+                    delay = 1000;
                     schedule(currentGeneration);
                     return;
                 }

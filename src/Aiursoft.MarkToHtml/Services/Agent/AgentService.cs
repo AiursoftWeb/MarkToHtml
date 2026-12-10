@@ -274,6 +274,7 @@ public class AgentService : IAgentService
             lock (conversation.SyncRoot)
             {
                 conversation.PendingAdviceIds.Remove(adviceId);
+                conversation.State = AgentState.Thinking;
                 conversation.LastActivity = DateTime.UtcNow;
                 conversation.Version++;
             }
@@ -314,9 +315,18 @@ public class AgentService : IAgentService
                 });
 
                 var stillPending = _adviceService.GetPendingForConversation(conversationId);
-                conversation.State = stillPending.Count > 0
-                    ? AgentState.AwaitingApproval
-                    : AgentState.Completed;
+                if (stillPending.Count > 0)
+                {
+                    conversation.State = AgentState.AwaitingApproval;
+                }
+                else if (_adviceService.HasUnresolvedForConversation(conversationId))
+                {
+                    conversation.State = AgentState.Thinking;
+                }
+                else
+                {
+                    conversation.State = AgentState.Completed;
+                }
                 conversation.Version++;
             }
         }
@@ -654,12 +664,16 @@ public class AgentService : IAgentService
     {
         if (!_conversations.TryGetValue(conversationId, out var conversation)) return;
 
-        var advice = _adviceService.Get(adviceId);
-        if (advice == null || advice.Status != AdviceStatus.Approved ||
-            advice.ConversationId != conversationId) return;
-
+        bool shouldResumeLoop;
+        await conversation.AdviceExecutionLock.WaitAsync();
         try
         {
+            var advice = _adviceService.Get(adviceId);
+            if (advice == null || advice.Status != AdviceStatus.Approved ||
+                advice.ConversationId != conversationId) return;
+
+            try
+            {
             if (!conversation.CanEditDocument)
             {
                 const string denied = "Permission denied: this conversation is read-only.";
@@ -720,15 +734,32 @@ public class AgentService : IAgentService
                     document = await db.MarkdownDocuments.FindAsync(conversation.DocumentId);
                 }
 
-                // Prefer latest live editor content if supplied by client, then latest DB content, then conversation snapshot.
-                // This prevents overwriting concurrent manual edits in unrelated parts of the document.
-                var liveContent = latestEditorContent
-                    ?? document?.Content
-                    ?? conversation.DocumentContent;
+                // Prefer latest live editor content if supplied by client, EXCEPT when it matches an older
+                // server snapshot that was already superseded by a previously executed edit in this conversation
+                // (e.g., rapid consecutive multi-advice approval before Monaco polls the updated text).
+                var serverContent = document?.Content ?? conversation.DocumentContent;
+                var useClientContent = latestEditorContent != null;
+                if (useClientContent)
+                {
+                    var clientHash = ComputeContentHash(latestEditorContent!);
+                    var serverHash = ComputeContentHash(serverContent);
+                    if (!string.Equals(clientHash, serverHash, StringComparison.Ordinal))
+                    {
+                        lock (conversation.SyncRoot)
+                        {
+                            if (conversation.SupersededServerContentHashes.Contains(clientHash))
+                            {
+                                useClientContent = false;
+                            }
+                        }
+                    }
+                }
+                var liveContent = useClientContent ? latestEditorContent! : serverContent;
 
                 var occurrences = CountOccurrences(liveContent, oldString);
                 if (occurrences == 1)
                 {
+                    var previousHash = ComputeContentHash(liveContent);
                     var index = liveContent.IndexOf(oldString, StringComparison.Ordinal);
                     var updatedContent = liveContent[..index] +
                         newString +
@@ -743,6 +774,7 @@ public class AgentService : IAgentService
 
                     lock (conversation.SyncRoot)
                     {
+                        conversation.SupersededServerContentHashes.Add(previousHash);
                         conversation.DocumentContent = updatedContent;
                         conversation.LastInjectedDocumentHash = ComputeContentHash(updatedContent);
                         conversation.DocumentContentUpdated = true;
@@ -791,44 +823,53 @@ public class AgentService : IAgentService
                 });
 
                 var stillPending = _adviceService.GetPendingForConversation(conversationId);
+                var hasUnresolved = _adviceService.HasUnresolvedForConversation(conversationId);
                 conversation.State = stillPending.Count > 0
                     ? AgentState.AwaitingApproval
                     : AgentState.Thinking;
                 conversation.LastActivity = DateTime.UtcNow;
                 conversation.Version++;
+                shouldResumeLoop = !hasUnresolved;
             }
-
-            if (conversation.State == AgentState.AwaitingApproval)
-                return;
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Advice execution failed for {AdviceId}", adviceId);
-            _adviceService.SetResult(adviceId, null, ex.Message);
-
-            lock (conversation.SyncRoot)
+            }
+            catch (Exception ex)
             {
-                conversation.Messages.Add(new ToolMessagesItem
-                {
-                    Role = "tool",
-                    ToolCallId = advice.ToolCallId,
-                    Content = $"Error executing tool: {ex.Message}"
-                });
+                _logger.LogError(ex, "Advice execution failed for {AdviceId}", adviceId);
+                _adviceService.SetResult(adviceId, null, ex.Message);
 
-                var stillPending = _adviceService.GetPendingForConversation(conversationId);
-                if (stillPending.Count > 0)
+                lock (conversation.SyncRoot)
                 {
-                    conversation.State = AgentState.AwaitingApproval;
+                    conversation.Messages.Add(new ToolMessagesItem
+                    {
+                        Role = "tool",
+                        ToolCallId = advice.ToolCallId,
+                        Content = $"Error executing tool: {ex.Message}"
+                    });
+
+                    var stillPending = _adviceService.GetPendingForConversation(conversationId);
+                    var hasUnresolved = _adviceService.HasUnresolvedForConversation(conversationId);
+                    if (stillPending.Count > 0)
+                    {
+                        conversation.State = AgentState.AwaitingApproval;
+                        conversation.Version++;
+                        return;
+                    }
+
+                    conversation.State = AgentState.Thinking;
                     conversation.Version++;
-                    return;
+                    shouldResumeLoop = !hasUnresolved;
                 }
-
-                conversation.State = AgentState.Thinking;
-                conversation.Version++;
             }
         }
+        finally
+        {
+            conversation.AdviceExecutionLock.Release();
+        }
 
-        await ExecuteReActLoop(sp, conversationId);
+        if (shouldResumeLoop)
+        {
+            await ExecuteReActLoop(sp, conversationId);
+        }
     }
 
     private void RecordAdviceToolOutcome(AgentConversation conversation, Guid conversationId, string? toolCallId, string message)
