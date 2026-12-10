@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>Analiziram vaše pitanje…</value>
+  </data>
+  <data name="Analyzing your request with this document…" xml:space="preserve">
+    <value>Analiziranje vašeg zahtjeva s ovim dokumentom…</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>Primijenjeno</value>
+  </data>
+  <data name="Applying approved edit…" xml:space="preserve">
+    <value>Primjenjujem odobrenu izmjenu…</value>
+  </data>
+  <data name="Approve &amp; Apply" xml:space="preserve">
+    <value>Odobri i primijeni</value>
+  </data>
+  <data name="Ask Document Assistant" xml:space="preserve">
+    <value>Pitaj asistenta za dokumente</value>
+  </data>
+  <data name="Ask a question across your own and shared documents…" xml:space="preserve">
+    <value>Postavite pitanje o svojim i dijeljenim dokumentima…</value>
+  </data>
+  <data name="Ask about any doc or describe changes to this document…" xml:space="preserve">
+    <value>Pitajte o bilo kojem dokumentu ili opišite izmjene u ovom dokumentu…</value>
+  </data>
+  <data name="Ask about your documents or describe an edit" xml:space="preserve">
+    <value>Pitajte o svojim dokumentima ili opišite izmjenu</value>
+  </data>
+  <data name="Ask across your docs or edit this document." xml:space="preserve">
+    <value>Pitajte kroz svoje dokumente ili uredite ovaj dokument.</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Veza je prekinuta. Ponovno povezivanje…</value>
+  </data>
+  <data name="Could not apply" xml:space="preserve">
+    <value>Primjena nije uspjela</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Trenutno</value>
+  </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>Pomoćnik za dokumente</value>
+  </data>
+  <data name="Document updated and saved (Ctrl+Z to undo)." xml:space="preserve">
+    <value>Dokument je ažuriran i spremljen (Ctrl+Z za poništavanje).</value>
+  </data>
+  <data name="Documents Q&amp;A" xml:space="preserve">
+    <value>Pitanja i odgovori o dokumentima</value>
+  </data>
+  <data name="Find related documents I can access" xml:space="preserve">
+    <value>Pronađi srodne dokumente na koje imam pristup</value>
+  </data>
+  <data name="Find related documents and compare key points" xml:space="preserve">
+    <value>Pronađite povezane dokumente i usporedite ključne točke</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Generiranje…</value>
+  </data>
+  <data name="Hi! Ask me anything across your documents." xml:space="preserve">
+    <value>Bok! Postavi mi bilo koje pitanje o svojim dokumentima.</value>
+  </data>
+  <data name="I can answer questions about this document and search across your own and shared documents with clickable citations." xml:space="preserve">
+    <value>Mogu odgovarati na pitanja o ovom dokumentu i pretraživati vaše vlastite i zajedničke dokumente s klikabilnim citatima.</value>
+  </data>
+  <data name="I can search your own and shared documents with citations, and propose diff-reviewed edits to the document you are editing." xml:space="preserve">
+    <value>Mogu pretraživati vaše vlastite i dijeljene dokumente s citatima te predložiti izmjene s pregledom razlika za dokument koji uređujete.</value>
+  </data>
+  <data name="I search strictly across your own and shared documents and attach clickable source references to every answer." xml:space="preserve">
+    <value>Pretražujem isključivo vaše vlastite i podijeljene dokumente i dodajem klikabilne izvorne reference uz svaki odgovor.</value>
+  </data>
+  <data name="List my recent documents and documents shared with me" xml:space="preserve">
+    <value>Prikaži moje nedavne dokumente i dokumente podijeljene sa mnom</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Smanji pomoćnika</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Nova razgovor</value>
+  </data>
+  <data name="No direct match" xml:space="preserve">
+    <value>Nema izravnog odgovora</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Još nema nedavnih razgovora.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>Na čekanju odobrenja</value>
+  </data>
+  <data name="Polish the wording and fix any typos in this document" xml:space="preserve">
+    <value>Uredite izraz i ispravite sva tipfeler u ovom dokumentu</value>
+  </data>
+  <data name="Proposed Edit" xml:space="preserve">
+    <value>Predložena izmjena</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Upit</value>
+  </data>
+  <data name="Read &amp; Edit" xml:space="preserve">
+    <value>Čitanje i uređivanje</value>
+  </data>
+  <data name="Read-only" xml:space="preserve">
+    <value>Samo za čitanje</value>
+  </data>
+  <data name="Reading matched documents and drafting answer…" xml:space="preserve">
+    <value>Čitam odgovarajuće dokumente i sastavljam odgovor…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Nedavne razgovore</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Odbij</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Odbijeno</value>
+  </data>
+  <data name="Rejecting proposed edit…" xml:space="preserve">
+    <value>Odbacivanje predloženog uređivanja…</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>Ukloni razgovor</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Zamijeni</value>
+  </data>
+  <data name="Review the proposed edit below before applying." xml:space="preserve">
+    <value>Pregledajte predložene izmjene isprije primjene.</value>
+  </data>
+  <data name="Review this document and propose clear, focused improvements" xml:space="preserve">
+    <value>Pregledajte ovaj dokument i predložite jasna i fokusirana poboljšanja</value>
+  </data>
+  <data name="Search activity" xml:space="preserve">
+    <value>Aktivnost pretraživanja</value>
+  </data>
+  <data name="Search your own &amp; shared documents" xml:space="preserve">
+    <value>Pretražite vlastite i podijeljene dokumente</value>
+  </data>
+  <data name="Searching your documents…" xml:space="preserve">
+    <value>Pretražujem vaše dokumente…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Pošalji poruku</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Izvori</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Zaustavi generiranje</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Generiranje je zaustavljeno.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Zastavljam trenutni potez…</value>
+  </data>
+  <data name="Summarize the key takeaways of this document" xml:space="preserve">
+    <value>Sažeti ključne zaključke ovog dokumenta</value>
+  </data>
+  <data name="Summarize what topics are covered in my documents" xml:space="preserve">
+    <value>Sažmi teme koje su obrađene u mojim dokumentima</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>Zahtjev nije mogao biti dovršen. Pokušajte ponovno.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Ova razgovor je istekao. Pokrenite novi razgovor da biste nastavili.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Promijeni širinu panela</value>
+  </data>
+  <data name="Up to 10 recent chats" xml:space="preserve">
+    <value>Do 10 nedavnih razgovora</value>
+  </data>
+  <data name="With" xml:space="preserve">
+    <value>S</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>okretaji</value>
+  </data>
+
+</root>

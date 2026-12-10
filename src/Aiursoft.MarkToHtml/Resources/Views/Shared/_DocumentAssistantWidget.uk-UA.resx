@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>Аналіз вашого запитання…</value>
+  </data>
+  <data name="Analyzing your request with this document…" xml:space="preserve">
+    <value>Аналіз вашого запиту з цим документом…</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>Застосовано</value>
+  </data>
+  <data name="Applying approved edit…" xml:space="preserve">
+    <value>Застосування затвердженого редагування…</value>
+  </data>
+  <data name="Approve &amp; Apply" xml:space="preserve">
+    <value>Схвалити та застосувати</value>
+  </data>
+  <data name="Ask Document Assistant" xml:space="preserve">
+    <value>Запитати довідника з документів</value>
+  </data>
+  <data name="Ask a question across your own and shared documents…" xml:space="preserve">
+    <value>Запитайте питання по своїх та спільних документах…</value>
+  </data>
+  <data name="Ask about any doc or describe changes to this document…" xml:space="preserve">
+    <value>Запитайте про будь-який документ або опишіть зміни до цього документа…</value>
+  </data>
+  <data name="Ask about your documents or describe an edit" xml:space="preserve">
+    <value>Запитайте про свої документи або опишіть правку</value>
+  </data>
+  <data name="Ask across your docs or edit this document." xml:space="preserve">
+    <value>Запитайте в своїх документах або відредагуйте цей документ.</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>З&apos;єднання розірвано. Перез&apos;єднання…</value>
+  </data>
+  <data name="Could not apply" xml:space="preserve">
+    <value>Не вдалося застосувати</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Поточний</value>
+  </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>Асистент документів</value>
+  </data>
+  <data name="Document updated and saved (Ctrl+Z to undo)." xml:space="preserve">
+    <value>Документ оновлено та збережено (Ctrl+Z, щоб скасувати).</value>
+  </data>
+  <data name="Documents Q&amp;A" xml:space="preserve">
+    <value>Запитання та відповіді щодо документів</value>
+  </data>
+  <data name="Find related documents I can access" xml:space="preserve">
+    <value>Знайти пов&apos;язані документи, до яких я маю доступ</value>
+  </data>
+  <data name="Find related documents and compare key points" xml:space="preserve">
+    <value>Знайдіть пов&apos;язані документи та порівняйте ключові пункти</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Генерація…</value>
+  </data>
+  <data name="Hi! Ask me anything across your documents." xml:space="preserve">
+    <value>Привіт! Запитайте мене будь-що про ваші документи.</value>
+  </data>
+  <data name="I can answer questions about this document and search across your own and shared documents with clickable citations." xml:space="preserve">
+    <value>Я можу відповідати на запитання щодо цього документа та шукати серед ваших власних і спільних документів з клікованими посиланнями на джерела.</value>
+  </data>
+  <data name="I can search your own and shared documents with citations, and propose diff-reviewed edits to the document you are editing." xml:space="preserve">
+    <value>Я можу шукати у ваших власних та спільних документах з цитуванням і пропонувати редагування з оглядом змін для документа, який ви редагуєте.</value>
+  </data>
+  <data name="I search strictly across your own and shared documents and attach clickable source references to every answer." xml:space="preserve">
+    <value>Я шукаю виключно у ваших власних та спільних документах і додаю клікабельні посилання на джерела до кожної відповіді.</value>
+  </data>
+  <data name="List my recent documents and documents shared with me" xml:space="preserve">
+    <value>Перелічіть мої недавні документи та документи, надіслані мені</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Згорнути асистента</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Нова розмова</value>
+  </data>
+  <data name="No direct match" xml:space="preserve">
+    <value>Прямого збігу немає</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Ще немає недавніх розмов.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>Очікує затвердження</value>
+  </data>
+  <data name="Polish the wording and fix any typos in this document" xml:space="preserve">
+    <value>Виправте формулювання та усуньте всі друкарські помилки в цьому документі</value>
+  </data>
+  <data name="Proposed Edit" xml:space="preserve">
+    <value>Запропоноване редагування</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Запит</value>
+  </data>
+  <data name="Read &amp; Edit" xml:space="preserve">
+    <value>Читання та редагування</value>
+  </data>
+  <data name="Read-only" xml:space="preserve">
+    <value>Тільки для читання</value>
+  </data>
+  <data name="Reading matched documents and drafting answer…" xml:space="preserve">
+    <value>Читання відповідних документів та створення відповіді…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Недавні розмови</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Відхилити</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Відхилено</value>
+  </data>
+  <data name="Rejecting proposed edit…" xml:space="preserve">
+    <value>Відхилення запропонованого редагування…</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>Видалити розмову</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Замінити</value>
+  </data>
+  <data name="Review the proposed edit below before applying." xml:space="preserve">
+    <value>Перегляньте запропоноване редагування нижче перед застосуванням.</value>
+  </data>
+  <data name="Review this document and propose clear, focused improvements" xml:space="preserve">
+    <value>Перегляньте цей документ і запропонуйте чіткі, зосереджені покращення</value>
+  </data>
+  <data name="Search activity" xml:space="preserve">
+    <value>Діяльність пошуку</value>
+  </data>
+  <data name="Search your own &amp; shared documents" xml:space="preserve">
+    <value>Пошук власних та спільних документів</value>
+  </data>
+  <data name="Searching your documents…" xml:space="preserve">
+    <value>Пошук ваших документів…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Надіслати повідомлення</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Джерела</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Зупинити генерацію</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Генерацію зупинено.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Зупинення поточного ходу…</value>
+  </data>
+  <data name="Summarize the key takeaways of this document" xml:space="preserve">
+    <value>Заведіть ключові висновки з цього документа</value>
+  </data>
+  <data name="Summarize what topics are covered in my documents" xml:space="preserve">
+    <value>Узагальніть теми, які розглядаються в моїх документах</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>Запит не було завершено. Спробуйте ще раз.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Ця розмова прострочена. Почніть нову розмову, щоб продовжити.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Перемкнути ширину панелі</value>
+  </data>
+  <data name="Up to 10 recent chats" xml:space="preserve">
+    <value>До 10 останніх чатів</value>
+  </data>
+  <data name="With" xml:space="preserve">
+    <value>З</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>повернень</value>
+  </data>
+
+</root>
