@@ -1,10 +1,12 @@
 using System.Collections.Concurrent;
 using System.Reflection;
+using Aiursoft.MarkToHtml.Controllers;
 using Aiursoft.MarkToHtml.Entities;
 using Aiursoft.MarkToHtml.InMemory;
 using Aiursoft.MarkToHtml.Services;
 using Aiursoft.MarkToHtml.Services.Agent;
 using Aiursoft.MarkToHtml.Services.Tools;
+using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -353,6 +355,94 @@ public class WorkspaceAgentTests
         Assert.AreEqual(AdviceStatus.Failed, advice2.Status);
         StringAssert.Contains(advice2.Error!, "Conflict");
         Assert.AreEqual(conflictingLive, conversation.DocumentContent);
+    }
+
+    [TestMethod]
+    public async Task ExecuteAdvice_RapidMultiAdviceWithStaleClientSnapshot_PreservesBothEditsAndResumesOnce()
+    {
+        using var sp = CreateInMemoryServices($"ws-multi-advice-{Guid.NewGuid()}");
+        var docId = Guid.NewGuid();
+        const string alice = "alice";
+        const string initialContent = "# Deploy Guide\n\nTimeout: 30s\n\nAlerts: email only";
+
+        using (var seedScope = sp.CreateScope())
+        {
+            var db = seedScope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            db.MarkdownDocuments.Add(new MarkdownDocument
+            {
+                Id = docId,
+                Title = "Deploy Guide",
+                Content = initialContent,
+                UserId = alice
+            });
+            await db.SaveChangesAsync();
+        }
+
+        var client = new ScriptedClient(sp.GetRequiredService<IServiceScopeFactory>(), _ => new ClaudeResponse
+        {
+            Content = [ClaudeContentBlock.TextBlock("Both edits applied!")]
+        });
+        var adviceService = new AdviceService();
+        var service = new AgentService(null!, new ToolRegistry(sp), adviceService, client,
+            sp.GetRequiredService<IServiceScopeFactory>(), NullLogger<AgentService>.Instance);
+
+        var conversation = new AgentConversation
+        {
+            UserId = alice,
+            DocumentId = docId,
+            DocumentContent = initialContent,
+            CanEditDocument = true,
+            State = AgentState.AwaitingApproval,
+            Messages =
+            [
+                new ToolMessagesItem { Role = "system", Content = "sys" },
+                new ToolMessagesItem { Role = "user", Content = "Apply both edits" }
+            ]
+        };
+        RegisterConversation(service, conversation);
+
+        var advice1 = adviceService.Create(
+            conversation.Id, "ReplaceText", "Edit Document", "Edit",
+            new Dictionary<string, object?> { ["oldString"] = "Timeout: 30s", ["newString"] = "Timeout: 10s" },
+            "Timeout", "tc-1", documentContentSnapshot: initialContent);
+        var advice2 = adviceService.Create(
+            conversation.Id, "ReplaceText", "Edit Document", "Edit",
+            new Dictionary<string, object?> { ["oldString"] = "Alerts: email only", ["newString"] = "Alerts: AlertCenter" },
+            "Alerts", "tc-2", documentContentSnapshot: initialContent);
+
+        // User rapidly approves BOTH before Monaco polls Advice 1's update, so both requests carry the stale initialContent
+        adviceService.UpdateStatus(advice1.Id, AdviceStatus.Approved);
+        adviceService.UpdateStatus(advice2.Id, AdviceStatus.Approved);
+
+        await Task.WhenAll(
+            RunAdvice(service, sp, conversation.Id, advice1.Id, initialContent),
+            RunAdvice(service, sp, conversation.Id, advice2.Id, initialContent));
+
+        Assert.AreEqual(AdviceStatus.Executed, advice1.Status);
+        Assert.AreEqual(AdviceStatus.Executed, advice2.Status);
+        StringAssert.Contains(conversation.DocumentContent, "Timeout: 10s");
+        StringAssert.Contains(conversation.DocumentContent, "Alerts: AlertCenter");
+        Assert.AreEqual(1, client.Requests.Count, "ReAct loop must resume exactly once after all approved advices settle.");
+
+        using var verifyScope = sp.CreateScope();
+        var verifyDb = verifyScope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        var persisted = await verifyDb.MarkdownDocuments.FindAsync(docId);
+        StringAssert.Contains(persisted!.Content, "Timeout: 10s");
+        StringAssert.Contains(persisted.Content, "Alerts: AlertCenter");
+    }
+
+    [TestMethod]
+    public void AgentController_UsesActionLevelRateLimitsWithoutClassLevelBottleneck()
+    {
+        var controllerType = typeof(AgentController);
+        var classLimit = controllerType.GetCustomAttribute<LimitPerMin>();
+        Assert.IsNull(classLimit, "Class-level [LimitPerMin] bottlenecks high-frequency Status polling.");
+
+        var statusLimitData = controllerType.GetMethod(nameof(AgentController.Status))!
+            .GetCustomAttributesData()
+            .SingleOrDefault(a => a.AttributeType == typeof(LimitPerMin));
+        Assert.IsNotNull(statusLimitData);
+        Assert.IsGreaterThanOrEqualTo(240, (int)statusLimitData.ConstructorArguments[0].Value!);
     }
 
     [TestMethod]
