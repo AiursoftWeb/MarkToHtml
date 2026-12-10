@@ -42,6 +42,9 @@
   <data name="Anthropic Messages API endpoint for the AI editor assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
     <value>نقطة نهاية واجهة برمجة التطبيقات Anthropic Messages لمساعد محرر الذكاء الاصطناعي (مثل https://api.anthropic.com/v1/messages). اتركه فارغًا للإيقاف.</value>
   </data>
+  <data name="Anthropic Messages API endpoint for the AI workspace assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
+    <value>نقطة نهاية واجهة برمجة تطبيقات Anthropic Messages لمساعد مساحة العمل بالذكاء الاصطناعي (مثال: https://api.anthropic.com/v1/messages). اتركه فارغًا لتعطيله.</value>
+  </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
     <value>Bearer token لـ Embedding Endpoint. اتركه فارغًا إذا لم يُطلب المصادقة.
 ```
@@ -308,6 +311,9 @@ Thus final answer.
   <data name="Model name for the AI editor assistant, e.g. claude-sonnet-5." xml:space="preserve">
     <value>اسم النموذج لمساعد محرر الذكاء الاصطناعي، على سبيل المثال claude-sonnet-5.</value>
   </data>
+  <data name="Model name for the AI workspace assistant, e.g. claude-sonnet-5." xml:space="preserve">
+    <value>اسم النموذج المساعد لبيئة العمل بالذكاء الاصطناعي، على سبيل المثال claude-sonnet-5.</value>
+  </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
     <value>عنوان URL الأساسي لـ Ollama API لإنشاء تضمينات الوثائق والاستعلامات (مثل https://ollama.example.com). يُضاف /api/embed تلقائيًا.
 ```
@@ -335,6 +341,9 @@ Make sure not to output any other content.
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
     <value>الرسالة النظامية لمساعد محرر الذكاء الاصطناعي. استخدم {{documentTitle}} و{{documentContentLength}} كعناصر نائبة.</value>
+  </data>
+  <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
+    <value>موجّه النظام لمساعد مساحة عمل الذكاء الاصطناعي. استخدم {{documentTitle}} و {{documentContentLength}} كعناصر بديلة.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>رقم ترخيص ICP للمستخدمين في الصين القارية. اتركه فارغًا لإخفائه.</value>

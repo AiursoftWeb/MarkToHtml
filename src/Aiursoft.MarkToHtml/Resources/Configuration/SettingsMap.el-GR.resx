@@ -42,6 +42,9 @@
   <data name="Anthropic Messages API endpoint for the AI editor assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
     <value>Το τελικό σημείο (endpoint) Anthropic Messages API για τον βοηθό επεξεργασίας AI (π.χ. https://api.anthropic.com/v1/messages). Αφήστε κενό για απενεργοποίηση.</value>
   </data>
+  <data name="Anthropic Messages API endpoint for the AI workspace assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
+    <value>Σημείο σύνδεσης Anthropic Messages API για τον βοηθό AI του χώρου εργασίας (π.χ. https://api.anthropic.com/v1/messages). Αφήστε κενό για απενεργοποίηση.</value>
+  </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
     <value>Συμβολική φράση για το EndPoint Ενσωμάτωσης. Αφήστε κενό εάν δεν απαιτείται πιστοποίηση.</value>
   </data>
@@ -96,6 +99,9 @@
   <data name="Model name for the AI editor assistant, e.g. claude-sonnet-5." xml:space="preserve">
     <value>Όνομα μοντέλου για τον βοηθό επεξεργαστή AI, π.χ. claude-sonnet-5.</value>
   </data>
+  <data name="Model name for the AI workspace assistant, e.g. claude-sonnet-5." xml:space="preserve">
+    <value>Όνομα μοντέλου για τον βοηθό AI του χώρου εργασίας, π.χ. claude-sonnet-5.</value>
+  </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
     <value>Βάση URL της API του Ollama για τη δημιουργία ενσωματώσεων εγγράφων και ερωτημάτων (π.χ. https://ollama.example.com). Το /api/embed προσαρτάται αυτόματα.</value>
   </data>
@@ -110,6 +116,9 @@
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
     <value>Εντολή συστήματος για τον βοηθό επεξεργασίας AI. Χρησιμοποιήστε τα {{documentTitle}} και {{documentContentLength}} ως υποκαταστάτες.</value>
+  </data>
+  <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
+    <value>Συστηματικό μήνυμα για τον βοηθό AI του χώρου εργασίας. Χρησιμοποιήστε τα {{documentTitle}} και {{documentContentLength}} ως υποκαταστάτες.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Ο αριθμός άδειας ICP για χρήστες της Κίνας. Αφήστε κενό για να κρυφτεί.</value>

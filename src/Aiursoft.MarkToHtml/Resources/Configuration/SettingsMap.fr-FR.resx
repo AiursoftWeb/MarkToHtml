@@ -42,6 +42,9 @@
   <data name="Anthropic Messages API endpoint for the AI editor assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
     <value>Point de terminaison de l&apos;API Anthropic Messages pour l&apos;assistant d&apos;édition IA (par ex. https://api.anthropic.com/v1/messages). Laissez vide pour désactiver.</value>
   </data>
+  <data name="Anthropic Messages API endpoint for the AI workspace assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
+    <value>Point de terminaison de l&apos;API Messages d&apos;Anthropic pour l&apos;assistant d&apos;espace de travail IA (ex. : https://api.anthropic.com/v1/messages). Laisser vide pour désactiver.</value>
+  </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
     <value>Bearer token for the Embedding Endpoint. Laisser vide si aucune authentification n&apos;est requise.
 ```
@@ -457,6 +460,9 @@ Thus final.
   <data name="Model name for the AI editor assistant, e.g. claude-sonnet-5." xml:space="preserve">
     <value>Nom du modèle pour l&apos;assistant de rédaction IA, par ex. claude-sonnet-5.</value>
   </data>
+  <data name="Model name for the AI workspace assistant, e.g. claude-sonnet-5." xml:space="preserve">
+    <value>Nom du modèle pour l&apos;assistant IA de l&apos;espace de travail, par ex. claude-sonnet-5.</value>
+  </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
     <value>URL de base de l&apos;Ollama API pour la génération d&apos;embeddings de documents et de requêtes (par ex. https://ollama.example.com). /api/embed est ajouté automatiquement.
 ```
@@ -488,6 +494,9 @@ URL de base de l&apos;Ollama API pour la génération d&apos;embeddings de docum
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
     <value>Invite système pour l&apos;assistant d&apos;édition IA. Utilisez {{documentTitle}} et {{documentContentLength}} comme espaces réservés.</value>
+  </data>
+  <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
+    <value>Invite système pour l&apos;assistant d&apos;espace de travail IA. Utilisez {{documentTitle}} et {{documentContentLength}} comme espaces réservés.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Le numéro de licence ICP pour les utilisateurs du continent chinois. Laissez vide pour masquer.</value>

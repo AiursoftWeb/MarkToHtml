@@ -42,6 +42,9 @@
   <data name="Anthropic Messages API endpoint for the AI editor assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
     <value>AI 編輯器助手的 Anthropic Messages API 端點（例如 https://api.anthropic.com/v1/messages）。留空以停用。</value>
   </data>
+  <data name="Anthropic Messages API endpoint for the AI workspace assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
+    <value>AI 工作區助理的 Anthropic Messages API 端點（例如：https://api.anthropic.com/v1/messages）。留空以停用。</value>
+  </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
     <value>Bearer 令牌用於嵌入端點。若不需要身份驗證，請留空。</value>
   </data>
@@ -96,6 +99,9 @@
   <data name="Model name for the AI editor assistant, e.g. claude-sonnet-5." xml:space="preserve">
     <value>AI 編輯輔助工具的模型名稱，例如 claude-sonnet-5。</value>
   </data>
+  <data name="Model name for the AI workspace assistant, e.g. claude-sonnet-5." xml:space="preserve">
+    <value>AI 工作區助理的模型名稱，例如 claude-sonnet-5。</value>
+  </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
     <value>Ollama API base URL，用於產生文件與查詢向量嵌入（例如 https://ollama.example.com）。/api/embed 會自動附加。</value>
   </data>
@@ -110,6 +116,9 @@
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
     <value>AI 編輯輔助系統提示。請使用 {{documentTitle}} 和 {{documentContentLength}} 作為佔位符。</value>
+  </data>
+  <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
+    <value>AI 工作區助理的系統提示詞。請使用 {{documentTitle}} 和 {{documentContentLength}} 作為佔位符。</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>適用於中國大陸使用者的 ICP 許可證編號。留空以隱藏。</value>

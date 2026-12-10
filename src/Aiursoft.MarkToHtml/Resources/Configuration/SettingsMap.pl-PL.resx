@@ -42,6 +42,9 @@
   <data name="Anthropic Messages API endpoint for the AI editor assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
     <value>Punkt końcowy Anthropic Messages API dla asystenta AI edytora (np. https://api.anthropic.com/v1/messages). Zostaw puste, aby wyłączyć.</value>
   </data>
+  <data name="Anthropic Messages API endpoint for the AI workspace assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
+    <value>Punkt końcowy API Anthropic Messages dla asystenta AI przestrzeni roboczej (np. https://api.anthropic.com/v1/messages). Pozostaw puste, aby wyłączyć.</value>
+  </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
     <value>Token Bearer dla punktu Embedding. Zostaw puste, jeśli uwierzytelnianie nie jest wymagane.
 ```
@@ -342,6 +345,9 @@ Maksymalna liczba zbuforowanych zapytań wyszukiwania (embeddings) przechowywany
   <data name="Model name for the AI editor assistant, e.g. claude-sonnet-5." xml:space="preserve">
     <value>Nazwa modelu dla asystenta edytora AI, np. claude-sonnet-5.</value>
   </data>
+  <data name="Model name for the AI workspace assistant, e.g. claude-sonnet-5." xml:space="preserve">
+    <value>Nazwa modelu dla asystenta AI przestrzeni roboczej, np. claude-sonnet-5.</value>
+  </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
     <value>Ollama API bazowy URL do generowania osadzeń dokumentów i zapytań (np. https://ollama.example.com). /api/embed jest automatycznie dodawany.
 ```
@@ -383,6 +389,9 @@ Ollama API bazowy URL do generowania osadzeń dokumentów i zapytań (np. https:
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
     <value>Systemowy prompt dla asystenta edytora AI. Użyj {{documentTitle}} i {{documentContentLength}} jako zmiennych zastępczych.</value>
+  </data>
+  <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
+    <value>System prompt dla asystenta AI przestrzeni roboczej. Użyj {{documentTitle}} i {{documentContentLength}} jako miejsc zastępczych.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Numer licencji ICP dla użytkowników z Chin. Pozostaw puste, aby ukryć.</value>

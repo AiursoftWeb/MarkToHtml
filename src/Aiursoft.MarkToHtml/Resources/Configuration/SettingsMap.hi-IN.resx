@@ -42,6 +42,9 @@
   <data name="Anthropic Messages API endpoint for the AI editor assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
     <value>AI एडिटर सहायक के लिए Anthropic Messages API एंडपॉइंट (उदा. https://api.anthropic.com/v1/messages)। अक्षम करने के लिए खाली छोड़ें।</value>
   </data>
+  <data name="Anthropic Messages API endpoint for the AI workspace assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
+    <value>AI वर्कस्पेस असिस्टेंट के लिए Anthropic Messages API एंडपॉइंट (उदाहरण के लिए https://api.anthropic.com/v1/messages)। अक्षम करने के लिए खाली छोड़ें।</value>
+  </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
     <value>Embedding Endpoint के लिए Bearer टोकन। यदि कोई प्रमाणीकरण आवश्यक नहीं है, तो इसे खाली छोड़ें।</value>
   </data>
@@ -96,6 +99,9 @@
   <data name="Model name for the AI editor assistant, e.g. claude-sonnet-5." xml:space="preserve">
     <value>AI संपादन सहायक के लिए मॉडल नाम, जैसे कि claude-sonnet-5।</value>
   </data>
+  <data name="Model name for the AI workspace assistant, e.g. claude-sonnet-5." xml:space="preserve">
+    <value>AI वर्कस्पेस सहायक के लिए मॉडल का नाम, उदाहरण के लिए claude-sonnet-5।</value>
+  </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
     <value>दस्तावेज़ और क्वेरी एम्बेडिंग उत्पन्न करने के लिए Ollama API बेस URL (जैसे https://ollama.example.com). /api/embed स्वचालित रूप से जुड़ा जाता है।</value>
   </data>
@@ -110,6 +116,9 @@
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
     <value>AI संपादक सहायक के लिए सिस्टम प्रॉम्प्ट। {{documentTitle}} और {{documentContentLength}} को प्लेसहोल्डर के रूप में उपयोग करें।</value>
+  </data>
+  <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
+    <value>AI वर्कस्पेस सहायक के लिए सिस्टम प्रॉम्प्ट। {{documentTitle}} और {{documentContentLength}} को प्लेसहोल्डर के रूप में उपयोग करें।</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>चीन मुख्यभूमि के उपयोगकर्ताओं के लिए ICP लाइसेंस संख्या। छिपाने के लिए खाली छोड़ दें।</value>

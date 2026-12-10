@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>질문을 분석 중…</value>
+  </data>
+  <data name="Analyzing your request with this document…" xml:space="preserve">
+    <value>이 문서로 요청을 분석하는 중…</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>적용됨</value>
+  </data>
+  <data name="Applying approved edit…" xml:space="preserve">
+    <value>승인된 편집 적용 중…</value>
+  </data>
+  <data name="Approve &amp; Apply" xml:space="preserve">
+    <value>승인 및 적용</value>
+  </data>
+  <data name="Ask Document Assistant" xml:space="preserve">
+    <value>문서 어시스턴트에 문의</value>
+  </data>
+  <data name="Ask a question across your own and shared documents…" xml:space="preserve">
+    <value>개인 문서와 공유 문서에서 질문하기…</value>
+  </data>
+  <data name="Ask about any doc or describe changes to this document…" xml:space="preserve">
+    <value>문서에 대해 질문하거나 이 문서의 변경 사항을 설명하세요…</value>
+  </data>
+  <data name="Ask about your documents or describe an edit" xml:space="preserve">
+    <value>문서에 대해 질문하거나 편집 사항을 설명하세요</value>
+  </data>
+  <data name="Ask across your docs or edit this document." xml:space="preserve">
+    <value>문서 전체를 검색하거나 이 문서를 편집하세요.</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>연결이 끊겼습니다. 다시 연결 중…</value>
+  </data>
+  <data name="Could not apply" xml:space="preserve">
+    <value>적용할 수 없음</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>현재</value>
+  </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>문서 어시스턴트</value>
+  </data>
+  <data name="Document updated and saved (Ctrl+Z to undo)." xml:space="preserve">
+    <value>문서가 업데이트되어 저장되었습니다(Ctrl+Z로 실행 취소).</value>
+  </data>
+  <data name="Documents Q&amp;A" xml:space="preserve">
+    <value>문서 Q&amp;A</value>
+  </data>
+  <data name="Find related documents I can access" xml:space="preserve">
+    <value>접근할 수 있는 관련 문서 찾기</value>
+  </data>
+  <data name="Find related documents and compare key points" xml:space="preserve">
+    <value>관련 문서 검색 및 주요 내용 비교</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>생성 중…</value>
+  </data>
+  <data name="Hi! Ask me anything across your documents." xml:space="preserve">
+    <value>안녕하세요! 문서 전체에서 무엇이든 물어보세요.</value>
+  </data>
+  <data name="I can answer questions about this document and search across your own and shared documents with clickable citations." xml:space="preserve">
+    <value>이 문서에 대한 질문에 답변하고, 클릭 가능한 인용과 함께 본인의 문서 및 공유된 문서를 검색할 수 있습니다.</value>
+  </data>
+  <data name="I can search your own and shared documents with citations, and propose diff-reviewed edits to the document you are editing." xml:space="preserve">
+    <value>인용 정보를 포함하여 개인 및 공유 문서를 검색하고, 편집 중인 문서에 대해 diff 검토를 거친 수정 사항을 제안할 수 있습니다.</value>
+  </data>
+  <data name="I search strictly across your own and shared documents and attach clickable source references to every answer." xml:space="preserve">
+    <value>저는 사용자의 개인 문서와 공유 문서 내에서만 엄격하게 검색하며, 모든 답변에 클릭 가능한 출처 참조를 첨부합니다.</value>
+  </data>
+  <data name="List my recent documents and documents shared with me" xml:space="preserve">
+    <value>최근 문서와 나与他人에게 공유된 문서를 나열해 주세요</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>도움말 최소화</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>새 대화</value>
+  </data>
+  <data name="No direct match" xml:space="preserve">
+    <value>직접적인 일치 항목 없음</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>최근 대화 내역이 없습니다.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>승인 대기 중</value>
+  </data>
+  <data name="Polish the wording and fix any typos in this document" xml:space="preserve">
+    <value>이 문서의 문구를 다듬고 오탈자를 수정하세요</value>
+  </data>
+  <data name="Proposed Edit" xml:space="preserve">
+    <value>수정 제안</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>쿼리</value>
+  </data>
+  <data name="Read &amp; Edit" xml:space="preserve">
+    <value>읽기 및 편집</value>
+  </data>
+  <data name="Read-only" xml:space="preserve">
+    <value>읽기 전용</value>
+  </data>
+  <data name="Reading matched documents and drafting answer…" xml:space="preserve">
+    <value>일치하는 문서 읽기 및 답변 작성 중…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>최근 대화</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>거부</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>거절됨</value>
+  </data>
+  <data name="Rejecting proposed edit…" xml:space="preserve">
+    <value>제안된 편집 거부 중…</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>대화 삭제</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>교체</value>
+  </data>
+  <data name="Review the proposed edit below before applying." xml:space="preserve">
+    <value>적용하기 전에 아래 제안된 편집 내용을 검토하세요.</value>
+  </data>
+  <data name="Review this document and propose clear, focused improvements" xml:space="preserve">
+    <value>이 문서를 검토하고 명확하고 초점이 맞춰진 개선 사항을 제안하세요</value>
+  </data>
+  <data name="Search activity" xml:space="preserve">
+    <value>검색 활동</value>
+  </data>
+  <data name="Search your own &amp; shared documents" xml:space="preserve">
+    <value>내 문서 및 공유 문서 검색</value>
+  </data>
+  <data name="Searching your documents…" xml:space="preserve">
+    <value>문서 검색 중…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>메시지 보내기</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>출처</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>생성 중지</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>생성 중지됨.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>현재 턴을 중지하는 중…</value>
+  </data>
+  <data name="Summarize the key takeaways of this document" xml:space="preserve">
+    <value>이 문서의 핵심 요약을 정리해 주세요</value>
+  </data>
+  <data name="Summarize what topics are covered in my documents" xml:space="preserve">
+    <value>내 문서에 포함된 주제를 요약해 주세요</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>요청을 완료할 수 없습니다. 다시 시도해 주세요.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>이 대화가 만료되었습니다. 계속하려면 새 대화를 시작하세요.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>패널 너비 전환</value>
+  </data>
+  <data name="Up to 10 recent chats" xml:space="preserve">
+    <value>최근 10개까지의 채팅</value>
+  </data>
+  <data name="With" xml:space="preserve">
+    <value>(으)로</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>턴</value>
+  </data>
+
+</root>
