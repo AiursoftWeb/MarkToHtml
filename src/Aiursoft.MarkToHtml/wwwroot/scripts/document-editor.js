@@ -21,20 +21,16 @@
     };
 
     document.addEventListener("DOMContentLoaded", async function () {
-        // ── AI Assistant: always init widget (it renders unconditionally) ──
-        const _tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
-        const _antiForgeryToken = _tokenInput ? _tokenInput.value : '';
-        AgentChat.init(_antiForgeryToken, config.dataset.documentId, null, null);
-
         const aiButton = document.getElementById('ai-assistant-button');
         if (aiButton) {
             aiButton.addEventListener('click', function() {
-                AgentChat.toggleWidget();
+                window.MarkToHtmlAssistant?.toggle();
             });
         }
 
         let markdownEditorInstance;
         let markdownEditorController;
+        let applyingAiEdit = false;
         const markdownEditorElement = document.getElementById('markdown-editor');
         const monacoTheme = config.dataset.darkMode === 'true' ? 'vs-dark' : 'vs';
         let isDirty = false, saving = false, revision = 0;
@@ -48,6 +44,7 @@
             saveStatus.setAttribute('aria-live', state === 'failed' ? 'assertive' : 'polite');
         }
         function markDirty() {
+            if (applyingAiEdit) return;
             revision++;
             isDirty = true;
             if (!saving) showSaveStatus('unsaved');
@@ -302,18 +299,44 @@
             });
         }
 
-        // ── AI Assistant: wire up Monaco-dependent callbacks ──
-        if (typeof AgentChat !== 'undefined' && AgentChat.updateCallbacks) {
-            AgentChat.updateCallbacks(
-            function() { return markdownEditorController.getValue(); },
-            function(content) {
-                markdownEditorController.setValue(content);
-                isDirty = false; // agent already saved to DB
-                updateSaveButtonState();
-                showSaveStatus('saved');
-                void markdownEditorController.refreshPreview();
+        // ── AI Workspace Assistant: register live undoable Monaco bridge ──
+        if (isEditing && markdownEditorController) {
+            const bridge = {
+                documentId: config.dataset.documentId,
+                getContent: function () {
+                    return markdownEditorController.getValue();
+                },
+                applyContent: function (content) {
+                    applyingAiEdit = true;
+                    try {
+                        const model = markdownEditorInstance?.getModel?.();
+                        if (markdownEditorInstance && model) {
+                            markdownEditorInstance.pushUndoStop();
+                            markdownEditorInstance.executeEdits('ai-assistant', [{
+                                range: model.getFullModelRange(),
+                                text: content,
+                                forceMoveMarkers: true
+                            }]);
+                            markdownEditorInstance.pushUndoStop();
+                            markdownEditorElement.value = content;
+                        } else {
+                            markdownEditorController.setValue(content);
+                        }
+                    } finally {
+                        applyingAiEdit = false;
+                    }
+                    isDirty = false; // server already persisted the approved edit
+                    updateSaveButtonState();
+                    showSaveStatus('saved');
+                    void markdownEditorController.refreshPreview();
+                }
+            };
+
+            if (window.MarkToHtmlAssistant?.registerEditor) {
+                window.MarkToHtmlAssistant.registerEditor(bridge);
+            } else {
+                window.__MarkToHtmlPendingEditorBridge = bridge;
             }
-            );
         }
     });
 

@@ -85,6 +85,27 @@ public class AgentSecurityTests
     }
 
     [TestMethod]
+    public async Task SendMessage_ReadOnlyConversation_IgnoresClientSuppliedContent()
+    {
+        var conversation = CreateConversation("owner", AgentState.Completed);
+        conversation.CanEditDocument = false;
+        var originalContent = conversation.DocumentContent;
+        var agent = new FakeAgentService(conversation);
+        using var users = CreateUserManager();
+        var controller = CreateController(agent, users, "owner");
+
+        var result = await controller.SendMessage(new SendMessageRequest
+        {
+            ConversationId = conversation.Id,
+            Message = "Follow-up question",
+            FullDocumentContent = "Spoofed content"
+        });
+
+        Assert.IsInstanceOfType<OkObjectResult>(result);
+        Assert.AreEqual(originalContent, conversation.DocumentContent);
+    }
+
+    [TestMethod]
     [DataRow(true)]
     [DataRow(false)]
     public void Advice_OtherConversation_DoesNotMutateAdviceOrEitherConversation(bool approve)
@@ -303,6 +324,8 @@ public class AgentSecurityTests
         public AgentConversation? GetConversation(Guid conversationId) =>
             conversation?.Id == conversationId ? conversation : null;
 
+        public List<AgentConversationSummary> ListConversations(string userId) => [];
+
         public Guid? ContinueRun(Guid conversationId, string userId, string userMessage)
         {
             ContinueCalls++;
@@ -313,10 +336,18 @@ public class AgentSecurityTests
             return conversationId;
         }
 
-        public Task<Guid> StartRun(string userId, Guid documentId, string documentContent, string? documentTitle,
-            string userMessage) => throw new NotSupportedException();
-        public void ApproveAdvice(Guid conversationId, Guid adviceId) => throw new NotSupportedException();
+        public Task<Guid> StartRun(
+            string userId,
+            Guid documentId,
+            string documentContent,
+            string? documentTitle,
+            string userMessage,
+            bool canEditDocument = true,
+            bool isPublicContextDocument = false) => throw new NotSupportedException();
+        public void ApproveAdvice(Guid conversationId, Guid adviceId, string? latestDocumentContent = null) => throw new NotSupportedException();
         public void RejectAdvice(Guid conversationId, Guid adviceId) => throw new NotSupportedException();
+        public bool StopTurn(Guid conversationId, string userId) => throw new NotSupportedException();
+        public bool DeleteConversation(Guid conversationId, string userId) => throw new NotSupportedException();
         public void CancelRun(Guid conversationId) => throw new NotSupportedException();
         public string GetUpdatedDocumentContent(Guid conversationId) => throw new NotSupportedException();
     }

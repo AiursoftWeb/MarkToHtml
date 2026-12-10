@@ -21,6 +21,12 @@ public class ToolMessagesItem
 
     [JsonProperty("isMeta")]
     public bool IsMeta { get; set; }
+
+    [JsonProperty("citations")]
+    public List<AgentCitation>? Citations { get; set; }
+
+    [JsonProperty("processEvents")]
+    public List<AgentProcessEvent>? ProcessEvents { get; set; }
 }
 
 public class ToolCallData
