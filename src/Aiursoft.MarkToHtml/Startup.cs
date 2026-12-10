@@ -71,6 +71,7 @@ public class Startup : IWebStartup
         services.AddScoped<Services.DocumentVectorSearchService>();
 
         // AI Agent infrastructure
+        services.AddSingleton<Services.Agent.AgentRequestLimiter>();
         services.AddSingleton<Services.Agent.IAgentService, Services.Agent.AgentService>();
 
         // AI: refresh embedding cache from DB into memory (first, so cache is warm)
