@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>Analysing your question…</value>
+  </data>
+  <data name="Analyzing your request with this document…" xml:space="preserve">
+    <value>Analysing your request with this document…</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>Applied</value>
+  </data>
+  <data name="Applying approved edit…" xml:space="preserve">
+    <value>Applying approved edit…</value>
+  </data>
+  <data name="Approve &amp; Apply" xml:space="preserve">
+    <value>Approve &amp; Apply</value>
+  </data>
+  <data name="Ask Document Assistant" xml:space="preserve">
+    <value>Ask Document Assistant</value>
+  </data>
+  <data name="Ask a question across your own and shared documents…" xml:space="preserve">
+    <value>Ask a question across your own and shared documents…</value>
+  </data>
+  <data name="Ask about any doc or describe changes to this document…" xml:space="preserve">
+    <value>Ask about any document or describe changes to this document…</value>
+  </data>
+  <data name="Ask about your documents or describe an edit" xml:space="preserve">
+    <value>Ask about your documents or describe an edit</value>
+  </data>
+  <data name="Ask across your docs or edit this document." xml:space="preserve">
+    <value>Ask across your documents or edit this document.</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Connection interrupted. Reconnecting…</value>
+  </data>
+  <data name="Could not apply" xml:space="preserve">
+    <value>Could not apply</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>Document Assistant</value>
+  </data>
+  <data name="Document updated and saved (Ctrl+Z to undo)." xml:space="preserve">
+    <value>Document updated and saved (Ctrl+Z to undo).</value>
+  </data>
+  <data name="Documents Q&amp;A" xml:space="preserve">
+    <value>Documents Q&amp;A</value>
+  </data>
+  <data name="Find related documents I can access" xml:space="preserve">
+    <value>Find related documents I can access</value>
+  </data>
+  <data name="Find related documents and compare key points" xml:space="preserve">
+    <value>Find related documents and compare key points</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Generating…</value>
+  </data>
+  <data name="Hi! Ask me anything across your documents." xml:space="preserve">
+    <value>Hi! Ask me anything across your documents.</value>
+  </data>
+  <data name="I can answer questions about this document and search across your own and shared documents with clickable citations." xml:space="preserve">
+    <value>I can answer questions about this document and search across your own and shared documents with clickable citations.</value>
+  </data>
+  <data name="I can search your own and shared documents with citations, and propose diff-reviewed edits to the document you are editing." xml:space="preserve">
+    <value>I can search your own and shared documents with citations, and propose diff-reviewed edits to the document you are editing.</value>
+  </data>
+  <data name="I search strictly across your own and shared documents and attach clickable source references to every answer." xml:space="preserve">
+    <value>I search strictly across your own and shared documents and attach clickable source references to every answer.</value>
+  </data>
+  <data name="List my recent documents and documents shared with me" xml:space="preserve">
+    <value>List my recent documents and documents shared with me</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Minimise assistant</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>New conversation</value>
+  </data>
+  <data name="No direct match" xml:space="preserve">
+    <value>No direct match</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>No recent conversations yet.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>Pending approval</value>
+  </data>
+  <data name="Polish the wording and fix any typos in this document" xml:space="preserve">
+    <value>Polish the wording and fix any typos in this document</value>
+  </data>
+  <data name="Proposed Edit" xml:space="preserve">
+    <value>Proposed Edit</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Query</value>
+  </data>
+  <data name="Read &amp; Edit" xml:space="preserve">
+    <value>Read &amp; Edit</value>
+  </data>
+  <data name="Read-only" xml:space="preserve">
+    <value>Read-only</value>
+  </data>
+  <data name="Reading matched documents and drafting answer…" xml:space="preserve">
+    <value>Reading matched documents and drafting answer…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Recent conversations</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="Rejecting proposed edit…" xml:space="preserve">
+    <value>Rejecting proposed edit…</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>Remove conversation</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="Review the proposed edit below before applying." xml:space="preserve">
+    <value>Review the proposed edit below before applying.</value>
+  </data>
+  <data name="Review this document and propose clear, focused improvements" xml:space="preserve">
+    <value>Review this document and propose clear, focused improvements</value>
+  </data>
+  <data name="Search activity" xml:space="preserve">
+    <value>Search activity</value>
+  </data>
+  <data name="Search your own &amp; shared documents" xml:space="preserve">
+    <value>Search your own &amp; shared documents</value>
+  </data>
+  <data name="Searching your documents…" xml:space="preserve">
+    <value>Searching your documents…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Send message</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Stop generating</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Stopped generating.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Stopping the current turn…</value>
+  </data>
+  <data name="Summarize the key takeaways of this document" xml:space="preserve">
+    <value>Summarise the key takeaways of this document</value>
+  </data>
+  <data name="Summarize what topics are covered in my documents" xml:space="preserve">
+    <value>Summarise what topics are covered in my documents</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>The request could not be completed. Please try again.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>This conversation has expired. Start a new conversation to continue.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Toggle panel width</value>
+  </data>
+  <data name="Up to 10 recent chats" xml:space="preserve">
+    <value>Up to 10 recent chats</value>
+  </data>
+  <data name="With" xml:space="preserve">
+    <value>With</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>turns</value>
+  </data>
+
+</root>

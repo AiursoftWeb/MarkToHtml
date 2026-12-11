@@ -14,8 +14,14 @@ internal sealed class AgentToolResultMapper
     internal const string Rejected =
         "REJECTED: User rejected this change. Do NOT retry the same edit. Ask the user what they want instead.";
 
+    internal const string ReadOnlyWriteBlocked =
+        "Error: Editing is not permitted in read-only mode. Only the currently open editable document can be modified.";
+
     private readonly Dictionary<(int Batch, string CallId), Failure> _failures = new();
+    private readonly Dictionary<(int Batch, string CallId), string> _conflicts = new();
     private (int Batch, string CallId, string Name)? _active;
+
+    internal Func<string, bool>? IsReadOnlyBlockedWriteTool { get; init; }
 
     private sealed record Failure(string Code, string Message, string Recovery)
     {
@@ -38,10 +44,27 @@ internal sealed class AgentToolResultMapper
             "Inspect that content before proposing a corrected edit; if persistence cannot be verified, ask the user to check or reload the saved document. Any new write requires approval."));
     }
 
-    internal string GetText(int batch, ToolResult result) =>
-        result.Outcome == ToolOutcome.Failed && _failures.TryGetValue((batch, result.CallId), out var failure)
-            ? failure.Text
-            : GetText(result);
+    internal void RecordWriteConflict(string name, string conflictMessage)
+    {
+        if (_active is not { } active || active.Name != name)
+            throw new InvalidOperationException("Write conflict has no active approved call.");
+        _conflicts[(active.Batch, active.CallId)] = conflictMessage;
+    }
+
+    internal bool TryGetConflictError(int batch, ToolResult result, out string error) =>
+        _conflicts.TryGetValue((batch, result.CallId), out error!);
+
+    internal string GetText(int batch, ToolResult result)
+    {
+        if (result.Outcome == ToolOutcome.Failed)
+        {
+            if (_failures.TryGetValue((batch, result.CallId), out var failure))
+                return failure.Text;
+            if (result.Error == "Tool unavailable." && IsReadOnlyBlockedWriteTool?.Invoke(result.Name) == true)
+                return ReadOnlyWriteBlocked;
+        }
+        return GetText(result);
+    }
 
     internal static string GetText(ToolResult result) => result.Outcome == ToolOutcome.Rejected
         ? Rejected

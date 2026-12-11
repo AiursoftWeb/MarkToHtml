@@ -75,6 +75,9 @@
   <data name="Orientation" xml:space="preserve">
     <value>方向</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>页</value>
+  </data>
   <data name="Page 1" xml:space="preserve">
     <value>第 1 页</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Title Header" xml:space="preserve">
     <value>标题页眉</value>
+  </data>
+  <data name="of" xml:space="preserve">
+    <value>第</value>
   </data>
 
 </root>

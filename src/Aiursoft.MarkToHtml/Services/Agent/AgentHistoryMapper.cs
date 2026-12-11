@@ -73,7 +73,8 @@ internal static class AgentHistoryMapper
     // Returns a fresh independent list, not an update to AgentConversation.Messages.
     // Absolute canonical indices are used BEFORE any UI-only hiding or tool-result expansion.
     internal static List<ToolMessagesItem> ProjectForUi(IReadOnlyList<TranscriptMessage> transcript,
-        IReadOnlyDictionary<int, string?> reasoning, Func<int, ToolResult, string>? toolResultText = null)
+        IReadOnlyDictionary<int, string?> reasoning, Func<int, ToolResult, string>? toolResultText = null,
+        IReadOnlyDictionary<int, (List<AgentCitation> Citations, List<AgentProcessEvent> ProcessEvents)>? assistantMetadata = null)
     {
         ArgumentNullException.ThrowIfNull(transcript);
         ArgumentNullException.ThrowIfNull(reasoning);
@@ -96,10 +97,20 @@ internal static class AgentHistoryMapper
             if (message.Role == TranscriptRole.Assistant && calls.Count == 0 && string.IsNullOrWhiteSpace(text))
                 continue; // Legacy UI behavior only. Canonical history and adapter indices remain unchanged.
             reasoning.TryGetValue(index, out var thought);
+            List<AgentCitation>? citations = null;
+            List<AgentProcessEvent>? processEvents = null;
+            if (message.Role == TranscriptRole.Assistant && assistantMetadata != null &&
+                assistantMetadata.TryGetValue(index, out var meta))
+            {
+                if (meta.Citations.Count > 0) citations = [.. meta.Citations];
+                if (meta.ProcessEvents.Count > 0) processEvents = [.. meta.ProcessEvents];
+            }
             projected.Add(new ToolMessagesItem
             {
                 Role = message.Role.ToString().ToLowerInvariant(), Content = text, IsMeta = message.IsMeta,
                 ReasoningContent = thought,
+                Citations = citations,
+                ProcessEvents = processEvents,
                 ToolCalls = calls.Count == 0 ? null : calls.Select(call => new ToolCallData
                 {
                     Id = call.Id,
@@ -111,10 +122,11 @@ internal static class AgentHistoryMapper
     }
 
     internal static List<ToolMessagesItem> ProjectForUi(OrderedAgentRunResult result,
-        IReadOnlyDictionary<int, string?> reasoning, Func<int, ToolResult, string>? toolResultText = null)
+        IReadOnlyDictionary<int, string?> reasoning, Func<int, ToolResult, string>? toolResultText = null,
+        IReadOnlyDictionary<int, (List<AgentCitation> Citations, List<AgentProcessEvent> ProcessEvents)>? assistantMetadata = null)
     {
         ArgumentNullException.ThrowIfNull(result);
-        var projected = ProjectForUi(result.Transcript, reasoning, toolResultText);
+        var projected = ProjectForUi(result.Transcript, reasoning, toolResultText, assistantMetadata);
         // Prior completed batches are already in Transcript. Only unresolved current-batch
         // resolutions carry results absent from it; CompletedResults also includes prior batches.
         if (result.Checkpoint is { } checkpoint)

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>ご質問を分析しています…</value>
+  </data>
+  <data name="Analyzing your request with this document…" xml:space="preserve">
+    <value>このドキュメントでリクエストを解析中…</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>適用済み</value>
+  </data>
+  <data name="Applying approved edit…" xml:space="preserve">
+    <value>承認された編集を適用中…</value>
+  </data>
+  <data name="Approve &amp; Apply" xml:space="preserve">
+    <value>承認して適用</value>
+  </data>
+  <data name="Ask Document Assistant" xml:space="preserve">
+    <value>ドキュメントアシスタントに質問</value>
+  </data>
+  <data name="Ask a question across your own and shared documents…" xml:space="preserve">
+    <value>自分のドキュメントと共有ドキュメント全体で質問する…</value>
+  </data>
+  <data name="Ask about any doc or describe changes to this document…" xml:space="preserve">
+    <value>任意のドキュメントについて質問したり、このドキュメントの変更を説明してください…</value>
+  </data>
+  <data name="Ask about your documents or describe an edit" xml:space="preserve">
+    <value>ドキュメントについて質問するか、編集内容を説明してください</value>
+  </data>
+  <data name="Ask across your docs or edit this document." xml:space="preserve">
+    <value>ドキュメント全体に質問するか、このドキュメントを編集します。</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>接続が切断されました。再接続中…</value>
+  </data>
+  <data name="Could not apply" xml:space="preserve">
+    <value>適用できませんでした</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>現在の</value>
+  </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>ドキュメントアシスタント</value>
+  </data>
+  <data name="Document updated and saved (Ctrl+Z to undo)." xml:space="preserve">
+    <value>ドキュメントが更新・保存されました（Ctrl+Zで元に戻せます）。</value>
+  </data>
+  <data name="Documents Q&amp;A" xml:space="preserve">
+    <value>ドキュメント Q&amp;A</value>
+  </data>
+  <data name="Find related documents I can access" xml:space="preserve">
+    <value>アクセスできる関連ドキュメントを検索する</value>
+  </data>
+  <data name="Find related documents and compare key points" xml:space="preserve">
+    <value>関連するドキュメントを検索して、重要なポイントを比較します</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>生成中…</value>
+  </data>
+  <data name="Hi! Ask me anything across your documents." xml:space="preserve">
+    <value>こんにちは！ドキュメント全体について何でも聞いてください。</value>
+  </data>
+  <data name="I can answer questions about this document and search across your own and shared documents with clickable citations." xml:space="preserve">
+    <value>このドキュメントに関する質問にお答えし、クリック可能な引用付きで、ご自身のドキュメントと共有ドキュメントを検索できます。</value>
+  </data>
+  <data name="I can search your own and shared documents with citations, and propose diff-reviewed edits to the document you are editing." xml:space="preserve">
+    <value>出典付きであなたのドキュメントや共有ドキュメントを検索し、現在編集中のドキュメントに対して差分レビュー付きの編集を提案できます。</value>
+  </data>
+  <data name="I search strictly across your own and shared documents and attach clickable source references to every answer." xml:space="preserve">
+    <value>ご自身のドキュメントと共有ドキュメントのみを厳密に検索し、すべての回答にクリック可能な出典参照を添付します。</value>
+  </data>
+  <data name="List my recent documents and documents shared with me" xml:space="preserve">
+    <value>最近のドキュメントと共有されているドキュメントを一覧表示してください</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>アシスタントを最小化</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>新しい会話</value>
+  </data>
+  <data name="No direct match" xml:space="preserve">
+    <value>直接一致なし</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>最近の会話はまだありません。</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>承認待ち</value>
+  </data>
+  <data name="Polish the wording and fix any typos in this document" xml:space="preserve">
+    <value>このドキュメントの表現を整え、誤字脱字を修正してください</value>
+  </data>
+  <data name="Proposed Edit" xml:space="preserve">
+    <value>提案された編集</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>クエリ</value>
+  </data>
+  <data name="Read &amp; Edit" xml:space="preserve">
+    <value>閲覧と編集</value>
+  </data>
+  <data name="Read-only" xml:space="preserve">
+    <value>読み取り専用</value>
+  </data>
+  <data name="Reading matched documents and drafting answer…" xml:space="preserve">
+    <value>該当ドキュメントを読み取り、回答を作成中…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>最近の会話</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>拒否</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>却下</value>
+  </data>
+  <data name="Rejecting proposed edit…" xml:space="preserve">
+    <value>提案された編集を拒否中…</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>会話を削除</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>置換</value>
+  </data>
+  <data name="Review the proposed edit below before applying." xml:space="preserve">
+    <value>適用前に、以下の提案された編集内容を確認してください。</value>
+  </data>
+  <data name="Review this document and propose clear, focused improvements" xml:space="preserve">
+    <value>このドキュメントをレビューし、明確で焦点を絞った改善案を提案してください</value>
+  </data>
+  <data name="Search activity" xml:space="preserve">
+    <value>検索アクティビティ</value>
+  </data>
+  <data name="Search your own &amp; shared documents" xml:space="preserve">
+    <value>自分のドキュメントと共有ドキュメントを検索</value>
+  </data>
+  <data name="Searching your documents…" xml:space="preserve">
+    <value>ドキュメントを検索中…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>メッセージを送信</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>ソース</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>生成を停止</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>生成を停止しました。</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>現在のターンを停止中…</value>
+  </data>
+  <data name="Summarize the key takeaways of this document" xml:space="preserve">
+    <value>このドキュメントの重要な要点を要約してください</value>
+  </data>
+  <data name="Summarize what topics are covered in my documents" xml:space="preserve">
+    <value>私のドキュメントで扱われているトピックを要約してください</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>リクエストを完了できませんでした。もう一度お試しください。</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>この会話は期限切れになりました。続行するには、新しい会話を開始してください。</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>パネル幅の切り替え</value>
+  </data>
+  <data name="Up to 10 recent chats" xml:space="preserve">
+    <value>最大10件の最近のチャット</value>
+  </data>
+  <data name="With" xml:space="preserve">
+    <value>に置き換え</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>ターン</value>
+  </data>
+
+</root>

@@ -75,6 +75,9 @@
   <data name="Orientation" xml:space="preserve">
     <value>Orientering</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Side</value>
+  </data>
   <data name="Page 1" xml:space="preserve">
     <value>Side 1</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Title Header" xml:space="preserve">
     <value>Titeloverskrift</value>
+  </data>
+  <data name="of" xml:space="preserve">
+    <value>af</value>
   </data>
 
 </root>

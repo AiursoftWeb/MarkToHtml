@@ -1,0 +1,73 @@
+@using Aiursoft.MarkToHtml.Configuration
+@using Aiursoft.MarkToHtml.Controllers
+@using Aiursoft.MarkToHtml.Models.HomeViewModels
+@using Aiursoft.MarkToHtml.Models.PublicViewModels
+@using Aiursoft.MarkToHtml.Services
+@inject GlobalSettingsService GlobalSettings
+@{
+    // ReSharper disable once Razor.LayoutNotResolved
+    Layout = "~/Layout/UiStackLayout.cshtml";
+
+    var showFloatingAssistant = false;
+    if (User.Identity?.IsAuthenticated == true)
+    {
+        var agentEndpoint = await GlobalSettings.GetSettingValueAsync(SettingsMap.AgentApiEndpoint);
+        var agentModel = await GlobalSettings.GetSettingValueAsync(SettingsMap.AgentApiModel);
+        showFloatingAssistant = AgentController.IsAgentConfigured(agentEndpoint, agentModel);
+    }
+
+    Guid? currentDocId = null;
+    string? currentDocTitle = null;
+    var canEditCurrentDoc = false;
+
+    if (showFloatingAssistant)
+    {
+        ViewData["MarkdownUiLoaded"] = true;
+        switch (ViewContext.ViewData.Model)
+        {
+            case IndexViewModel { IsEditing: true } editModel when editModel.DocumentId != Guid.Empty:
+                currentDocId = editModel.DocumentId;
+                currentDocTitle = string.IsNullOrWhiteSpace(editModel.Title) ? "Untitled Document" : editModel.Title;
+                canEditCurrentDoc = true;
+                break;
+            case PublicDocumentViewModel publicModel when ViewBag.DocumentId is Guid pubId && pubId != Guid.Empty:
+                currentDocId = pubId;
+                currentDocTitle = publicModel.DocumentTitle;
+                canEditCurrentDoc = false;
+                break;
+        }
+    }
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section head {
+    @await RenderSectionAsync("head", required: false)
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section styles {
+    @await RenderSectionAsync("styles", required: false)
+    @if (showFloatingAssistant)
+    {
+        <link rel="stylesheet" href="~/styles/agent-widget.css" asp-append-version="true" />
+    }
+}
+@RenderBody()
+@if (showFloatingAssistant)
+{
+    ViewData["AssistantCurrentDocId"] = currentDocId?.ToString() ?? string.Empty;
+    ViewData["AssistantCurrentDocTitle"] = currentDocTitle ?? string.Empty;
+    ViewData["AssistantCanEditDoc"] = canEditCurrentDoc;
+    <partial name="_DocumentAssistantWidget" />
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    @if (showFloatingAssistant)
+    {
+        @* Load before page scripts so Monaco's AMD loader never hijacks window.AiursoftMarkdownUi *@
+        <script src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
+    }
+    @await RenderSectionAsync("scripts", required: false)
+    @if (showFloatingAssistant)
+    {
+        <script src="~/scripts/agent-widget.js" asp-append-version="true"></script>
+    }
+}

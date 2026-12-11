@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>正在分析您的问题…</value>
+  </data>
+  <data name="Analyzing your request with this document…" xml:space="preserve">
+    <value>正在根据此文档分析您的请求…</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>已应用</value>
+  </data>
+  <data name="Applying approved edit…" xml:space="preserve">
+    <value>正在应用已批准的编辑…</value>
+  </data>
+  <data name="Approve &amp; Apply" xml:space="preserve">
+    <value>批准并应用</value>
+  </data>
+  <data name="Ask Document Assistant" xml:space="preserve">
+    <value>咨询文档助手</value>
+  </data>
+  <data name="Ask a question across your own and shared documents…" xml:space="preserve">
+    <value>在您的个人文档和共享文档中提问…</value>
+  </data>
+  <data name="Ask about any doc or describe changes to this document…" xml:space="preserve">
+    <value>询问任意文档或描述对此文档的更改…</value>
+  </data>
+  <data name="Ask about your documents or describe an edit" xml:space="preserve">
+    <value>询问您的文档或描述编辑内容</value>
+  </data>
+  <data name="Ask across your docs or edit this document." xml:space="preserve">
+    <value>跨文档提问或编辑此文档。</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>连接已中断。正在重新连接…</value>
+  </data>
+  <data name="Could not apply" xml:space="preserve">
+    <value>无法应用</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>当前</value>
+  </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>文档助手</value>
+  </data>
+  <data name="Document updated and saved (Ctrl+Z to undo)." xml:space="preserve">
+    <value>文档已更新并保存（按 Ctrl+Z 撤销）。</value>
+  </data>
+  <data name="Documents Q&amp;A" xml:space="preserve">
+    <value>文档问答</value>
+  </data>
+  <data name="Find related documents I can access" xml:space="preserve">
+    <value>查找我可访问的相关文档</value>
+  </data>
+  <data name="Find related documents and compare key points" xml:space="preserve">
+    <value>查找相关文档并比较关键点</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>正在生成…</value>
+  </data>
+  <data name="Hi! Ask me anything across your documents." xml:space="preserve">
+    <value>你好！关于你的文档，有任何问题都可以问我。</value>
+  </data>
+  <data name="I can answer questions about this document and search across your own and shared documents with clickable citations." xml:space="preserve">
+    <value>我可以回答关于本文档的问题，并在您自己的文档和共享文档中进行搜索，并附带可点击的引用。</value>
+  </data>
+  <data name="I can search your own and shared documents with citations, and propose diff-reviewed edits to the document you are editing." xml:space="preserve">
+    <value>我可以搜索您个人及共享的文档并提供引用，同时为您正在编辑的文档提出可审阅差异的修改建议。</value>
+  </data>
+  <data name="I search strictly across your own and shared documents and attach clickable source references to every answer." xml:space="preserve">
+    <value>我会严格在您的个人文档和共享文档中进行搜索，并为每个回答附上可点击的来源引用。</value>
+  </data>
+  <data name="List my recent documents and documents shared with me" xml:space="preserve">
+    <value>列出我的最近文档和共享给我的文档</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>最小化助手</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>新建对话</value>
+  </data>
+  <data name="No direct match" xml:space="preserve">
+    <value>无直接匹配</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>暂无最近的对话。</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>待批准</value>
+  </data>
+  <data name="Polish the wording and fix any typos in this document" xml:space="preserve">
+    <value>润色本文档的措辞并修正其中的错别字</value>
+  </data>
+  <data name="Proposed Edit" xml:space="preserve">
+    <value>建议的编辑</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>查询</value>
+  </data>
+  <data name="Read &amp; Edit" xml:space="preserve">
+    <value>阅读与编辑</value>
+  </data>
+  <data name="Read-only" xml:space="preserve">
+    <value>只读</value>
+  </data>
+  <data name="Reading matched documents and drafting answer…" xml:space="preserve">
+    <value>正在读取匹配文档并撰写回答…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>最近的对话</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>拒绝</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>已拒绝</value>
+  </data>
+  <data name="Rejecting proposed edit…" xml:space="preserve">
+    <value>正在拒绝建议的编辑…</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>删除对话</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>替换</value>
+  </data>
+  <data name="Review the proposed edit below before applying." xml:space="preserve">
+    <value>应用前请先查看下方建议的编辑内容。</value>
+  </data>
+  <data name="Review this document and propose clear, focused improvements" xml:space="preserve">
+    <value>审阅此文档并提出清晰、有针对性的改进建议</value>
+  </data>
+  <data name="Search activity" xml:space="preserve">
+    <value>搜索活动</value>
+  </data>
+  <data name="Search your own &amp; shared documents" xml:space="preserve">
+    <value>搜索您自己的和共享的文档</value>
+  </data>
+  <data name="Searching your documents…" xml:space="preserve">
+    <value>正在搜索您的文档…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>发送消息</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>来源</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>停止生成</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>已停止生成。</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>正在停止当前轮次…</value>
+  </data>
+  <data name="Summarize the key takeaways of this document" xml:space="preserve">
+    <value>总结本文档的关键要点</value>
+  </data>
+  <data name="Summarize what topics are covered in my documents" xml:space="preserve">
+    <value>总结我的文档涵盖的主题</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>请求无法完成。请重试。</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>此对话已过期。请开始新对话以继续。</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>切换面板宽度</value>
+  </data>
+  <data name="Up to 10 recent chats" xml:space="preserve">
+    <value>最多显示 10 条最近的聊天</value>
+  </data>
+  <data name="With" xml:space="preserve">
+    <value>替换为</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>轮次</value>
+  </data>
+
+</root>

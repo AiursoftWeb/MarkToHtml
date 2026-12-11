@@ -17,14 +17,14 @@ public class SettingsMap
     public const string ContractLogo = "ContractLogo";
     public const string ShowContractHeader = "ShowContractHeader";
 
-    // ── AI: Embedding / Vector Search ──────────────────────────────────────────
+    // ── AI: Embedding / Vector Search ────────────────────────────────────────
     public const string EmbeddingOllamaInstance = "EmbeddingOllamaInstance";
     public const string EmbeddingModel = "EmbeddingModel";
     public const string EmbeddingApiToken = "EmbeddingApiToken";
     public const string EnableEmbeddingBasedSearch = "EnableEmbeddingBasedSearch";
     public const string EmbeddingQueryCacheLimit = "EmbeddingQueryCacheLimit";
 
-    // ── AI: Agent / Editor Assistant ───────────────────────────────────────────
+    // ── AI: Agent / Editor Assistant ─────────────────────────────────────────
     public const string AgentApiEndpoint = "AgentApiEndpoint";
     public const string AgentApiModel = "AgentApiModel";
     public const string AgentApiToken = "AgentApiToken";
@@ -186,7 +186,7 @@ public class SettingsMap
         {
             Key = AgentApiEndpoint,
             Name = Localizer["Agent API Endpoint"],
-            Description = Localizer["Anthropic Messages API endpoint for the AI editor assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable."],
+            Description = Localizer["Anthropic Messages API endpoint for the AI workspace assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable."],
             Type = SettingType.Text,
             DefaultValue = "https://ollama.aiursoft.com/v1/messages"
         },
@@ -194,7 +194,7 @@ public class SettingsMap
         {
             Key = AgentApiModel,
             Name = Localizer["Agent API Model"],
-            Description = Localizer["Model name for the AI editor assistant, e.g. claude-sonnet-5."],
+            Description = Localizer["Model name for the AI workspace assistant, e.g. claude-sonnet-5."],
             Type = SettingType.Text,
             DefaultValue = "aiursoft-instruct:latest"
         },
@@ -210,9 +210,17 @@ public class SettingsMap
         {
             Key = AgentSystemPrompt,
             Name = Localizer["Agent System Prompt"],
-            Description = Localizer["System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders."],
+            Description = Localizer["System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders."],
             Type = SettingType.Text,
-            DefaultValue = "You are an AI editing assistant for a Markdown document editor. Your role is to help the user edit their document based on their feedback.\n\nUse a single line of plain text for your message reply. Do not use markdown format. Do not use ** and other markdown mark servers.\n\n## Guidelines\n1. FIRST read the relevant parts of the document before proposing edits\n2. Understand the user's feedback thoroughly\n3. Each edit should be minimal and focused\n4. Preserve the document's existing style, formatting, and voice\n5. For complex changes, break them into multiple small ReplaceText calls\n6. If the user rejects your edit, do NOT retry - ask what they want differently"
+            DefaultValue =
+                "You are an AI Workspace Assistant for MarkToHtml. You help authenticated users search and understand their own and shared documents, and propose approval-gated edits to the currently open editable document.\n\n" +
+                "## Guidelines\n" +
+                "1. Always reply in the same language as the user's message using clean, structured Markdown.\n" +
+                "2. When asked about other documents or workspace topics, use SearchAccessibleDocuments, ListMyFoldersAndDocuments, and ReadDocument. Cite referenced documents inline using their exact label like [D1], [D2]. Never fabricate document titles, content, or citations.\n" +
+                "3. Only the currently open editable document may be modified via ReplaceText. Never claim to edit other documents or read-only documents.\n" +
+                "4. Before proposing edits, read the relevant lines, keep each ReplaceText minimal and focused, and preserve the document's existing style, formatting, and voice.\n" +
+                "5. Break complex changes into multiple small ReplaceText calls.\n" +
+                "6. If the user rejects an edit, do NOT retry the same edit — ask what they want differently."
         }
     };
 }

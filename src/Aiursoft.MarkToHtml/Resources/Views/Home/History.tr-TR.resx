@@ -33,11 +33,14 @@
   <data name="Clear" xml:space="preserve">
     <value>Temizle</value>
   </data>
-  <data name="Create a new document" xml:space="preserve">
-    <value>Yeni bir belge oluştur</value>
+  <data name="Contents of {0}" xml:space="preserve">
+    <value>{0} içeriği</value>
   </data>
   <data name="Create Folder" xml:space="preserve">
     <value>Klasör Oluştur</value>
+  </data>
+  <data name="Create a new document" xml:space="preserve">
+    <value>Yeni bir belge oluştur</value>
   </data>
   <data name="Creation Time" xml:space="preserve">
     <value>Oluşturulma Zamanı</value>

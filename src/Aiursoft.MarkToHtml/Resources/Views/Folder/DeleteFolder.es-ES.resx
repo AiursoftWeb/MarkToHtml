@@ -27,6 +27,9 @@
   <data name="Contents of this folder:" xml:space="preserve">
     <value>Contenido de esta carpeta:</value>
   </data>
+  <data name="Delete &quot;{0}&quot;?" xml:space="preserve">
+    <value>¿Eliminar &quot;{0}&quot;?</value>
+  </data>
   <data name="Delete Folder" xml:space="preserve">
     <value>Eliminar carpeta</value>
   </data>
@@ -41,6 +44,15 @@
   </data>
   <data name="This folder is empty." xml:space="preserve">
     <value>Esta carpeta está vacía.</value>
+  </data>
+  <data name="{0} document(s)" xml:space="preserve">
+    <value>{0} documento(s)</value>
+  </data>
+  <data name="{0} document(s) and {1} subfolder(s) in total" xml:space="preserve">
+    <value>{0} documento(s) y {1} subcarpeta(s) en total</value>
+  </data>
+  <data name="{0} subfolder(s)" xml:space="preserve">
+    <value>{0} subcarpeta(s)</value>
   </data>
 
 </root>

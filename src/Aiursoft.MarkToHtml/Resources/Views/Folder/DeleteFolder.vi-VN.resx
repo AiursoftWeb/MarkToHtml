@@ -27,6 +27,9 @@
   <data name="Contents of this folder:" xml:space="preserve">
     <value>Nội dung của thư mục này:</value>
   </data>
+  <data name="Delete &quot;{0}&quot;?" xml:space="preserve">
+    <value>Xóa &quot;{0}&quot;?</value>
+  </data>
   <data name="Delete Folder" xml:space="preserve">
     <value>Xóa thư mục</value>
   </data>
@@ -41,6 +44,15 @@
   </data>
   <data name="This folder is empty." xml:space="preserve">
     <value>Thư mục này trống.</value>
+  </data>
+  <data name="{0} document(s)" xml:space="preserve">
+    <value>{0} tài liệu</value>
+  </data>
+  <data name="{0} document(s) and {1} subfolder(s) in total" xml:space="preserve">
+    <value>Tổng cộng {0} tài liệu và {1} thư mục con</value>
+  </data>
+  <data name="{0} subfolder(s)" xml:space="preserve">
+    <value>{0} thư mục con</value>
   </data>
 
 </root>

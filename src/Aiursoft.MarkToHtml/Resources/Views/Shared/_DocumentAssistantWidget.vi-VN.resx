@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>Đang phân tích câu hỏi của bạn…</value>
+  </data>
+  <data name="Analyzing your request with this document…" xml:space="preserve">
+    <value>Đang phân tích yêu cầu của bạn với tài liệu này…</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>Đã áp dụng</value>
+  </data>
+  <data name="Applying approved edit…" xml:space="preserve">
+    <value>Đang áp dụng chỉnh sửa đã phê duyệt…</value>
+  </data>
+  <data name="Approve &amp; Apply" xml:space="preserve">
+    <value>Duyệt &amp; Áp dụng</value>
+  </data>
+  <data name="Ask Document Assistant" xml:space="preserve">
+    <value>Hỏi Trợ lý Tài liệu</value>
+  </data>
+  <data name="Ask a question across your own and shared documents…" xml:space="preserve">
+    <value>Đặt câu hỏi trên các tài liệu của bạn và tài liệu được chia sẻ…</value>
+  </data>
+  <data name="Ask about any doc or describe changes to this document…" xml:space="preserve">
+    <value>Hỏi về bất kỳ tài liệu nào hoặc mô tả các thay đổi đối với tài liệu này…</value>
+  </data>
+  <data name="Ask about your documents or describe an edit" xml:space="preserve">
+    <value>Hỏi về tài liệu của bạn hoặc mô tả một chỉnh sửa</value>
+  </data>
+  <data name="Ask across your docs or edit this document." xml:space="preserve">
+    <value>Hỏi trong tài liệu của bạn hoặc chỉnh sửa tài liệu này.</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Mất kết nối. Đang kết nối lại…</value>
+  </data>
+  <data name="Could not apply" xml:space="preserve">
+    <value>Không thể áp dụng</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Hiện tại</value>
+  </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>Trợ lý Tài liệu</value>
+  </data>
+  <data name="Document updated and saved (Ctrl+Z to undo)." xml:space="preserve">
+    <value>Tài liệu đã được cập nhật và lưu (Ctrl+Z để hoàn tác).</value>
+  </data>
+  <data name="Documents Q&amp;A" xml:space="preserve">
+    <value>Hỏi đáp tài liệu</value>
+  </data>
+  <data name="Find related documents I can access" xml:space="preserve">
+    <value>Tìm tài liệu liên quan mà tôi có thể truy cập</value>
+  </data>
+  <data name="Find related documents and compare key points" xml:space="preserve">
+    <value>Tìm tài liệu liên quan và so sánh các điểm chính</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Đang tạo…</value>
+  </data>
+  <data name="Hi! Ask me anything across your documents." xml:space="preserve">
+    <value>Xin chào! Hãy hỏi tôi bất cứ điều gì trong các tài liệu của bạn.</value>
+  </data>
+  <data name="I can answer questions about this document and search across your own and shared documents with clickable citations." xml:space="preserve">
+    <value>Tôi có thể trả lời các câu hỏi về tài liệu này và tìm kiếm trong các tài liệu của riêng bạn cũng như tài liệu được chia sẻ với trích dẫn có thể nhấp.</value>
+  </data>
+  <data name="I can search your own and shared documents with citations, and propose diff-reviewed edits to the document you are editing." xml:space="preserve">
+    <value>Tôi có thể tìm kiếm tài liệu của riêng bạn và tài liệu được chia sẻ kèm trích dẫn, đồng thời đề xuất các chỉnh sửa được xem xét theo dạng so sánh (diff) cho tài liệu bạn đang chỉnh sửa.</value>
+  </data>
+  <data name="I search strictly across your own and shared documents and attach clickable source references to every answer." xml:space="preserve">
+    <value>Tôi chỉ tìm kiếm trong các tài liệu của riêng bạn và tài liệu được chia sẻ, đồng thời đính kèm các tham chiếu nguồn có thể nhấp vào cho mỗi câu trả lời.</value>
+  </data>
+  <data name="List my recent documents and documents shared with me" xml:space="preserve">
+    <value>Liệt kê tài liệu gần đây của tôi và các tài liệu được chia sẻ với tôi</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Thu gọn trợ lý</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Cuộc trò chuyện mới</value>
+  </data>
+  <data name="No direct match" xml:space="preserve">
+    <value>Không có kết quả khớp trực tiếp</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Chưa có cuộc trò chuyện gần đây nào.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>Chờ phê duyệt</value>
+  </data>
+  <data name="Polish the wording and fix any typos in this document" xml:space="preserve">
+    <value>Mài giũa cách diễn đạt và sửa các lỗi chính tả trong tài liệu này</value>
+  </data>
+  <data name="Proposed Edit" xml:space="preserve">
+    <value>Chỉnh sửa đề xuất</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Truy vấn</value>
+  </data>
+  <data name="Read &amp; Edit" xml:space="preserve">
+    <value>Đọc &amp; Chỉnh sửa</value>
+  </data>
+  <data name="Read-only" xml:space="preserve">
+    <value>Chỉ đọc</value>
+  </data>
+  <data name="Reading matched documents and drafting answer…" xml:space="preserve">
+    <value>Đang đọc các tài liệu khớp và soạn câu trả lời…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Các cuộc trò chuyện gần đây</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Từ chối</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Đã từ chối</value>
+  </data>
+  <data name="Rejecting proposed edit…" xml:space="preserve">
+    <value>Đang từ chối chỉnh sửa đề xuất…</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>Xoá cuộc trò chuyện</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Thay thế</value>
+  </data>
+  <data name="Review the proposed edit below before applying." xml:space="preserve">
+    <value>Xem xét chỉnh sửa đề xuất bên dưới trước khi áp dụng.</value>
+  </data>
+  <data name="Review this document and propose clear, focused improvements" xml:space="preserve">
+    <value>Xem xét tài liệu này và đề xuất các cải tiến rõ ràng, tập trung</value>
+  </data>
+  <data name="Search activity" xml:space="preserve">
+    <value>Hoạt động tìm kiếm</value>
+  </data>
+  <data name="Search your own &amp; shared documents" xml:space="preserve">
+    <value>Tìm kiếm tài liệu của bạn và tài liệu được chia sẻ</value>
+  </data>
+  <data name="Searching your documents…" xml:space="preserve">
+    <value>Đang tìm kiếm tài liệu của bạn…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Gửi tin nhắn</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Nguồn</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Dừng tạo</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Đã dừng tạo.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Đang dừng lượt hiện tại…</value>
+  </data>
+  <data name="Summarize the key takeaways of this document" xml:space="preserve">
+    <value>Tóm tắt các ý chính của tài liệu này</value>
+  </data>
+  <data name="Summarize what topics are covered in my documents" xml:space="preserve">
+    <value>Tóm tắt các chủ đề được đề cập trong tài liệu của tôi</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>Yêu cầu không thể hoàn tất. Vui lòng thử lại.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Cuộc trò chuyện này đã hết hạn. Hãy bắt đầu một cuộc trò chuyện mới để tiếp tục.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Chuyển đổi độ rộng bảng điều khiển</value>
+  </data>
+  <data name="Up to 10 recent chats" xml:space="preserve">
+    <value>Tối đa 10 cuộc trò chuyện gần đây</value>
+  </data>
+  <data name="With" xml:space="preserve">
+    <value>Với</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>vòng</value>
+  </data>
+
+</root>

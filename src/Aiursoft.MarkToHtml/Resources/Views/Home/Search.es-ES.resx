@@ -18,11 +18,11 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
-    <value>Acciones</value>
-  </data>
-  <data name="AI-powered search (Vector Database)" xml:space="preserve">
+      <data name="AI-powered search (Vector Database)" xml:space="preserve">
     <value>Búsqueda impulsada por IA (Base de datos vectorial)</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Acciones</value>
   </data>
   <data name="Back to My Documents" xml:space="preserve">
     <value>Volver a mis documentos</value>
@@ -38,6 +38,9 @@
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Editar</value>
+  </data>
+  <data name="Found {0} document(s) across all folders." xml:space="preserve">
+    <value>Se han encontrado {0} documento(s) en todas las carpetas.</value>
   </data>
   <data name="Go to folder" xml:space="preserve">
     <value>Ir a la carpeta</value>
@@ -62,6 +65,9 @@
   </data>
   <data name="Public" xml:space="preserve">
     <value>Público</value>
+  </data>
+  <data name="Search results for &apos;{0}&apos;" xml:space="preserve">
+    <value>Resultados de búsqueda para &apos;{0}&apos;</value>
   </data>
   <data name="Share" xml:space="preserve">
     <value>Compartir</value>

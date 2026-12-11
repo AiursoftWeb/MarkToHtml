@@ -119,7 +119,12 @@ internal sealed class AdviceCheckpointMapper(Guid conversationId, AdviceService 
                     advice.Error = null;
                 }
                 else if (result.Outcome == ToolOutcome.Succeeded)
-                    adviceService.SetResult(advice.Id, AgentToolResultMapper.GetText(result), null);
+                {
+                    if (feedback != null && feedback.TryGetConflictError(key.Batch, result, out var conflictError))
+                        adviceService.SetResult(advice.Id, null, conflictError);
+                    else
+                        adviceService.SetResult(advice.Id, AgentToolResultMapper.GetText(result), null);
+                }
                 else if (result.Outcome == ToolOutcome.Failed)
                 {
                     var text = feedback?.GetText(key.Batch, result) ?? AgentToolResultMapper.GetText(result);

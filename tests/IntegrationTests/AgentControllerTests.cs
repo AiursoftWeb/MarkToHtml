@@ -1,5 +1,8 @@
 using System.Net;
+using System.Text.Json;
+using Aiursoft.MarkToHtml.Entities;
 using Aiursoft.MarkToHtml.Models.AgentViewModels;
+using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.MarkToHtml.Tests.IntegrationTests;
 
@@ -15,46 +18,74 @@ public class AgentControllerTests : TestBase
         return match.Success ? match.Groups[1].Value : string.Empty;
     }
 
-    private Task<HttpResponseMessage> PostJsonWithResponseAsync(string url, object data)
+    private async Task<HttpResponseMessage> PostJsonWithResponseAsync(string url, object data, string csrfUrl = "/")
     {
-        return GetCsrfToken().ContinueWith(async t =>
-        {
-            var token = t.Result;
-            var request = new HttpRequestMessage(HttpMethod.Post, url);
-            request.Headers.Add("RequestVerificationToken", token);
-            request.Content = JsonContent.Create(data);
-            return await Http.SendAsync(request);
-        }).Unwrap();
+        var token = await GetCsrfToken(csrfUrl);
+        var request = new HttpRequestMessage(HttpMethod.Post, url);
+        request.Headers.Add("RequestVerificationToken", token);
+        request.Content = JsonContent.Create(data);
+        return await Http.SendAsync(request);
     }
 
     [TestMethod]
-    public async Task TestAnonymousAccessRejected()
+    public async Task TestAnonymousAccessRejectedAndNoWidgetMarkup()
     {
+        // Anonymous home page must NOT render the floating AI assistant widget
+        var homeResponse = await Http.GetAsync("/");
+        homeResponse.EnsureSuccessStatusCode();
+        var homeHtml = await homeResponse.Content.ReadAsStringAsync();
+        Assert.IsFalse(homeHtml.Contains("doc-assistant-widget"),
+            "Anonymous users must not see the floating AI assistant widget.");
+        Assert.IsFalse(homeHtml.Contains("agent-widget.js"),
+            "Anonymous users must not load agent-widget.js.");
+
         // Anonymous user should NOT be able to access agent endpoints
         var response = await PostJsonWithResponseAsync("/Agent/SendMessage", new SendMessageRequest
         {
-            DocumentId = Guid.NewGuid(),
+            DocumentId = Guid.Empty,
             Message = "Hello"
         });
-        // Should redirect to login (302) or return 401
         Assert.IsTrue(
             response.StatusCode is HttpStatusCode.Redirect or HttpStatusCode.Unauthorized,
             $"Expected redirect/unauthorized but got {response.StatusCode}");
+
+        var listResponse = await Http.GetAsync("/Agent/Conversations");
+        Assert.IsTrue(
+            listResponse.StatusCode is HttpStatusCode.Redirect or HttpStatusCode.Unauthorized,
+            $"Expected redirect/unauthorized for /Agent/Conversations but got {listResponse.StatusCode}");
     }
 
     [TestMethod]
-    public async Task TestSendMessageRequiresDocument()
+    public async Task TestSendMessageWithoutDocumentStartsWorkspaceReadOnlyConversation()
     {
         await RegisterAndLoginAsync();
 
         var response = await PostJsonWithResponseAsync("/Agent/SendMessage", new SendMessageRequest
         {
             DocumentId = Guid.Empty,
-            Message = "Hello"
+            Message = "Which documents do I have?"
         });
-        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
-        var body = await response.Content.ReadAsStringAsync();
-        StringAssert.Contains(body, "Document ID is required");
+        response.EnsureSuccessStatusCode();
+        var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+        var conversationId = json.GetProperty("ConversationId").GetGuid();
+        Assert.AreNotEqual(Guid.Empty, conversationId);
+        Assert.IsFalse(json.GetProperty("CanEditDocument").GetBoolean());
+
+        // Conversations endpoint should list the newly created conversation
+        var listResponse = await Http.GetAsync("/Agent/Conversations");
+        listResponse.EnsureSuccessStatusCode();
+        var listBody = await listResponse.Content.ReadAsStringAsync();
+        StringAssert.Contains(listBody, conversationId.ToString());
+
+        // Delete endpoint should remove it cleanly
+        var token = await GetCsrfToken();
+        var delReq = new HttpRequestMessage(HttpMethod.Post, $"/Agent/Delete?conversationId={conversationId}");
+        delReq.Headers.Add("RequestVerificationToken", token);
+        var delResp = await Http.SendAsync(delReq);
+        delResp.EnsureSuccessStatusCode();
+
+        var statusAfterDelete = await Http.GetAsync($"/Agent/Status?conversationId={conversationId}");
+        Assert.AreEqual(HttpStatusCode.NotFound, statusAfterDelete.StatusCode);
     }
 
     [TestMethod]
@@ -68,6 +99,85 @@ public class AgentControllerTests : TestBase
             Message = "Test change request"
         });
         Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task TestSendMessagePermissionBoundariesForPrivateSharedAndEditableDocs()
+    {
+        var (ownerEmail, _) = await RegisterAndLoginAsync();
+
+        // Seed three documents owned by User A: private, shared-readonly, shared-editable
+        Guid privateDocId;
+        Guid sharedReadOnlyId;
+        Guid sharedEditableId;
+        string ownerId;
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var owner = await db.Users.FirstAsync(u => u.Email == ownerEmail);
+            ownerId = owner.Id;
+
+            var privateDoc = new MarkdownDocument { Id = Guid.NewGuid(), Title = "Owner Private", Content = "Secret", UserId = ownerId };
+            var roDoc = new MarkdownDocument { Id = Guid.NewGuid(), Title = "Shared RO", Content = "Read only content", UserId = ownerId };
+            var editDoc = new MarkdownDocument { Id = Guid.NewGuid(), Title = "Shared Edit", Content = "Editable content", UserId = ownerId };
+            db.MarkdownDocuments.AddRange(privateDoc, roDoc, editDoc);
+            await db.SaveChangesAsync();
+            privateDocId = privateDoc.Id;
+            sharedReadOnlyId = roDoc.Id;
+            sharedEditableId = editDoc.Id;
+        }
+
+        // Log out owner and register User B
+        await PostForm("/Account/LogOff", new Dictionary<string, string>(), tokenUrl: "/Manage/Index");
+        var (otherEmail, _) = await RegisterAndLoginAsync();
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var other = await db.Users.FirstAsync(u => u.Email == otherEmail);
+            db.DocumentShares.AddRange(
+                new DocumentShare { DocumentId = sharedReadOnlyId, SharedWithUserId = other.Id, Permission = SharePermission.ReadOnly },
+                new DocumentShare { DocumentId = sharedEditableId, SharedWithUserId = other.Id, Permission = SharePermission.Editable });
+            await db.SaveChangesAsync();
+        }
+
+        // 1. User B CANNOT open an agent conversation on User A's private doc
+        var privateResp = await PostJsonWithResponseAsync("/Agent/SendMessage", new SendMessageRequest
+        {
+            DocumentId = privateDocId,
+            Message = "Read this secret doc"
+        });
+        Assert.AreEqual(HttpStatusCode.Forbidden, privateResp.StatusCode);
+
+        // 2. User B CAN open a read-only conversation on shared ReadOnly doc, with CanEditDocument = false
+        var roResp = await PostJsonWithResponseAsync("/Agent/SendMessage", new SendMessageRequest
+        {
+            DocumentId = sharedReadOnlyId,
+            Message = "Summarize this shared doc"
+        });
+        roResp.EnsureSuccessStatusCode();
+        var roJson = JsonDocument.Parse(await roResp.Content.ReadAsStringAsync()).RootElement;
+        var roConvId = roJson.GetProperty("ConversationId").GetGuid();
+        Assert.IsFalse(roJson.GetProperty("CanEditDocument").GetBoolean());
+
+        // Approving advice on a read-only conversation must be forbidden
+        var token = await GetCsrfToken();
+        var approveRoReq = new HttpRequestMessage(HttpMethod.Post,
+            $"/Agent/ApproveAdvice?conversationId={roConvId}&adviceId={Guid.NewGuid()}");
+        approveRoReq.Headers.Add("RequestVerificationToken", token);
+        var approveRoResp = await Http.SendAsync(approveRoReq);
+        Assert.AreEqual(HttpStatusCode.Forbidden, approveRoResp.StatusCode);
+
+        // 3. User B CAN open an editable conversation on shared Editable doc, with CanEditDocument = true
+        var editResp = await PostJsonWithResponseAsync("/Agent/SendMessage", new SendMessageRequest
+        {
+            DocumentId = sharedEditableId,
+            Message = "Help polish this doc"
+        });
+        editResp.EnsureSuccessStatusCode();
+        var editJson = JsonDocument.Parse(await editResp.Content.ReadAsStringAsync()).RootElement;
+        Assert.IsTrue(editJson.GetProperty("CanEditDocument").GetBoolean());
     }
 
     [TestMethod]
@@ -106,35 +216,51 @@ public class AgentControllerTests : TestBase
     }
 
     [TestMethod]
-    public async Task TestEditPageRendersChatWidget()
+    public async Task TestFloatingAssistantRendersSiteWideWithCorrectModes()
     {
         await RegisterAndLoginAsync();
 
-        // Create a document via SaveNew
+        // 1. History page -> workspace read-only mode
+        var historyResp = await Http.GetAsync("/Home/History");
+        historyResp.EnsureSuccessStatusCode();
+        var historyHtml = await historyResp.Content.ReadAsStringAsync();
+        StringAssert.Contains(historyHtml, "doc-assistant-widget");
+        StringAssert.Contains(historyHtml, "data-can-edit=\"false\"");
+        StringAssert.Contains(historyHtml, "data-mode=\"workspace\"");
+        StringAssert.Contains(historyHtml, "agent-widget.js");
+        StringAssert.Contains(historyHtml, "agent-widget.css");
+
+        // 2. Create a document via SaveNew -> Edit page renders editable mode
         var saveResponse = await PostForm("/Home/SaveNew", new Dictionary<string, string>
         {
             { "DocumentId", Guid.NewGuid().ToString() },
-            { "Title", "Test Chat Widget" },
+            { "Title", "Test Floating Assistant" },
             { "InputMarkdown", "# Hello World" }
         });
         Assert.AreEqual(HttpStatusCode.Found, saveResponse.StatusCode);
 
-        // Follow redirect to edit page
         var editLocation = saveResponse.Headers.Location?.OriginalString ?? "";
         Assert.IsTrue(editLocation.Contains("/Home/Edit/"),
             $"Expected redirect to Edit page, got {editLocation}");
 
         var editResponse = await Http.GetAsync(editLocation);
         editResponse.EnsureSuccessStatusCode();
-        var html = await editResponse.Content.ReadAsStringAsync();
+        var editHtml = await editResponse.Content.ReadAsStringAsync();
 
-        // Verify chat widget elements exist in the HTML
-        Assert.IsTrue(html.Contains("agent-chat-widget"),
-            "Chat widget container should be in the edit page HTML");
-        Assert.IsTrue(html.Contains("agent-send-btn"),
-            "Send button should be in the edit page HTML");
-        Assert.IsTrue(html.Contains("agent-chat.js"),
-            "agent-chat.js script reference should be in the page");
+        StringAssert.Contains(editHtml, "doc-assistant-widget");
+        StringAssert.Contains(editHtml, "data-can-edit=\"true\"");
+        StringAssert.Contains(editHtml, "data-mode=\"edit\"");
+        StringAssert.Contains(editHtml, "doc-assistant-send");
+        StringAssert.Contains(editHtml, "agent-widget.js");
+
+        // 3. Shared/Public view page renders read-only document mode for authenticated user
+        var docIdStr = editLocation.Split("/Home/Edit/")[1].Split('?')[0];
+        var viewResponse = await Http.GetAsync($"/share/{docIdStr}");
+        viewResponse.EnsureSuccessStatusCode();
+        var viewHtml = await viewResponse.Content.ReadAsStringAsync();
+        StringAssert.Contains(viewHtml, "doc-assistant-widget");
+        StringAssert.Contains(viewHtml, "data-can-edit=\"false\"");
+        StringAssert.Contains(viewHtml, "data-mode=\"readonly-doc\"");
     }
 
     [TestMethod]

@@ -27,6 +27,9 @@
   <data name="Contents of this folder:" xml:space="preserve">
     <value>Bu klasörün içeriği:</value>
   </data>
+  <data name="Delete &quot;{0}&quot;?" xml:space="preserve">
+    <value>&quot;{0}&quot; silinsin mi?</value>
+  </data>
   <data name="Delete Folder" xml:space="preserve">
     <value>Klasörü Sil</value>
   </data>
@@ -41,6 +44,15 @@
   </data>
   <data name="This folder is empty." xml:space="preserve">
     <value>Bu klasör boş.</value>
+  </data>
+  <data name="{0} document(s)" xml:space="preserve">
+    <value>{0} belge</value>
+  </data>
+  <data name="{0} document(s) and {1} subfolder(s) in total" xml:space="preserve">
+    <value>toplam {0} belge ve {1} alt klasör</value>
+  </data>
+  <data name="{0} subfolder(s)" xml:space="preserve">
+    <value>{0} alt klasör(ler)</value>
   </data>
 
 </root>

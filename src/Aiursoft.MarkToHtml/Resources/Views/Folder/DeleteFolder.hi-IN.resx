@@ -27,6 +27,9 @@
   <data name="Contents of this folder:" xml:space="preserve">
     <value>इस फ़ोल्डर का содержаніе:</value>
   </data>
+  <data name="Delete &quot;{0}&quot;?" xml:space="preserve">
+    <value>&quot;{0}&quot; को हटाएँ?</value>
+  </data>
   <data name="Delete Folder" xml:space="preserve">
     <value>फ़ोल्डर हटाएं</value>
   </data>
@@ -41,6 +44,15 @@
   </data>
   <data name="This folder is empty." xml:space="preserve">
     <value>यह फ़ोल्डर खाली है।</value>
+  </data>
+  <data name="{0} document(s)" xml:space="preserve">
+    <value>{0} दस्तावेज़(हरू)</value>
+  </data>
+  <data name="{0} document(s) and {1} subfolder(s) in total" xml:space="preserve">
+    <value>कुल {0} दस्तावेज़ और {1} सबफ़ोल्डर</value>
+  </data>
+  <data name="{0} subfolder(s)" xml:space="preserve">
+    <value>{0} सबफ़ोल्डर(स)</value>
   </data>
 
 </root>

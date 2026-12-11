@@ -27,6 +27,9 @@
   <data name="Contents of this folder:" xml:space="preserve">
     <value>Innehåll i denna mapp:</value>
   </data>
+  <data name="Delete &quot;{0}&quot;?" xml:space="preserve">
+    <value>Ta bort ”{0}”?</value>
+  </data>
   <data name="Delete Folder" xml:space="preserve">
     <value>Ta bort mapp</value>
   </data>
@@ -41,6 +44,15 @@
   </data>
   <data name="This folder is empty." xml:space="preserve">
     <value>Denna mapp är tom.</value>
+  </data>
+  <data name="{0} document(s)" xml:space="preserve">
+    <value>{0} dokument</value>
+  </data>
+  <data name="{0} document(s) and {1} subfolder(s) in total" xml:space="preserve">
+    <value>{0} dokument och {1} undermappar totalt</value>
+  </data>
+  <data name="{0} subfolder(s)" xml:space="preserve">
+    <value>{0} undermappar</value>
   </data>
 
 </root>

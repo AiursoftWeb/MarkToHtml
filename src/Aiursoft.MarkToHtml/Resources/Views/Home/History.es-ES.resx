@@ -33,11 +33,14 @@
   <data name="Clear" xml:space="preserve">
     <value>Limpiar</value>
   </data>
-  <data name="Create a new document" xml:space="preserve">
-    <value>Crear un nuevo documento</value>
+  <data name="Contents of {0}" xml:space="preserve">
+    <value>Contenido de {0}</value>
   </data>
   <data name="Create Folder" xml:space="preserve">
     <value>Crear carpeta</value>
+  </data>
+  <data name="Create a new document" xml:space="preserve">
+    <value>Crear un nuevo documento</value>
   </data>
   <data name="Creation Time" xml:space="preserve">
     <value>Fecha de creación</value>

@@ -27,6 +27,9 @@
   <data name="Contents of this folder:" xml:space="preserve">
     <value>Вміст цієї папки:</value>
   </data>
+  <data name="Delete &quot;{0}&quot;?" xml:space="preserve">
+    <value>Видалити «{0}»?</value>
+  </data>
   <data name="Delete Folder" xml:space="preserve">
     <value>Видалити папку</value>
   </data>
@@ -41,6 +44,15 @@
   </data>
   <data name="This folder is empty." xml:space="preserve">
     <value>Ця папка порожня.</value>
+  </data>
+  <data name="{0} document(s)" xml:space="preserve">
+    <value>{0} документів</value>
+  </data>
+  <data name="{0} document(s) and {1} subfolder(s) in total" xml:space="preserve">
+    <value>{0} документів та {1} підпапок загалом</value>
+  </data>
+  <data name="{0} subfolder(s)" xml:space="preserve">
+    <value>{0} підрозділ(и)</value>
   </data>
 
 </root>

@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Agent API Endpoint" xml:space="preserve">
+      <data name="API token (x-api-key header) for the Agent API Endpoint." xml:space="preserve">
+    <value>Token de API (cabeçalho x-api-key) para o Ponto Final da API do Agente.</value>
+  </data>
+  <data name="Agent API Endpoint" xml:space="preserve">
     <value>Ponto de extremidade da API do agente</value>
   </data>
   <data name="Agent API Model" xml:space="preserve">
@@ -39,8 +42,8 @@
   <data name="Anthropic Messages API endpoint for the AI editor assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
     <value>Endpoint da API Anthropic Messages para o assistente de edição de IA (por exemplo, https://api.anthropic.com/v1/messages). Deixe em branco para desativar.</value>
   </data>
-  <data name="API token (x-api-key header) for the Agent API Endpoint." xml:space="preserve">
-    <value>Token de API (cabeçalho x-api-key) para o Ponto Final da API do Agente.</value>
+  <data name="Anthropic Messages API endpoint for the AI workspace assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
+    <value>Ponto de extremidade da API de Mensagens da Anthropic para o assistente de workspace de IA (ex.: https://api.anthropic.com/v1/messages). Deixe em branco para desativar.</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
     <value>Token Bearer para o Endpoint de Embedding. Deixe vazio se não necessitar de autenticação.
@@ -176,6 +179,20 @@ That is it.
 
 ```Modelo de Embedding</value>
   </data>
+  <data name="Embedding Query Cache Limit" xml:space="preserve">
+    <value>Limite de Cache de Consulta de Embedding```.
+
+Double-check: user wants only the translated content wrapped in triple backticks, nothing else. So output:
+
+```
+Limite de Cache de Consulta de Embedding
+```
+
+That&apos;s it.
+&lt;/think&gt;
+
+```Limite de Cache de Consulta de Embedding</value>
+  </data>
   <data name="Embedding model name for vector search, e.g. bge-m3:latest." xml:space="preserve">
     <value>), like this:
 
@@ -225,20 +242,6 @@ Thus final.
 &lt;/think&gt;
 
 ```Nome do modelo de embedding para pesquisa vetorial, e.g. bge-m3:latest.</value>
-  </data>
-  <data name="Embedding Query Cache Limit" xml:space="preserve">
-    <value>Limite de Cache de Consulta de Embedding```.
-
-Double-check: user wants only the translated content wrapped in triple backticks, nothing else. So output:
-
-```
-Limite de Cache de Consulta de Embedding
-```
-
-That&apos;s it.
-&lt;/think&gt;
-
-```Limite de Cache de Consulta de Embedding</value>
   </data>
   <data name="Enable Embedding-Based Search" xml:space="preserve">
     <value>Ativar pesquisa baseada em embeddings
@@ -359,6 +362,9 @@ Número máximo de embeddings de consultas de pesquisa em cache armazenados na b
   <data name="Model name for the AI editor assistant, e.g. claude-sonnet-5." xml:space="preserve">
     <value>Nome do modelo para o assistente de edição IA, p.ex. claude-sonnet-5.</value>
   </data>
+  <data name="Model name for the AI workspace assistant, e.g. claude-sonnet-5." xml:space="preserve">
+    <value>Nome do modelo para o assistente de espaço de trabalho de IA, p. ex., claude-sonnet-5.</value>
+  </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
     <value>URL base da API Ollama para gerar embeddings de documentos e consultas (exemplo: https://ollama.example.com). /api/embed é adicionado automaticamente.
 ```
@@ -388,6 +394,15 @@ Thus final answer: (as above).
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
     <value>Prompt do sistema para o assistente de edição de IA. Utilize {{documentTitle}} e {{documentContentLength}} como marcadores de posição.</value>
   </data>
+  <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
+    <value>Prompt de sistema para o assistente de IA do espaço de trabalho. Utilize {{documentTitle}} e {{documentContentLength}} como espaços reservados.</value>
+  </data>
+  <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
+    <value>O número de licença ICP para utilizadores da China continental. Deixe em branco para ocultar.</value>
+  </data>
+  <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
+    <value>O URL da empresa ou projeto. Ex. https://www.aiursoft.com</value>
+  </data>
   <data name="The address of the company or project." xml:space="preserve">
     <value>O endereço da empresa ou projeto.</value>
   </data>
@@ -396,9 +411,6 @@ Thus final answer: (as above).
   </data>
   <data name="The email address of the company or project." xml:space="preserve">
     <value>O endereço de e-mail da empresa ou projeto.</value>
-  </data>
-  <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>O número de licença ICP para utilizadores da China continental. Deixe em branco para ocultar.</value>
   </data>
   <data name="The logo of the contract displayed in the header. Support jpg and png. Separate from system logo." xml:space="preserve">
     <value>O logótipo do contrato apresentado no cabeçalho. Suporta JPG e PNG. É independente do logótipo do sistema.</value>
@@ -420,9 +432,6 @@ Thus final answer: (as above).
   </data>
   <data name="The postcode of the company or project." xml:space="preserve">
     <value>O código postal da empresa ou projeto.</value>
-  </data>
-  <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
-    <value>O URL da empresa ou projeto. Ex. https://www.aiursoft.com</value>
   </data>
   <data name="Whether to show the contract header (Logo, address, etc.) in the contract view." xml:space="preserve">
     <value>Se deve mostrar o cabeçalho do contrato (logótipo, morada, etc.) na visualização do contrato.</value>
