@@ -72,6 +72,13 @@ public class AgentService : IAgentService
         ScopeAndSafetyGuardrail +
         "</system-reminder>";
 
+    private const string FinalSynthesisReminder =
+        "<system-reminder>\n" +
+        "You have reached the tool step limit for this turn. Do NOT call any tools. " +
+        "Synthesize a concise, helpful final answer immediately in the user's language using ONLY the information and tool results already gathered above. " +
+        "Cite any referenced documents inline using their exact [D...] labels, and clearly note if anything remains incomplete.\n" +
+        "</system-reminder>";
+
     public AgentService(
         ServiceTaskQueue taskQueue,
         ToolRegistry toolRegistry,
@@ -422,7 +429,7 @@ public class AgentService : IAgentService
 
         try
         {
-            while (conversation.LoopCount < MaxLoops)
+            while (conversation.LoopCount < MaxLoops - 1)
             {
                 turnCts.Token.ThrowIfCancellationRequested();
 
@@ -607,6 +614,44 @@ public class AgentService : IAgentService
                     conversation.Version++;
                 }
                 return;
+            }
+
+            if (conversation.LoopCount < MaxLoops)
+            {
+                turnCts.Token.ThrowIfCancellationRequested();
+
+                lock (conversation.SyncRoot)
+                {
+                    conversation.LoopCount++;
+                    conversation.State = AgentState.Thinking;
+                    conversation.LastActivity = DateTime.UtcNow;
+                    conversation.Version++;
+                }
+
+                var synthesisResponse = await CallLlmForFinalSynthesis(conversation, turnCts.Token);
+                turnCts.Token.ThrowIfCancellationRequested();
+
+                var synthesizedText = synthesisResponse.GetText();
+                if (synthesisResponse.GetToolUses().Count == 0 && !string.IsNullOrWhiteSpace(synthesizedText))
+                {
+                    lock (conversation.SyncRoot)
+                    {
+                        var messageCitations = CollectMessageCitations(synthesizedText, turnCitations, conversation.Citations);
+                        conversation.Messages.Add(new ToolMessagesItem
+                        {
+                            Role = "assistant",
+                            Content = synthesizedText,
+                            ReasoningContent = synthesisResponse.ReasoningContent,
+                            Citations = messageCitations.Count > 0 ? messageCitations : null,
+                            ProcessEvents = turnEvents.Count > 0 ? [.. turnEvents] : null
+                        });
+                        conversation.ActiveProcessEvents.Clear();
+                        conversation.State = AgentState.Completed;
+                        conversation.LastActivity = DateTime.UtcNow;
+                        conversation.Version++;
+                    }
+                    return;
+                }
             }
 
             lock (conversation.SyncRoot)
@@ -918,6 +963,40 @@ public class AgentService : IAgentService
 
         var tools = BuildClaudeTools(conversation);
         return await _claudeClient.SendAsync(systemPrompt, claudeMessages, tools, ct);
+    }
+
+    private async Task<ClaudeResponse> CallLlmForFinalSynthesis(AgentConversation conversation, CancellationToken ct)
+    {
+        string systemPrompt;
+        List<ClaudeMessage> claudeMessages;
+        lock (conversation.SyncRoot)
+        {
+            systemPrompt = conversation.Messages
+                .Where(m => m.Role == "system")
+                .Select(m => m.Content)
+                .FirstOrDefault() ?? "";
+            claudeMessages = ConvertToClaudeMessages(conversation.Messages);
+        }
+
+        AppendTransientUserReminder(claudeMessages, FinalSynthesisReminder);
+        return await _claudeClient.SendAsync(systemPrompt, claudeMessages, tools: null, ct);
+    }
+
+    private static void AppendTransientUserReminder(List<ClaudeMessage> claudeMessages, string reminder)
+    {
+        if (claudeMessages.Count > 0 &&
+            claudeMessages[^1].Role == "user" &&
+            claudeMessages[^1].Content is List<ClaudeContentBlock> existingBlocks)
+        {
+            claudeMessages[^1] = new ClaudeMessage
+            {
+                Role = "user",
+                Content = new List<ClaudeContentBlock>(existingBlocks) { ClaudeContentBlock.TextBlock(reminder) }
+            };
+            return;
+        }
+
+        claudeMessages.Add(ClaudeMessage.User(reminder));
     }
 
     private static List<ClaudeMessage> ConvertToClaudeMessages(List<ToolMessagesItem> messages)

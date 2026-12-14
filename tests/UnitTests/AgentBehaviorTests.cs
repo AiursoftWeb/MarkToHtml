@@ -124,8 +124,40 @@ public class AgentBehaviorTests
         Assert.AreEqual(10, client.Requests.Count);
         Assert.AreEqual(10, conversation.LoopCount);
         Assert.AreEqual(AgentState.Completed, conversation.State);
+        Assert.IsNull(client.Requests[9].Tools);
         Assert.AreEqual("I've reached the maximum number of steps. Please refine your request or approve pending actions.",
             conversation.Messages[^1].Content);
+    }
+
+    [TestMethod]
+    public async Task NineToolRounds_SynthesizeFinalAnswerWithoutTools()
+    {
+        using var services = new ServiceCollection().BuildServiceProvider();
+        var client = new ScriptedClient(services.GetRequiredService<IServiceScopeFactory>(), index => index < 9
+            ? new ClaudeResponse
+            {
+                Content = [ClaudeContentBlock.ToolUse($"read-{index}", "MissingTool", new())]
+            }
+            : new ClaudeResponse
+            {
+                Content = [ClaudeContentBlock.TextBlock("Final synthesized summary")]
+            });
+        var (service, conversation, _) = CreateService(services, client);
+
+        await Run(service, services, conversation.Id);
+
+        Assert.AreEqual(10, client.Requests.Count);
+        Assert.AreEqual(10, conversation.LoopCount);
+        Assert.IsNotNull(client.Requests[8].Tools);
+        Assert.IsNull(client.Requests[9].Tools);
+        var lastSynthesisMessage = client.Requests[9].Messages[^1];
+        Assert.AreEqual("user", lastSynthesisMessage.Role);
+        var synthesisBlocks = (List<ClaudeContentBlock>)lastSynthesisMessage.Content;
+        Assert.IsTrue(synthesisBlocks.Any(b => b.Type == "text" && b.Text != null && b.Text.Contains("<system-reminder>", StringComparison.Ordinal)));
+
+        Assert.AreEqual(AgentState.Completed, conversation.State);
+        Assert.AreEqual("Final synthesized summary", conversation.Messages[^1].Content);
+        Assert.IsFalse(conversation.Messages.Any(m => m.Content != null && m.Content.Contains("tool step limit", StringComparison.OrdinalIgnoreCase)));
     }
 
     [TestMethod]
