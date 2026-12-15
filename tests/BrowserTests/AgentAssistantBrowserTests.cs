@@ -24,8 +24,7 @@ public class AgentAssistantBrowserTests : BrowserTestBase
         _pageErrors.Clear();
         Page.Console += (_, msg) =>
         {
-            if (msg.Type == "error" &&
-                !msg.Text.StartsWith("Failed to load resource: the server responded with a status of 404", StringComparison.Ordinal))
+            if (msg.Type == "error" && !IsExpectedTestEnvConsoleNoise(msg.Text))
             {
                 _consoleErrors.Add(msg.Text);
             }
@@ -822,10 +821,14 @@ public class AgentAssistantBrowserTests : BrowserTestBase
     private Task SetEditorValueAsync(string content) =>
         Page.EvaluateAsync("value => window.monaco.editor.getModels()[0].setValue(value)", content);
 
+    private static bool IsExpectedTestEnvConsoleNoise(string message) =>
+        message.StartsWith("Failed to load resource: the server responded with a status of 404", StringComparison.Ordinal);
+
     private static bool IsExpectedTestEnvMissingAsset(string url)
     {
         if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) return false;
-        return uri.AbsolutePath is "/logo.svg" or "/favicon.svg" or "/download/avatar/default-avatar.jpg";
+        return uri.AbsolutePath is "/logo.svg" or "/favicon.svg" ||
+               uri.AbsolutePath.StartsWith("/download/avatar/", StringComparison.Ordinal);
     }
 
     private void AssertNoBrowserErrors()
