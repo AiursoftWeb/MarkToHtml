@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>Soruunuz analiz ediliyor…</value>
+  </data>
+  <data name="Analyzing your request with this document…" xml:space="preserve">
+    <value>Talebiniz bu belgeyle analiz ediliyor…</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>Uygulandı</value>
+  </data>
+  <data name="Applying approved edit…" xml:space="preserve">
+    <value>Onaylanan düzenleme uygulanıyor…</value>
+  </data>
+  <data name="Approve &amp; Apply" xml:space="preserve">
+    <value>Onayla ve Uygula</value>
+  </data>
+  <data name="Ask Document Assistant" xml:space="preserve">
+    <value>Belge Asistanına Sor</value>
+  </data>
+  <data name="Ask a question across your own and shared documents…" xml:space="preserve">
+    <value>Kendi ve paylaşılan belgeleriniz arasında bir soru sorun…</value>
+  </data>
+  <data name="Ask about any doc or describe changes to this document…" xml:space="preserve">
+    <value>Herhangi bir belge hakkında sorun ya da bu belgedeki değişiklikleri açıklayın…</value>
+  </data>
+  <data name="Ask about your documents or describe an edit" xml:space="preserve">
+    <value>Belgeleriniz hakkında sorun veya bir düzenleme açıklayın</value>
+  </data>
+  <data name="Ask across your docs or edit this document." xml:space="preserve">
+    <value>Belgelerinizde sorun veya bu belgedeki düzenlemeleri yapın.</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Bağlantı kesildi. Yeniden bağlanılıyor…</value>
+  </data>
+  <data name="Could not apply" xml:space="preserve">
+    <value>Uygulanamadı</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Güncel</value>
+  </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>Belge Asistanı</value>
+  </data>
+  <data name="Document updated and saved (Ctrl+Z to undo)." xml:space="preserve">
+    <value>Belge güncellendi ve kaydedildi (Geri almak için Ctrl+Z).</value>
+  </data>
+  <data name="Documents Q&amp;A" xml:space="preserve">
+    <value>Belgeler SSS</value>
+  </data>
+  <data name="Find related documents I can access" xml:space="preserve">
+    <value>Erişebileceğim ilgili belgeleri bul</value>
+  </data>
+  <data name="Find related documents and compare key points" xml:space="preserve">
+    <value>İlgili belgeleri bulun ve ana noktaları karşılaştırın</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Oluşturuluyor…</value>
+  </data>
+  <data name="Hi! Ask me anything across your documents." xml:space="preserve">
+    <value>Merhaba! Belgeleriniz arasında bana istediğinizi sorun.</value>
+  </data>
+  <data name="I can answer questions about this document and search across your own and shared documents with clickable citations." xml:space="preserve">
+    <value>Bu belgeyle ilgili soruları yanıtlayabilir ve tıklanabilir alıntılarla kendi ve paylaşılan belgelerinizde arama yapabilirim.</value>
+  </data>
+  <data name="I can search your own and shared documents with citations, and propose diff-reviewed edits to the document you are editing." xml:space="preserve">
+    <value>Kaynak gösterimleriyle kendi ve paylaşılan belgelerinizi arayabilir ve düzenlediğiniz belge için fark denetimli düzenleme önerileri sunabilirim.</value>
+  </data>
+  <data name="I search strictly across your own and shared documents and attach clickable source references to every answer." xml:space="preserve">
+    <value>Sadece kendi ve paylaşılan belgeleriniz arasında arama yapar ve her yanıtta tıklanabilir kaynak referansları eklerim.</value>
+  </data>
+  <data name="List my recent documents and documents shared with me" xml:space="preserve">
+    <value>Son belgelerimi ve benimle paylaşılan belgeleri listele</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Yardımcıyı küçült</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Yeni sohbet</value>
+  </data>
+  <data name="No direct match" xml:space="preserve">
+    <value>Doğrudan eşleşme yok</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Henüz yakın sohbet yok.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>Onay bekleniyor</value>
+  </data>
+  <data name="Polish the wording and fix any typos in this document" xml:space="preserve">
+    <value>Bu belgedeki ifadeleri cilalıyın ve yazım hatalarını düzeltin</value>
+  </data>
+  <data name="Proposed Edit" xml:space="preserve">
+    <value>Önerilen Düzenleme</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Sorgu</value>
+  </data>
+  <data name="Read &amp; Edit" xml:space="preserve">
+    <value>Oku ve Düzenle</value>
+  </data>
+  <data name="Read-only" xml:space="preserve">
+    <value>Salt okunur</value>
+  </data>
+  <data name="Reading matched documents and drafting answer…" xml:space="preserve">
+    <value>Eşleşen belgeler okunuyor ve yanıt hazırlanıyor…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Son konuşmalar</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Reddet</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Reddedildi</value>
+  </data>
+  <data name="Rejecting proposed edit…" xml:space="preserve">
+    <value>Önerilen düzenleme reddediliyor…</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>Sohbeti kaldır</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Değiştir</value>
+  </data>
+  <data name="Review the proposed edit below before applying." xml:space="preserve">
+    <value>Uygulamadan önce aşağıdaki önerilen düzenlemeyi gözden geçirin.</value>
+  </data>
+  <data name="Review this document and propose clear, focused improvements" xml:space="preserve">
+    <value>Bu belgeyi inceleyin ve net, odaklı iyileştirmeler önerin</value>
+  </data>
+  <data name="Search activity" xml:space="preserve">
+    <value>Arama etkinliği</value>
+  </data>
+  <data name="Search your own &amp; shared documents" xml:space="preserve">
+    <value>Kendi ve paylaşılan belgelerinizi arayın</value>
+  </data>
+  <data name="Searching your documents…" xml:space="preserve">
+    <value>Belgeleriniz aranıyor…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Mesajı gönder</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Kaynaklar</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Üretimi durdur</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Oluşturma durduruldu.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Mevcut tur durduruluyor…</value>
+  </data>
+  <data name="Summarize the key takeaways of this document" xml:space="preserve">
+    <value>Bu belgenin temel çıkarımlarını özetleyin</value>
+  </data>
+  <data name="Summarize what topics are covered in my documents" xml:space="preserve">
+    <value>Belgelerimde hangi konuların ele alındığını özetleyin</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>İstek tamamlanamadı. Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Bu sohbetin süresi doldu. Devam etmek için yeni bir sohbet başlatın.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Panel genişliğini değiştir</value>
+  </data>
+  <data name="Up to 10 recent chats" xml:space="preserve">
+    <value>En fazla 10 son sohbet</value>
+  </data>
+  <data name="With" xml:space="preserve">
+    <value>İle</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>tur</value>
+  </data>
+
+</root>

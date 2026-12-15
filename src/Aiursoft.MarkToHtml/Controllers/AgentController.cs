@@ -1,3 +1,4 @@
+using System.Globalization;
 using Aiursoft.MarkToHtml.Entities;
 using Aiursoft.MarkToHtml.Models.AgentViewModels;
 using Aiursoft.MarkToHtml.Services;
@@ -15,13 +16,28 @@ public class AgentController(
     IAgentService agentService,
     AdviceService adviceService,
     DocumentAccessService accessService,
-    UserManager<User> userManager) : Controller
+    UserManager<User> userManager,
+    AgentRequestLimiter rateLimiter) : Controller
 {
     public static bool IsAgentConfigured(string? endpoint, string? model) =>
         !string.IsNullOrWhiteSpace(endpoint) && !string.IsNullOrWhiteSpace(model);
 
     private ObjectResult ForbiddenJson() =>
         StatusCode(StatusCodes.Status403Forbidden, new { Error = "Access denied." });
+
+    private ObjectResult RateLimitedJson(TimeSpan? retryAfter)
+    {
+        var effectiveRetry = retryAfter ?? TimeSpan.FromMinutes(1);
+        var retryAfterSeconds = Math.Max(1, (int)Math.Ceiling(effectiveRetry.TotalSeconds));
+        var retryMinutes = Math.Max(1, (int)Math.Ceiling(effectiveRetry.TotalMinutes));
+        Response.Headers.RetryAfter = retryAfterSeconds.ToString(CultureInfo.InvariantCulture);
+        return StatusCode(StatusCodes.Status429TooManyRequests, new
+        {
+            Error = $"You can ask up to {AgentRequestLimiter.AuthenticatedRateLimit} questions every 15 minutes. Try again in {retryMinutes} min.",
+            Code = "RateLimited",
+            RetryAfterSeconds = retryAfterSeconds
+        });
+    }
 
     [HttpPost]
     [LimitPerMin(60)]
@@ -41,6 +57,10 @@ public class AgentController(
                 conversation.State is AgentState.Thinking or AgentState.AwaitingApproval)
                 return BadRequest(new { Error = "Conversation not found, not yours, or still processing." });
 
+            var continueLimit = rateLimiter.TryAcquire(userId);
+            if (!continueLimit.Allowed)
+                return RateLimitedJson(continueLimit.RetryAfter);
+
             // Only accept editor content after checking conversation access, editability, and state.
             if (conversation.CanEditDocument && !string.IsNullOrWhiteSpace(request.FullDocumentContent))
             {
@@ -57,6 +77,10 @@ public class AgentController(
         // Start new conversation in workspace Q&A (read-only) mode when no document is open
         if (request.DocumentId == Guid.Empty)
         {
+            var workspaceLimit = rateLimiter.TryAcquire(userId);
+            if (!workspaceLimit.Allowed)
+                return RateLimitedJson(workspaceLimit.RetryAfter);
+
             var workspaceConversationId = await agentService.StartRun(
                 userId: userId,
                 documentId: Guid.Empty,
@@ -75,6 +99,10 @@ public class AgentController(
 
         if (access.Level == DocumentAccessLevel.None || access.Document == null)
             return ForbiddenJson();
+
+        var docLimit = rateLimiter.TryAcquire(userId);
+        if (!docLimit.Allowed)
+            return RateLimitedJson(docLimit.RetryAfter);
 
         var canEdit = access.Level is DocumentAccessLevel.Owner or DocumentAccessLevel.Editable;
         // Only trust client-supplied editor content when the user actually has edit permission.

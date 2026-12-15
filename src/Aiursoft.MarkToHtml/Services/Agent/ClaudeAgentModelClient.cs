@@ -18,12 +18,15 @@ namespace Aiursoft.MarkToHtml.Services.Agent;
 public sealed class ClaudeAgentModelClient : IAgentModelClient
 {
     internal Func<int, ToolResult, string>? ToolResultText { get; init; }
+    internal int? FinalSynthesisAtAttempt { get; init; }
+    internal string? FinalSynthesisReminder { get; init; }
 
     private readonly ClaudeClient _client;
     private readonly string[] _toolOrder;
     private readonly int _maxTokens;
     private readonly Dictionary<int, string?> _reasoning;
     private JArray? _prefix;
+    private int _attemptCount;
     private int _pendingIndex;
     private JToken? _pendingAssistant;
 
@@ -117,7 +120,20 @@ public sealed class ClaudeAgentModelClient : IAgentModelClient
             }
         }
 
-        var response = await _client.SendAsync(systemPrompt, messages, tools, cancellationToken, _maxTokens);
+        var attempt = _prefix != null && prefix.Count == _prefix.Count
+            ? _attemptCount
+            : _attemptCount + 1;
+        var isFinalSynthesis = FinalSynthesisAtAttempt is { } limit &&
+                               attempt >= limit &&
+                               !string.IsNullOrEmpty(FinalSynthesisReminder);
+        List<ClaudeTool>? requestTools = tools;
+        if (isFinalSynthesis)
+        {
+            AppendTransientUserReminder(messages, FinalSynthesisReminder!);
+            requestTools = null;
+        }
+
+        var response = await _client.SendAsync(systemPrompt, messages, requestTools, cancellationToken, _maxTokens);
         var content = new List<AgentContentBlock>();
         // Preserve legacy GetText's newline join, not AgentKit's concatenation of text blocks.
         var responseText = response.GetText();
@@ -133,10 +149,28 @@ public sealed class ClaudeAgentModelClient : IAgentModelClient
         var completion = new AgentModelResponse(content,
             content.OfType<ToolCallBlock>().Any() ? AgentFinishReason.ToolCalls : AgentFinishReason.Stop);
         _prefix = prefix;
+        _attemptCount = attempt;
         _pendingIndex = request.Transcript.Count;
         _pendingAssistant = JToken.FromObject(TranscriptMessage.Assistant(completion.Content));
         _reasoning[_pendingIndex] = response.ReasoningContent;
         return completion;
+    }
+
+    private static void AppendTransientUserReminder(List<ClaudeMessage> claudeMessages, string reminder)
+    {
+        if (claudeMessages.Count > 0 &&
+            claudeMessages[^1].Role == "user" &&
+            claudeMessages[^1].Content is List<ClaudeContentBlock> existingBlocks)
+        {
+            claudeMessages[^1] = new ClaudeMessage
+            {
+                Role = "user",
+                Content = new List<ClaudeContentBlock>(existingBlocks) { ClaudeContentBlock.TextBlock(reminder) }
+            };
+            return;
+        }
+
+        claudeMessages.Add(ClaudeMessage.User(reminder));
     }
 
     private static string GetText(TranscriptMessage message) => string.Concat(message.Content.OfType<TextBlock>().Select(block => block.Text));

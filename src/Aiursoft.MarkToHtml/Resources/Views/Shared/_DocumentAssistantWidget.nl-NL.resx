@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Analyzing your question…" xml:space="preserve">
+    <value>Uw vraag wordt geanalyseerd…</value>
+  </data>
+  <data name="Analyzing your request with this document…" xml:space="preserve">
+    <value>Uw aanvraag wordt met dit document geanalyseerd…</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>Toegepast</value>
+  </data>
+  <data name="Applying approved edit…" xml:space="preserve">
+    <value>Goedgekeurde bewerking wordt toegepast…</value>
+  </data>
+  <data name="Approve &amp; Apply" xml:space="preserve">
+    <value>Goedkeuren &amp; toepassen</value>
+  </data>
+  <data name="Ask Document Assistant" xml:space="preserve">
+    <value>Vraag de Documentassistent</value>
+  </data>
+  <data name="Ask a question across your own and shared documents…" xml:space="preserve">
+    <value>Stel een vraag over uw eigen en gedeelde documenten…</value>
+  </data>
+  <data name="Ask about any doc or describe changes to this document…" xml:space="preserve">
+    <value>Vraag over een willekeurig document of beschrijf wijzigingen aan dit document…</value>
+  </data>
+  <data name="Ask about your documents or describe an edit" xml:space="preserve">
+    <value>Stel een vraag over uw documenten of beschrijf een bewerking</value>
+  </data>
+  <data name="Ask across your docs or edit this document." xml:space="preserve">
+    <value>Stel vragen over al je documenten of bewerk dit document.</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Verbinding verbroken. Opnieuw verbinden…</value>
+  </data>
+  <data name="Could not apply" xml:space="preserve">
+    <value>Kon niet toepassen</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Huidig</value>
+  </data>
+  <data name="Document Assistant" xml:space="preserve">
+    <value>Documentassistent</value>
+  </data>
+  <data name="Document updated and saved (Ctrl+Z to undo)." xml:space="preserve">
+    <value>Document bijgewerkt en opgeslagen (Ctrl+Z om te annuleren).</value>
+  </data>
+  <data name="Documents Q&amp;A" xml:space="preserve">
+    <value>Documenten V&amp;V</value>
+  </data>
+  <data name="Find related documents I can access" xml:space="preserve">
+    <value>Vind gerelateerde documenten die ik kan bekijken</value>
+  </data>
+  <data name="Find related documents and compare key points" xml:space="preserve">
+    <value>Vind gerelateerde documenten en vergelijk de belangrijkste punten</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Genereren…</value>
+  </data>
+  <data name="Hi! Ask me anything across your documents." xml:space="preserve">
+    <value>Hoi! Stel me alles over je documenten.</value>
+  </data>
+  <data name="I can answer questions about this document and search across your own and shared documents with clickable citations." xml:space="preserve">
+    <value>Ik kan vragen over dit document beantwoorden en zoeken in uw eigen en gedeelde documenten met klikbare citaten.</value>
+  </data>
+  <data name="I can search your own and shared documents with citations, and propose diff-reviewed edits to the document you are editing." xml:space="preserve">
+    <value>Ik kan zoeken in uw eigen en gedeelde documenten met citaten en diff-gecontroleerde bewerkingen voorstellen voor het document dat u bewerkt.</value>
+  </data>
+  <data name="I search strictly across your own and shared documents and attach clickable source references to every answer." xml:space="preserve">
+    <value>Ik zoek uitsluitend in uw eigen en gedeelde documenten en voeg klikbare bronverwijeringen toe aan elk antwoord.</value>
+  </data>
+  <data name="List my recent documents and documents shared with me" xml:space="preserve">
+    <value>Toon mijn recente documenten en documenten die met mij zijn gedeeld</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Assistent minimaliseren</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Nieuw gesprek</value>
+  </data>
+  <data name="No direct match" xml:space="preserve">
+    <value>Geen directe overeenkomst</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Nog geen recente gesprekken.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>In afwachting van goedkeuring</value>
+  </data>
+  <data name="Polish the wording and fix any typos in this document" xml:space="preserve">
+    <value>Verfijn de woordkeuze en corrigeer eventuele typefouten in dit document</value>
+  </data>
+  <data name="Proposed Edit" xml:space="preserve">
+    <value>Voorgestelde bewerking</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Vraag</value>
+  </data>
+  <data name="Read &amp; Edit" xml:space="preserve">
+    <value>Lezen &amp; bewerken</value>
+  </data>
+  <data name="Read-only" xml:space="preserve">
+    <value>Alleen-lezen</value>
+  </data>
+  <data name="Reading matched documents and drafting answer…" xml:space="preserve">
+    <value>Gevonden documenten lezen en antwoord opstellen…</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Recente gesprekken</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Afwijzen</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Geweigerd</value>
+  </data>
+  <data name="Rejecting proposed edit…" xml:space="preserve">
+    <value>Voorgestelde bewerping wordt afgewezen…</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>Gesprek verwijderen</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Vervangen</value>
+  </data>
+  <data name="Review the proposed edit below before applying." xml:space="preserve">
+    <value>Beoordeel de voorgestelde bewerking hieronder voordat deze wordt toegepast.</value>
+  </data>
+  <data name="Review this document and propose clear, focused improvements" xml:space="preserve">
+    <value>Beoordeel dit document en stel duidelijke, gerichte verbeteringen voor</value>
+  </data>
+  <data name="Search activity" xml:space="preserve">
+    <value>Zoekactiviteit</value>
+  </data>
+  <data name="Search your own &amp; shared documents" xml:space="preserve">
+    <value>Zoek in je eigen en gedeelde documenten</value>
+  </data>
+  <data name="Searching your documents…" xml:space="preserve">
+    <value>Uw documenten worden doorzocht…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Bericht verzenden</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Bronnen</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Stoppen met genereren</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Genereren gestopt.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Huidige beurt wordt gestopt…</value>
+  </data>
+  <data name="Summarize the key takeaways of this document" xml:space="preserve">
+    <value>Vat een samenvatting van de belangrijkste punten van dit document</value>
+  </data>
+  <data name="Summarize what topics are covered in my documents" xml:space="preserve">
+    <value>Vat een samenvatting van de onderwerpen die in mijn documenten worden behandeld</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>De aanvraag kon niet worden voltooid. Probeer het opnieuw.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Dit gesprek is verlopen. Start een nieuw gesprek om door te gaan.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Breedte van paneel omschakelen</value>
+  </data>
+  <data name="Up to 10 recent chats" xml:space="preserve">
+    <value>Tot 10 recente chats</value>
+  </data>
+  <data name="With" xml:space="preserve">
+    <value>Met</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>rondes</value>
+  </data>
+
+</root>

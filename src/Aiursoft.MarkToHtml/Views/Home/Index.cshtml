@@ -36,7 +36,7 @@
     </div>
 </div>
 
-<form asp-action="SaveNew" method="post" id="markdown-form" data-document-id="@Model.DocumentId" data-authenticated="@((User.Identity?.IsAuthenticated ?? false).ToString().ToLowerInvariant())" data-editing="@Model.IsEditing.ToString().ToLowerInvariant()" data-dark-mode="@isDarkMode.ToString().ToLowerInvariant()" data-image-upload-url="@(User.Identity?.IsAuthenticated == true ? Storage.GetUploadUrl($"markdown-images/{Guid.NewGuid():N}") : null)" data-save-url="@Url.Action("SaveUpdate", "Home")" data-print-url="@Url.Action("Print", "Public", new { id = Model.DocumentId })" class="d-flex flex-column h-100 pb-0">
+<form asp-action="SaveNew" method="post" id="markdown-form" data-document-id="@Model.DocumentId" data-authenticated="@((User.Identity?.IsAuthenticated ?? false).ToString().ToLowerInvariant())" data-editing="@Model.IsEditing.ToString().ToLowerInvariant()" data-dark-mode="@isDarkMode.ToString().ToLowerInvariant()" data-image-upload-url="@(User.Identity?.IsAuthenticated == true ? Storage.GetUploadUrl($"markdown-images/{Guid.NewGuid():N}") : null)" data-save-url="@Url.Action("SaveUpdate", "Home")" data-print-url="@Url.Action("Print", "Public", new { id = Model.DocumentId })" class="d-flex flex-column flex-grow-1 pb-0">
     <!-- Unified Sticky Toolbar -->
     <div class="document-toolbar sticky-top bg-white border-bottom py-2 px-3 mb-0 d-flex align-items-center justify-content-between z-3" style="box-shadow: 0 2px 4px rgba(0,0,0,.04);">
         <!-- Left: View Switcher -->
@@ -147,7 +147,7 @@
     </div>
 
     <!-- Content Area -->
-    <div class="row flex-grow-1 gx-0" style="height: calc(100vh - 61px); min-height: 400px; background-color: #F9FAFB;">
+    <div class="row flex-grow-1 gx-0 editor-workspace-row">
 
         @* --- Left Column: Markdown Input --- *@
         <div id="editor-column" class="col-lg-6 h-100 border-end" style="border-color: #eaecef !important;">
@@ -161,7 +161,7 @@
         </div>
 
         @* --- Right Column: Output & Settings --- *@
-        <div id="preview-column" class="col-lg-6 h-100 overflow-auto" style="background-color: #F9FAFB; padding-bottom: 2rem;">
+        <div id="preview-column" class="col-lg-6 h-100 overflow-auto">
             <!-- Rendered Output (Paper Style) -->
             <div id="print-logo" class="print-logo">
                 <img src="@printLogoUrl" alt="Logo" />
@@ -206,11 +206,97 @@
             padding: 0 !important;
         }
         @@media screen {
+            /* Lock editor page to an exact single-viewport App Shell so only the editor and preview scroll (no outer double scrollbar). */
+            html,
+            body {
+                height: 100%;
+                overflow: hidden;
+            }
+            .wrapper {
+                height: 100vh;
+                height: 100dvh;
+                overflow: hidden;
+            }
+            .sidebar {
+                height: 100%;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+            }
+            html[data-sidebar-behavior="sticky"] .sidebar-content[data-simplebar] {
+                height: 100%;
+            }
+            .main {
+                height: 100%;
+                min-height: 0 !important;
+                overflow: hidden;
+            }
+            .main > nav.navbar {
+                flex-shrink: 0;
+            }
+            .main > nav.navbar .dropdown-menu {
+                max-height: calc(100dvh - 80px);
+                overflow-y: auto;
+            }
+            .main > footer.footer {
+                display: none !important;
+            }
+            main.content {
+                flex: 1 1 0;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+            main.content > .container-fluid {
+                flex: 1 1 0;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+            main.content > .container-fluid > .alert {
+                flex-shrink: 0;
+            }
+            #markdown-form {
+                flex: 1 1 0;
+                min-height: 0;
+                overflow: hidden;
+            }
+            .document-toolbar {
+                flex-shrink: 0;
+            }
+            .editor-workspace-row {
+                flex: 1 1 0;
+                min-height: 0;
+                overflow: hidden;
+                background-color: #F9FAFB;
+            }
+            #editor-column {
+                height: 100%;
+                min-height: 0;
+                overflow: hidden;
+                overscroll-behavior: contain;
+            }
+            #editor-column > .d-flex,
+            #editor-column .editor-wrapper {
+                min-height: 0;
+                overflow: hidden;
+            }
+            #preview-column {
+                height: 100%;
+                min-height: 0;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                background-color: #F9FAFB;
+                padding-bottom: 5.5rem;
+            }
+
             /* Toolbar adjustments for dark mode */
             html[data-bs-theme="dark"] .sticky-top {
                 background-color: #222e3c !important; /* AdminKit dark background */
                 border-bottom: 1px solid #323d4b !important;
             }
+            html[data-bs-theme="dark"] .editor-workspace-row,
             html[data-bs-theme="dark"] #preview-column {
                 background-color: #1e2530 !important;
             }
@@ -256,13 +342,29 @@
             }
         }
         
-        /* Print adjustments to hide toolbar */
+        /* Print adjustments to hide toolbar and restore natural multi-page document flow */
         @@media print {
+            html,
+            body,
+            .wrapper,
+            .main,
+            main.content,
+            main.content > .container-fluid,
+            #markdown-form,
+            .editor-workspace-row,
+            #preview-column {
+                display: block !important;
+                height: auto !important;
+                max-height: none !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+            }
             .sticky-top {
                 display: none !important;
             }
             #preview-column {
                 background-color: white !important;
+                padding-bottom: 0 !important;
             }
             #printable-area {
                 box-shadow: none !important;

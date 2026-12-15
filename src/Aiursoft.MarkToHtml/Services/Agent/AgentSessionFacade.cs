@@ -14,6 +14,7 @@ namespace Aiursoft.MarkToHtml.Services.Agent;
 /// </summary>
 public sealed class AgentSessionFacade
 {
+    private const int MaxIterations = 10;
     private const string MaxStepsMessage = "I've reached the maximum number of steps. Please refine your request or approve pending actions.";
     private readonly AgentToolResultMapper _feedback;
     private readonly AgentConversation _conversation;
@@ -61,14 +62,20 @@ public sealed class AgentSessionFacade
         };
         RefreshTools();
         var initial = AgentHistoryMapper.ImportCompletedLegacyHistoryLossy(conversation.Messages);
-        _model = new ClaudeAgentModelClient(client, _toolOrder,
-            initialReasoning: initial.InitialReasoning)
-        { ToolResultText = _feedback.GetText };
+        _model = CreateModelClient(initial.InitialReasoning);
         _initialTranscript = initial.Transcript.Select(message => message.DeepCopy()).ToArray();
         _runner = new OrderedAgentRunner(_model);
         _turnStartIndex = initial.Transcript.Count;
         _mapper = new AdviceCheckpointMapper(conversation.Id, advice, registry, _feedback);
     }
+
+    private ClaudeAgentModelClient CreateModelClient(IReadOnlyDictionary<int, string?> initialReasoning) =>
+        new(_client, _toolOrder, initialReasoning: initialReasoning)
+        {
+            ToolResultText = _feedback.GetText,
+            FinalSynthesisAtAttempt = MaxIterations,
+            FinalSynthesisReminder = AgentService.FinalSynthesisReminder
+        };
 
     private void RefreshTools()
     {
@@ -399,8 +406,7 @@ public sealed class AgentSessionFacade
                     baseTranscript[pair.Key].Role == TranscriptRole.Assistant)
                 .ToDictionary(pair => pair.Key, pair => pair.Value);
             RefreshTools();
-            _model = new ClaudeAgentModelClient(_client, _toolOrder, initialReasoning: reasoning)
-            { ToolResultText = _feedback.GetText };
+            _model = CreateModelClient(reasoning);
             _runner = new OrderedAgentRunner(_model);
             _turnStartIndex = transcript.Count;
             _lastTurnCancelled = false;
@@ -528,7 +534,10 @@ public sealed class AgentSessionFacade
 
         var messages = AgentHistoryMapper.ProjectForUi(result, reasoning, _feedback.GetText, _assistantMetadata);
         _mapper.Synchronize(_conversation, result);
-        if (result.Outcome == OrderedAgentRunOutcome.MaxIterations)
+        if (result.Outcome == OrderedAgentRunOutcome.MaxIterations ||
+            result.Outcome == OrderedAgentRunOutcome.Completed &&
+            result.Iterations >= MaxIterations &&
+            string.IsNullOrWhiteSpace(result.FinalText))
             messages.Add(new ToolMessagesItem
             {
                 Role = "assistant",
