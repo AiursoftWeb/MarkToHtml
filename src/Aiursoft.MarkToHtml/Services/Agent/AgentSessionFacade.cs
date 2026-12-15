@@ -363,7 +363,10 @@ public sealed class AgentSessionFacade
                 var outcomeAllowsContinue = current == null
                     ? _lastTurnCancelled
                     : current.Checkpoint == null &&
-                      (_lastTurnCancelled || current.Outcome is OrderedAgentRunOutcome.Completed or OrderedAgentRunOutcome.MaxIterations or OrderedAgentRunOutcome.ModelFailure);
+                      (_lastTurnCancelled || current.Outcome is OrderedAgentRunOutcome.Completed
+                          or OrderedAgentRunOutcome.MaxIterations
+                          or OrderedAgentRunOutcome.ModelFailure
+                          or OrderedAgentRunOutcome.Cancelled);
                 if (userId != _conversation.UserId || string.IsNullOrWhiteSpace(userMessage) ||
                     _reserved.Count != 0 || !outcomeAllowsContinue)
                     throw new InvalidOperationException("This session cannot continue with this request.");
@@ -557,6 +560,7 @@ public sealed class AgentSessionFacade
             {
                 OrderedAgentRunOutcome.AwaitingApproval => _reserved.Count == 0 ? AgentState.AwaitingApproval : AgentState.Thinking,
                 OrderedAgentRunOutcome.Completed or OrderedAgentRunOutcome.MaxIterations => AgentState.Completed,
+                OrderedAgentRunOutcome.Cancelled => AgentState.Cancelled,
                 _ => AgentState.Error // Unsupported terminal outcomes are not silently presented as success.
             };
             _conversation.Version++;
