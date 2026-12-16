@@ -24,6 +24,7 @@
   <ItemGroup>
     <ProjectReference Include="..\src\Aiursoft.MarkToHtml\Aiursoft.MarkToHtml.csproj" />
     <ProjectReference Include="..\src\Aiursoft.MarkToHtml.AgentExam\Aiursoft.MarkToHtml.AgentExam.csproj" />
+    <ProjectReference Include="..\src\Aiursoft.MarkToHtml.ExamRunner\Aiursoft.MarkToHtml.ExamRunner.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/admin-markdown-editor.js" TargetPath="wwwroot/scripts/admin-markdown-editor.js" CopyToOutputDirectory="PreserveNewest" />

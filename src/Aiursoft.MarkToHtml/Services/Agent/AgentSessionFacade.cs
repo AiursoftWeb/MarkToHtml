@@ -21,6 +21,7 @@ public sealed class AgentSessionFacade
     private readonly AdviceService _advice;
     private readonly IServiceScopeFactory _scopes;
     private readonly ToolRegistry _registry;
+    private readonly IReadOnlySet<string>? _enabledToolNames;
     private ClaudeAgentModelClient _model;
     private OrderedAgentRunner _runner;
     private readonly TranscriptMessage[] _initialTranscript;
@@ -43,7 +44,8 @@ public sealed class AgentSessionFacade
     private bool _traceCorrelationLost;
 
     public AgentSessionFacade(AgentConversation conversation, ClaudeClient client,
-        IServiceScopeFactory scopes, ToolRegistry registry, AdviceService advice)
+        IServiceScopeFactory scopes, ToolRegistry registry, AdviceService advice,
+        IReadOnlySet<string>? enabledToolNames = null)
     {
         ArgumentNullException.ThrowIfNull(conversation);
         ArgumentNullException.ThrowIfNull(scopes);
@@ -55,6 +57,9 @@ public sealed class AgentSessionFacade
         _advice = advice;
         _scopes = scopes;
         _registry = registry;
+        _enabledToolNames = enabledToolNames != null
+            ? new HashSet<string>(enabledToolNames, StringComparer.Ordinal)
+            : null;
         _client = client;
         _feedback = new AgentToolResultMapper
         {
@@ -82,7 +87,8 @@ public sealed class AgentSessionFacade
         AgentConversation conversation;
         lock (_decisions) conversation = _conversation;
         _toolOrder = _registry.AllTools
-            .Where(tool => AgentService.IsToolAvailableForConversation(_registry, conversation, tool.ProtocolTool.Name))
+            .Where(tool => AgentService.IsToolAvailableForConversation(_registry, conversation, tool.ProtocolTool.Name) &&
+                           (_enabledToolNames == null || _enabledToolNames.Contains(tool.ProtocolTool.Name)))
             .Select(tool => tool.ProtocolTool.Name)
             .ToArray();
         _tools = AgentSessionToolFactory.Create(
@@ -91,7 +97,8 @@ public sealed class AgentSessionFacade
             _registry,
             _feedback,
             () => _activeLatestEditorContent,
-            RecordReadToolEvent);
+            RecordReadToolEvent,
+            _enabledToolNames);
     }
 
     private void RecordReadToolEvent(AgentProcessEvent processEvent, List<AgentCitation> citations)

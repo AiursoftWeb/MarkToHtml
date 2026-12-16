@@ -17,14 +17,16 @@ internal static class AgentSessionToolFactory
     internal static IReadOnlyList<IAgentTool> Create(IServiceScopeFactory scopes,
         AgentConversation conversation, ToolRegistry registry, AgentToolResultMapper? feedback = null,
         Func<string?>? getLatestEditorContent = null,
-        Action<AgentProcessEvent, List<AgentCitation>>? onReadToolCompleted = null)
+        Action<AgentProcessEvent, List<AgentCitation>>? onReadToolCompleted = null,
+        IReadOnlySet<string>? enabledToolNames = null)
     {
         ArgumentNullException.ThrowIfNull(scopes);
         ArgumentNullException.ThrowIfNull(conversation);
         ArgumentNullException.ThrowIfNull(registry);
 
         return registry.AllTools
-            .Where(tool => AgentService.IsToolAvailableForConversation(registry, conversation, tool.ProtocolTool.Name))
+            .Where(tool => AgentService.IsToolAvailableForConversation(registry, conversation, tool.ProtocolTool.Name) &&
+                           (enabledToolNames == null || enabledToolNames.Contains(tool.ProtocolTool.Name)))
             .Select(tool =>
             {
                 var isWrite = registry.IsWriteTool(tool.ProtocolTool.Name);

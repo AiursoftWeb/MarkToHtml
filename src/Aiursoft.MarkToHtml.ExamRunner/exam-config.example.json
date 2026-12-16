@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "scenarios": ["Scenarios/**/*.json"],
+  "outputDirectory": "reports",
+  "failBelow": 70,
+  "candidates": [
+    {
+      "id": "aiursoft-background-jobs",
+      "endpoint": "https://ollama.aiursoft.com/v1/messages",
+      "model": "aiursoft-background-jobs:latest",
+      "strategyId": "production",
+      "tools": [
+        "ListMyFoldersAndDocuments",
+        "ReadDocument",
+        "ReadDocumentLines",
+        "ReadFullDocument",
+        "ReplaceText",
+        "SearchAccessibleDocuments"
+      ],
+      "authentication": {
+        "mode": "apiKey",
+        "environmentVariable": "ANTHROPIC_AUTH_TOKEN"
+      },
+      "repetitions": 3,
+      "temperature": 0
+    }
+  ]
+}
