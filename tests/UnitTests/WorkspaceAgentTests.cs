@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Reflection;
+using Aiursoft.Canon.TaskQueue;
 using Aiursoft.MarkToHtml.Controllers;
 using Aiursoft.MarkToHtml.Entities;
 using Aiursoft.MarkToHtml.InMemory;
@@ -27,6 +28,7 @@ public class WorkspaceAgentTests
         services.AddHttpClient();
         services.AddSingleton<IConfiguration>(new ConfigurationBuilder().Build());
         services.AddLogging();
+        services.AddTaskQueueEngine();
         services.AddSingleton<DocumentEmbeddingCache>();
         services.AddScoped<DocumentAccessService>();
         services.AddScoped<DocumentVectorSearchService>();
@@ -197,7 +199,7 @@ public class WorkspaceAgentTests
         };
         RegisterConversation(service, conversation);
 
-        await RunLoop(service, sp, conversation.Id);
+        await RunSession(service, conversation.Id);
 
         // Write tools and active-doc-only tools must NOT be exposed in workspace mode
         var sentTools = client.Requests[0].Tools!.Select(t => t.Name).ToList();
@@ -236,12 +238,17 @@ public class WorkspaceAgentTests
             await db.SaveChangesAsync();
         }
 
-        var client = new ScriptedClient(sp.GetRequiredService<IServiceScopeFactory>(), _ => new ClaudeResponse
-        {
-            Content = [ClaudeContentBlock.TextBlock("Done")]
-        });
+        var client = new ScriptedClient(sp.GetRequiredService<IServiceScopeFactory>(), index => index == 0
+            ? new ClaudeResponse
+            {
+                Content = [ClaudeContentBlock.ToolUse("tc-1", "ReplaceText", new() { ["oldString"] = "Original", ["newString"] = "Hacked" })]
+            }
+            : new ClaudeResponse
+            {
+                Content = [ClaudeContentBlock.TextBlock("Done")]
+            });
         var adviceService = new AdviceService();
-        var service = new AgentService(null!, new ToolRegistry(sp), adviceService, client,
+        var service = new AgentService(sp.GetRequiredService<ServiceTaskQueue>(), new ToolRegistry(sp), adviceService, client,
             sp.GetRequiredService<IServiceScopeFactory>(), NullLogger<AgentService>.Instance);
 
         var conversation = new AgentConversation
@@ -250,7 +257,6 @@ public class WorkspaceAgentTests
             DocumentId = docId,
             DocumentContent = "Original paragraph",
             CanEditDocument = true,
-            State = AgentState.AwaitingApproval,
             Messages =
             [
                 new ToolMessagesItem { Role = "system", Content = "sys" },
@@ -259,18 +265,16 @@ public class WorkspaceAgentTests
         };
         RegisterConversation(service, conversation);
 
-        var advice = adviceService.Create(
-            conversation.Id, "ReplaceText", "Edit Document", "Edit",
-            new Dictionary<string, object?> { ["oldString"] = "Original", ["newString"] = "Hacked" },
-            "Original -> Hacked", "tc-1", documentContentSnapshot: conversation.DocumentContent);
-        adviceService.UpdateStatus(advice.Id, AdviceStatus.Approved);
+        await RunSession(service, conversation.Id);
+        var advice = adviceService.GetPendingForConversation(conversation.Id).Single();
 
-        await RunAdvice(service, sp, conversation.Id, advice.Id, latestContent: null);
+        service.ApproveAdvice(conversation.Id, advice.Id);
+        await DrainDecisions(sp);
 
         Assert.AreEqual(AdviceStatus.Failed, advice.Status);
         StringAssert.Contains(advice.Error!, "Permission denied");
         Assert.IsFalse(conversation.CanEditDocument);
-        Assert.AreEqual(0, client.Requests.Count, "Should not resume LLM loop after permission revocation.");
+        Assert.AreEqual(1, client.Requests.Count, "Should not resume LLM loop after permission revocation.");
 
         using var verifyScope = sp.CreateScope();
         var verifyDb = verifyScope.ServiceProvider.GetRequiredService<TemplateDbContext>();
@@ -298,12 +302,23 @@ public class WorkspaceAgentTests
             await db.SaveChangesAsync();
         }
 
-        var client = new ScriptedClient(sp.GetRequiredService<IServiceScopeFactory>(), _ => new ClaudeResponse
+        var client = new ScriptedClient(sp.GetRequiredService<IServiceScopeFactory>(), index => index switch
         {
-            Content = [ClaudeContentBlock.TextBlock("Applied!")]
+            0 => new ClaudeResponse
+            {
+                Content = [ClaudeContentBlock.ToolUse("tc-1", "ReplaceText", new() { ["oldString"] = "Footer original", ["newString"] = "Footer updated by AI" })]
+            },
+            1 => new ClaudeResponse
+            {
+                Content = [ClaudeContentBlock.ToolUse("tc-2", "ReplaceText", new() { ["oldString"] = "Middle section", ["newString"] = "AI middle" })]
+            },
+            _ => new ClaudeResponse
+            {
+                Content = [ClaudeContentBlock.TextBlock("Applied!")]
+            }
         });
         var adviceService = new AdviceService();
-        var service = new AgentService(null!, new ToolRegistry(sp), adviceService, client,
+        var service = new AgentService(sp.GetRequiredService<ServiceTaskQueue>(), new ToolRegistry(sp), adviceService, client,
             sp.GetRequiredService<IServiceScopeFactory>(), NullLogger<AgentService>.Instance);
 
         var conversation = new AgentConversation
@@ -312,24 +327,21 @@ public class WorkspaceAgentTests
             DocumentId = docId,
             DocumentContent = "Intro original\n\nMiddle section\n\nFooter original",
             CanEditDocument = true,
-            State = AgentState.AwaitingApproval,
             Messages =
             [
                 new ToolMessagesItem { Role = "system", Content = "sys" },
-                new ToolMessagesItem { Role = "user", Content = "Update footer" }
+                new ToolMessagesItem { Role = "user", Content = "Update footer and middle" }
             ]
         };
         RegisterConversation(service, conversation);
 
         // Case 1: User edited Intro manually before clicking Approve on Footer change -> BOTH preserved!
-        var advice1 = adviceService.Create(
-            conversation.Id, "ReplaceText", "Edit Document", "Edit",
-            new Dictionary<string, object?> { ["oldString"] = "Footer original", ["newString"] = "Footer updated by AI" },
-            "Footer", "tc-1");
-        adviceService.UpdateStatus(advice1.Id, AdviceStatus.Approved);
+        await RunSession(service, conversation.Id);
+        var advice1 = adviceService.GetPendingForConversation(conversation.Id).Single();
 
         var liveWithManualIntro = "Intro edited by user\n\nMiddle section\n\nFooter original";
-        await RunAdvice(service, sp, conversation.Id, advice1.Id, liveWithManualIntro);
+        service.ApproveAdvice(conversation.Id, advice1.Id, liveWithManualIntro);
+        await DrainDecisions(sp);
 
         Assert.AreEqual(AdviceStatus.Executed, advice1.Status);
         Assert.AreEqual("Intro edited by user\n\nMiddle section\n\nFooter updated by AI", conversation.DocumentContent);
@@ -343,18 +355,21 @@ public class WorkspaceAgentTests
         }
 
         // Case 2: User edited the exact same target text before approving -> Conflict detected, DB untouched!
-        var advice2 = adviceService.Create(
-            conversation.Id, "ReplaceText", "Edit Document", "Edit",
-            new Dictionary<string, object?> { ["oldString"] = "Middle section", ["newString"] = "AI middle" },
-            "Middle", "tc-2");
-        adviceService.UpdateStatus(advice2.Id, AdviceStatus.Approved);
-
+        var advice2 = adviceService.GetPendingForConversation(conversation.Id).Single();
         var conflictingLive = "Intro edited by user\n\nUser rewrote middle completely\n\nFooter updated by AI";
-        await RunAdvice(service, sp, conversation.Id, advice2.Id, conflictingLive);
+        service.ApproveAdvice(conversation.Id, advice2.Id, conflictingLive);
+        await DrainDecisions(sp);
 
         Assert.AreEqual(AdviceStatus.Failed, advice2.Status);
         StringAssert.Contains(advice2.Error!, "Conflict");
         Assert.AreEqual(conflictingLive, conversation.DocumentContent);
+
+        using (var checkScope = sp.CreateScope())
+        {
+            var db = checkScope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var persisted = await db.MarkdownDocuments.FindAsync(docId);
+            Assert.AreEqual("Intro edited by user\n\nMiddle section\n\nFooter updated by AI", persisted!.Content);
+        }
     }
 
     [TestMethod]
@@ -378,12 +393,21 @@ public class WorkspaceAgentTests
             await db.SaveChangesAsync();
         }
 
-        var client = new ScriptedClient(sp.GetRequiredService<IServiceScopeFactory>(), _ => new ClaudeResponse
-        {
-            Content = [ClaudeContentBlock.TextBlock("Both edits applied!")]
-        });
+        var client = new ScriptedClient(sp.GetRequiredService<IServiceScopeFactory>(), index => index == 0
+            ? new ClaudeResponse
+            {
+                Content =
+                [
+                    ClaudeContentBlock.ToolUse("tc-1", "ReplaceText", new() { ["oldString"] = "Timeout: 30s", ["newString"] = "Timeout: 10s" }),
+                    ClaudeContentBlock.ToolUse("tc-2", "ReplaceText", new() { ["oldString"] = "Alerts: email only", ["newString"] = "Alerts: AlertCenter" })
+                ]
+            }
+            : new ClaudeResponse
+            {
+                Content = [ClaudeContentBlock.TextBlock("Both edits applied!")]
+            });
         var adviceService = new AdviceService();
-        var service = new AgentService(null!, new ToolRegistry(sp), adviceService, client,
+        var service = new AgentService(sp.GetRequiredService<ServiceTaskQueue>(), new ToolRegistry(sp), adviceService, client,
             sp.GetRequiredService<IServiceScopeFactory>(), NullLogger<AgentService>.Instance);
 
         var conversation = new AgentConversation
@@ -392,7 +416,6 @@ public class WorkspaceAgentTests
             DocumentId = docId,
             DocumentContent = initialContent,
             CanEditDocument = true,
-            State = AgentState.AwaitingApproval,
             Messages =
             [
                 new ToolMessagesItem { Role = "system", Content = "sys" },
@@ -401,28 +424,26 @@ public class WorkspaceAgentTests
         };
         RegisterConversation(service, conversation);
 
-        var advice1 = adviceService.Create(
-            conversation.Id, "ReplaceText", "Edit Document", "Edit",
-            new Dictionary<string, object?> { ["oldString"] = "Timeout: 30s", ["newString"] = "Timeout: 10s" },
-            "Timeout", "tc-1", documentContentSnapshot: initialContent);
-        var advice2 = adviceService.Create(
-            conversation.Id, "ReplaceText", "Edit Document", "Edit",
-            new Dictionary<string, object?> { ["oldString"] = "Alerts: email only", ["newString"] = "Alerts: AlertCenter" },
-            "Alerts", "tc-2", documentContentSnapshot: initialContent);
+        await RunSession(service, conversation.Id);
+        var pending = adviceService.GetPendingForConversation(conversation.Id);
+        var advice1 = pending.Single(a => a.ToolCallId == "tc-1");
+        var advice2 = pending.Single(a => a.ToolCallId == "tc-2");
 
         // User rapidly approves BOTH before Monaco polls Advice 1's update, so both requests carry the stale initialContent
-        adviceService.UpdateStatus(advice1.Id, AdviceStatus.Approved);
-        adviceService.UpdateStatus(advice2.Id, AdviceStatus.Approved);
+        service.ApproveAdvice(conversation.Id, advice1.Id, initialContent);
+        service.ApproveAdvice(conversation.Id, advice2.Id, initialContent);
 
-        await Task.WhenAll(
-            RunAdvice(service, sp, conversation.Id, advice1.Id, initialContent),
-            RunAdvice(service, sp, conversation.Id, advice2.Id, initialContent));
+        var queue = sp.GetRequiredService<ServiceTaskQueue>();
+        var queued = queue.GetPendingTasks().ToArray();
+        Assert.AreEqual(2, queued.Length);
+        IServiceProvider executionServices = sp;
+        await Task.WhenAll(queued.Select(t => t.TaskAction(executionServices)));
 
         Assert.AreEqual(AdviceStatus.Executed, advice1.Status);
         Assert.AreEqual(AdviceStatus.Executed, advice2.Status);
         StringAssert.Contains(conversation.DocumentContent, "Timeout: 10s");
         StringAssert.Contains(conversation.DocumentContent, "Alerts: AlertCenter");
-        Assert.AreEqual(1, client.Requests.Count, "ReAct loop must resume exactly once after all approved advices settle.");
+        Assert.AreEqual(2, client.Requests.Count, "Agent session must resume exactly once after all approved advices settle.");
 
         using var verifyScope = sp.CreateScope();
         var verifyDb = verifyScope.ServiceProvider.GetRequiredService<TemplateDbContext>();
@@ -490,13 +511,18 @@ public class WorkspaceAgentTests
         ((ConcurrentDictionary<Guid, AgentConversation>)field.GetValue(service)!)[conversation.Id] = conversation;
     }
 
-    private static Task RunLoop(AgentService service, IServiceProvider sp, Guid conversationId) =>
-        (Task)typeof(AgentService).GetMethod("ExecuteReActLoop", BindingFlags.Instance | BindingFlags.NonPublic)!
-            .Invoke(service, [sp, conversationId])!;
+    private static Task RunSession(AgentService service, Guid conversationId) =>
+        (Task)typeof(AgentService).GetMethod("ExecuteSession", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .Invoke(service, [conversationId])!;
 
-    private static Task RunAdvice(AgentService service, IServiceProvider sp, Guid conversationId, Guid adviceId, string? latestContent) =>
-        (Task)typeof(AgentService).GetMethod("ExecuteAdviceAndResumeWithContentAsync", BindingFlags.Instance | BindingFlags.NonPublic)!
-            .Invoke(service, [sp, conversationId, adviceId, latestContent])!;
+    private static async Task DrainDecisions(IServiceProvider sp)
+    {
+        var queue = sp.GetRequiredService<ServiceTaskQueue>();
+        foreach (var task in queue.GetPendingTasks().ToArray())
+        {
+            await task.TaskAction(sp);
+        }
+    }
 
     private sealed class ScriptedClient(IServiceScopeFactory scopes, Func<int, ClaudeResponse> respond)
         : ClaudeClient(scopes, NullLogger<ClaudeClient>.Instance)

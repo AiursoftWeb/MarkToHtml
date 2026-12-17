@@ -56,4 +56,24 @@ public class ToolRegistry : ISingletonDependency
     {
         return _allTools.FirstOrDefault(t => t.ProtocolTool.Name == toolName);
     }
+
+    public static IReadOnlyList<string> GetRegisteredToolNames()
+    {
+        var names = new List<string>();
+        var toolTypes = typeof(ToolRegistry).Assembly.GetTypes()
+            .Where(t => t.GetCustomAttribute<McpServerToolTypeAttribute>() != null);
+
+        foreach (var type in toolTypes)
+        {
+            foreach (var method in type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly))
+            {
+                var toolAttr = method.GetCustomAttribute<McpServerToolAttribute>();
+                if (toolAttr == null) continue;
+                names.Add(toolAttr.Name ?? method.Name);
+            }
+        }
+
+        names.Sort(StringComparer.Ordinal);
+        return names;
+    }
 }

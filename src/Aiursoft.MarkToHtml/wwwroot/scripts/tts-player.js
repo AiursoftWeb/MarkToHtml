@@ -27,12 +27,32 @@ class TtsPlayer {
         // State machine: idle → playing → paused → playing → ... → idle
         this.state = 'idle';
         this.abortController = null;
+        this.voicesAbortController = null;
+        this._unloading = false;
         this.currentAudio = null;
         /** @type {string[]} */
         this.chunks = [];
         this.nextIdx = 0;
         /** @type {HTMLAudioElement|null} */
         this.preloaded = null;
+
+        this._onBeforeUnload = () => {
+            this._unloading = true;
+            if (this.voicesAbortController) {
+                this.voicesAbortController.abort();
+            }
+        };
+        this._onPageHide = () => {
+            this._unloading = true;
+            if (this.voicesAbortController) {
+                this.voicesAbortController.abort();
+            }
+            if (this.abortController) {
+                this.abortController.abort();
+            }
+        };
+        window.addEventListener('beforeunload', this._onBeforeUnload);
+        window.addEventListener('pagehide', this._onPageHide);
 
         if (this.button) {
             this.button.addEventListener('click', () => this.toggle());
@@ -86,6 +106,10 @@ class TtsPlayer {
     }
 
     destroy() {
+        if (this.voicesAbortController) {
+            this.voicesAbortController.abort();
+            this.voicesAbortController = null;
+        }
         if (this.abortController) {
             this.abortController.abort();
             this.abortController = null;
@@ -114,8 +138,9 @@ class TtsPlayer {
 
     async _loadVoices() {
         if (!this.voiceSelect) return;
+        this.voicesAbortController = new AbortController();
         try {
-            var response = await fetch('/tts/voices');
+            var response = await fetch('/tts/voices', { signal: this.voicesAbortController.signal });
             if (!response.ok) {
                 this.voiceSelect.classList.add('d-none');
                 return;
@@ -138,6 +163,9 @@ class TtsPlayer {
             }
             this.voiceSelect.classList.remove('d-none');
         } catch (e) {
+            if (e?.name === 'AbortError' || this._unloading || this.voicesAbortController?.signal.aborted) {
+                return;
+            }
             console.error('Failed to load TTS voices:', e);
             this.voiceSelect.classList.add('d-none');
         }
