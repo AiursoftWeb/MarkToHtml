@@ -22,8 +22,6 @@
     <PackageReference Include="MSTest.TestAdapter" Version="4.5.3" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\src\Aiursoft.MarkToHtml\Aiursoft.MarkToHtml.csproj" />
-    <ProjectReference Include="..\src\Aiursoft.MarkToHtml.AgentExam\Aiursoft.MarkToHtml.AgentExam.csproj" />
     <ProjectReference Include="..\src\Aiursoft.MarkToHtml.ExamRunner\Aiursoft.MarkToHtml.ExamRunner.csproj" />
   </ItemGroup>
   <ItemGroup>
