@@ -16,22 +16,23 @@ public class OrderedAgentRunnerContractTests
         var paused = await fixture.Runner.RunAsync(fixture.Request);
 
         CollectionAssert.AreEqual(new[] { "r1", "r2" }, fixture.Executed.ToArray());
-        Assert.AreEqual(OrderedAgentRunOutcome.AwaitingApproval, paused.Outcome);
+        Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, paused.Outcome);
         Assert.AreEqual(1, fixture.Model.Requests.Count);
-        Assert.AreEqual(0, paused.Results.Count); // Partial results belong to the checkpoint.
-        CollectionAssert.AreEqual(new[] { "r1", "r2" }, paused.Checkpoint!.CompletedResults.Select(x => x.CallId).ToArray());
-        Assert.AreEqual(2, paused.Checkpoint.CompletedTraces.Count);
+        CollectionAssert.AreEqual(new[] { "r1", "r2" }, paused.Results.Select(x => x.CallId).ToArray());
+        CollectionAssert.AreEqual(new[] { "w1", "w2" }, paused.PendingCalls.Select(x => x.Id).ToArray());
+        Assert.AreEqual(2, paused.Traces.Count);
         Assert.AreEqual(0, paused.Transcript.Count(x => x.Role == TranscriptRole.Tool));
 
-        var partial = await fixture.Runner.ResolveAsync(paused.Checkpoint!, fixture.Tools, "w1", ApprovalDecision.Execute);
+        var partial = await fixture.Runner.ResolveAsync(paused.Checkpoint!, fixture.Tools, "w1", ApprovalDecision.Execute, fixture.Options);
         CollectionAssert.AreEqual(new[] { "r1", "r2", "w1" }, fixture.Executed.ToArray());
-        Assert.AreEqual(OrderedAgentRunOutcome.AwaitingApproval, partial.Outcome);
+        Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, partial.Outcome);
         Assert.AreEqual(1, fixture.Model.Requests.Count);
-        Assert.AreEqual(3, partial.Checkpoint!.CompletedResults.Count);
-        Assert.AreEqual(3, partial.Checkpoint.CompletedTraces.Count);
+        Assert.AreEqual(3, partial.Results.Count);
+        Assert.AreEqual(3, partial.Traces.Count);
+        CollectionAssert.AreEqual(new[] { "w2" }, partial.PendingCalls.Select(x => x.Id).ToArray());
 
-        var completed = await fixture.Runner.ResolveAsync(partial.Checkpoint!, fixture.Tools, "w2", ApprovalDecision.Execute);
-        Assert.AreEqual(OrderedAgentRunOutcome.Completed, completed.Outcome);
+        var completed = await fixture.Runner.ResolveAsync(partial.Checkpoint!, fixture.Tools, "w2", ApprovalDecision.Execute, fixture.Options);
+        Assert.AreEqual(AgentRunOutcome.Completed, completed.Outcome);
         Assert.AreEqual("done", completed.FinalText);
         Assert.IsNull(completed.Checkpoint);
         Assert.AreEqual(2, fixture.Model.Requests.Count);
@@ -45,16 +46,19 @@ public class OrderedAgentRunnerContractTests
     {
         using var fixture = new Fixture(Calls(Write("w1"), Write("w2")), Done());
         var paused = await fixture.Runner.RunAsync(fixture.Request);
-        var partial = await fixture.Runner.ResolveAsync(paused.Checkpoint!, fixture.Tools, "w1", ApprovalDecision.Execute);
-        var completed = await fixture.Runner.ResolveAsync(partial.Checkpoint!, fixture.Tools, "w2", ApprovalDecision.Reject);
+        var partial = await fixture.Runner.ResolveAsync(paused.Checkpoint!, fixture.Tools, "w1", ApprovalDecision.Execute, fixture.Options);
+        var completed = await fixture.Runner.ResolveAsync(partial.Checkpoint!, fixture.Tools, "w2", ApprovalDecision.Reject, fixture.Options);
 
         CollectionAssert.AreEqual(new[] { "w1" }, fixture.Executed.ToArray());
         Assert.AreEqual(2, fixture.Model.Requests.Count);
-        Assert.AreEqual(OrderedAgentRunOutcome.Completed, completed.Outcome);
+        Assert.AreEqual(AgentRunOutcome.Completed, completed.Outcome);
         var rejected = completed.Results.Single(x => x.CallId == "w2");
         Assert.AreEqual(ToolOutcome.Rejected, rejected.Outcome);
         // Canonical evidence stays generic; ClaudeAgentModelClient projects legacy text at the wire boundary.
         Assert.AreEqual("Tool call rejected.", rejected.Error);
+        var rejectedTrace = completed.Traces.Single(x => x.CallId == "w2");
+        Assert.AreEqual(ToolOutcome.Rejected, rejectedTrace.Outcome);
+        Assert.AreEqual("Tool call rejected.", rejectedTrace.Error);
         Assert.AreEqual(ToolOutcome.Rejected, fixture.Model.Requests[1].Transcript
             .Single(x => x.Role == TranscriptRole.Tool).ToolResults[1].Outcome);
     }
@@ -69,10 +73,10 @@ public class OrderedAgentRunnerContractTests
             Assert.AreEqual(i, result.Iterations);
             Assert.AreEqual(10, result.Checkpoint!.MaxIterations);
             Assert.AreEqual(i, fixture.Model.Requests.Count);
-            result = await fixture.Runner.ResolveAsync(result.Checkpoint!, fixture.Tools, $"w{i}", ApprovalDecision.Execute);
+            result = await fixture.Runner.ResolveAsync(result.Checkpoint!, fixture.Tools, $"w{i}", ApprovalDecision.Execute, fixture.Options);
         }
 
-        Assert.AreEqual(OrderedAgentRunOutcome.MaxIterations, result.Outcome);
+        Assert.AreEqual(AgentRunOutcome.MaxIterations, result.Outcome);
         Assert.AreEqual(10, result.Iterations);
         Assert.AreEqual(10, fixture.Model.Requests.Count);
         Assert.AreEqual(10, fixture.Executed.Count);
@@ -85,10 +89,11 @@ public class OrderedAgentRunnerContractTests
         using var fixture = new Fixture(Calls(Write("w1")), Done());
         fixture.WriteHandler = _ => throw new InvalidOperationException("sensitive detail");
         var paused = await fixture.Runner.RunAsync(fixture.Request);
-        var result = await fixture.Runner.ResolveAsync(paused.Checkpoint!, fixture.Tools, "w1", ApprovalDecision.Execute);
-        Assert.AreEqual(OrderedAgentRunOutcome.Completed, result.Outcome);
+        var result = await fixture.Runner.ResolveAsync(paused.Checkpoint!, fixture.Tools, "w1", ApprovalDecision.Execute, fixture.Options);
+        Assert.AreEqual(AgentRunOutcome.Completed, result.Outcome);
         Assert.AreEqual(ToolOutcome.Failed, result.Results.Single().Outcome);
         Assert.AreEqual("Tool execution failed.", result.Results.Single().Error);
+        Assert.AreEqual("sensitive detail", result.Traces.Single().Error);
         Assert.AreEqual(2, fixture.Model.Requests.Count);
     }
 
@@ -99,8 +104,10 @@ public class OrderedAgentRunnerContractTests
         var paused = await fixture.Runner.RunAsync(fixture.Request);
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();
-        await Assert.ThrowsExactlyAsync<TaskCanceledException>(() =>
-            fixture.Runner.ResolveAsync(paused.Checkpoint!, fixture.Tools, "w1", ApprovalDecision.Execute, cancellation.Token).AsTask());
+        var cancelledBefore = await fixture.Runner.ResolveAsync(
+            paused.Checkpoint!, fixture.Tools, "w1", ApprovalDecision.Execute, fixture.Options, cancellation.Token);
+        Assert.AreEqual(AgentRunOutcome.Cancelled, cancelledBefore.Outcome);
+        Assert.IsNull(cancelledBefore.Checkpoint);
         Assert.AreEqual(0, fixture.Executed.Count);
 
         using var duringDispatch = new CancellationTokenSource();
@@ -112,10 +119,11 @@ public class OrderedAgentRunnerContractTests
             dispatchToken.ThrowIfCancellationRequested();
             return Task.CompletedTask;
         };
-        // A caller must not retry the old checkpoint after this exception. Production has
-        // no in-flight cancellation API; facade failure/no-replay is tested at its boundary.
-        await Assert.ThrowsExactlyAsync<OperationCanceledException>(() =>
-            fixture.Runner.ResolveAsync(paused.Checkpoint!, fixture.Tools, "w1", ApprovalDecision.Execute, duringDispatch.Token).AsTask());
+        // A caller must not retry the old checkpoint after cancellation.
+        var cancelledDuring = await fixture.Runner.ResolveAsync(
+            paused.Checkpoint!, fixture.Tools, "w1", ApprovalDecision.Execute, fixture.Options, duringDispatch.Token);
+        Assert.AreEqual(AgentRunOutcome.Cancelled, cancelledDuring.Outcome);
+        Assert.IsNull(cancelledDuring.Checkpoint);
         CollectionAssert.AreEqual(new[] { "w1" }, fixture.Executed.ToArray());
         Assert.AreEqual(1, fixture.Model.Requests.Count);
     }
@@ -145,7 +153,11 @@ public class OrderedAgentRunnerContractTests
         public List<string> Executed { get; } = [];
         public Func<string, Task>? WriteHandler { get; set; }
         public ScriptedModel Model { get; }
-        public OrderedAgentRunner Runner { get; }
+        public IResumableAgentRunner Runner { get; }
+        public AgentRunOptions Options { get; } = new(
+            MaxConcurrency: 1,
+            MaxIterations: 10,
+            ApprovalMode: ApprovalBatchMode.Checkpointed);
         public IAgentTool[] Tools { get; }
         public AgentRunRequest Request { get; }
         public TranscriptMessage[] Initial { get; } = [TranscriptMessage.User("initial")];
@@ -168,8 +180,8 @@ public class OrderedAgentRunnerContractTests
                 return $"wrote {id}";
             });
             Tools = [read, write];
-            Runner = new OrderedAgentRunner(Model);
-            Request = new AgentRunRequest(Initial, Tools, new AgentRunOptions(MaxIterations: 10));
+            Runner = AgentRunnerFactory.CreateBounded(Model);
+            Request = new AgentRunRequest(Initial, Tools, Options);
         }
 
         public void Dispose() => _services.Dispose();

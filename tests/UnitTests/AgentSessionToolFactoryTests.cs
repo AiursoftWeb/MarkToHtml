@@ -86,11 +86,12 @@ public class AgentSessionToolFactoryTests
             Assert.AreEqual($"1|{finalContent}", request.Transcript.Last().ToolResults.Single().Output!.Value<string>());
             return new AgentModelResponse([new TextBlock("verified")]);
         });
-        var runner = new OrderedAgentRunner(model);
-        var request = new AgentRunRequest([TranscriptMessage.User("edit")], tools, new AgentRunOptions(MaxIterations: 10));
+        var runner = AgentRunnerFactory.CreateBounded(model);
+        var options = new AgentRunOptions(MaxConcurrency: 1, MaxIterations: 10, ApprovalMode: ApprovalBatchMode.Checkpointed);
+        var request = new AgentRunRequest([TranscriptMessage.User("edit")], tools, options);
 
         var paused = await runner.RunAsync(request);
-        Assert.AreEqual(OrderedAgentRunOutcome.AwaitingApproval, paused.Outcome);
+        Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, paused.Outcome);
         Assert.AreEqual(1, model.Requests);
         Assert.AreEqual("Original document", conversation.DocumentContent);
         Assert.AreEqual("Original document", Stored(provider).Content);
@@ -98,25 +99,25 @@ public class AgentSessionToolFactoryTests
         Assert.IsFalse(conversation.DocumentContentUpdated);
         Assert.AreEqual(2, observedScopes.Count);
         CollectionAssert.AreEqual(new[] { "1|Original document", "1|Original document" },
-            paused.Checkpoint!.CompletedResults.Select(result => result.Output!.Value<string>()).ToArray());
+            paused.Results.Select(result => result.Output!.Value<string>()).ToArray());
         // Neither returned checkpoints nor the model's own argument objects can alter approval input.
-        var checkpoint = paused.Checkpoint.DeepCopy();
-        paused.Checkpoint.Resolutions.Single(item => item.Call.Id == "w1").Call.Arguments["newString"] = "tampered checkpoint";
+        var checkpoint = paused.Checkpoint!.DeepCopy();
+        paused.Checkpoint.CurrentBatch.Single(item => item.Call.Id == "w1").Call.Arguments["newString"] = "tampered checkpoint";
         firstWrite.Call.Arguments["newString"] = "tampered model";
 
-        var partial = await runner.ResolveAsync(checkpoint, tools, "w1", ApprovalDecision.Execute);
-        Assert.AreEqual(OrderedAgentRunOutcome.AwaitingApproval, partial.Outcome);
+        var partial = await runner.ResolveAsync(checkpoint, tools, "w1", ApprovalDecision.Execute, options);
+        Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, partial.Outcome);
         Assert.AreEqual(1, model.Requests);
         Assert.AreEqual("Edited document", conversation.DocumentContent);
         Assert.AreEqual("Edited document", Stored(provider).Content);
         Assert.IsTrue(conversation.DocumentContentUpdated);
         Assert.IsTrue(Stored(provider).UpdatedAt > previousUpdate);
-        var approvedArguments = partial.Checkpoint!.Resolutions.Single(item => item.Call.Id == "w1").Call.Arguments;
+        var approvedArguments = partial.Checkpoint!.CurrentBatch.Single(item => item.Call.Id == "w1").Call.Arguments;
         Assert.IsTrue(JToken.DeepEquals(originalArguments, approvedArguments));
         var afterFirstWrite = Stored(provider).UpdatedAt;
 
-        var completed = await runner.ResolveAsync(partial.Checkpoint!, tools, "w2", rejectLast ? ApprovalDecision.Reject : ApprovalDecision.Execute);
-        Assert.AreEqual(OrderedAgentRunOutcome.Completed, completed.Outcome);
+        var completed = await runner.ResolveAsync(partial.Checkpoint!, tools, "w2", rejectLast ? ApprovalDecision.Reject : ApprovalDecision.Execute, options);
+        Assert.AreEqual(AgentRunOutcome.Completed, completed.Outcome);
         Assert.AreEqual("verified", completed.FinalText);
         Assert.AreEqual(3, model.Requests);
         Assert.AreEqual(finalContent, Stored(provider).Content);
@@ -142,11 +143,12 @@ public class AgentSessionToolFactoryTests
         var model = new ScriptedModel((index, _) => index == 0
             ? Calls(write ? Replacement("call", "Original", "Edited") : Read("call"))
             : new AgentModelResponse([new TextBlock("continued")]));
-        var runner = new OrderedAgentRunner(model);
+        var runner = AgentRunnerFactory.CreateBounded(model);
+        var options = new AgentRunOptions(MaxConcurrency: 1, ApprovalMode: ApprovalBatchMode.Checkpointed);
         var tools = AgentSessionToolFactory.Create(provider.GetRequiredService<IServiceScopeFactory>(), conversation, registry);
-        var request = new AgentRunRequest([TranscriptMessage.User("test")], tools);
+        var request = new AgentRunRequest([TranscriptMessage.User("test")], tools, options);
         var result = await runner.RunAsync(request);
-        if (write) result = await runner.ResolveAsync(result.Checkpoint!, tools, "call", ApprovalDecision.Execute);
+        if (write) result = await runner.ResolveAsync(result.Checkpoint!, tools, "call", ApprovalDecision.Execute, options);
 
         var output = result.Results.Single();
         if (write)

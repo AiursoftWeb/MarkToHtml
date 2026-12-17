@@ -243,17 +243,18 @@ public class ClaudeAgentModelClientTests
             })
         };
         var adapter = new ClaudeAgentModelClient(client, tools.Select(tool => tool.Definition.Name));
-        var runner = new OrderedAgentRunner(adapter);
-        var request = new AgentRunRequest([TranscriptMessage.User("edit")], tools);
+        var runner = AgentRunnerFactory.CreateBounded(adapter);
+        var options = new AgentRunOptions(MaxConcurrency: 1, ApprovalMode: ApprovalBatchMode.Checkpointed);
+        var request = new AgentRunRequest([TranscriptMessage.User("edit")], tools, options);
         var paused = await runner.RunAsync(request);
         var pausedUi = AgentHistoryMapper.ProjectForUi(paused, adapter.GetReasoningSnapshot());
         Assert.AreEqual("original reasoning", pausedUi[1].ReasoningContent);
         Assert.AreEqual("read", pausedUi.Last().ToolCallId);
-        var partial = await runner.ResolveAsync(paused.Checkpoint!, tools, "approve", ApprovalDecision.Execute);
+        var partial = await runner.ResolveAsync(paused.Checkpoint!, tools, "approve", ApprovalDecision.Execute, options);
         Assert.AreEqual(1, client.Calls);
         client.Response = new ClaudeResponse { ReasoningContent = "final reasoning", Content = [ClaudeContentBlock.TextBlock("done")] };
 
-        var completed = await runner.ResolveAsync(partial.Checkpoint!, tools, "reject", ApprovalDecision.Reject);
+        var completed = await runner.ResolveAsync(partial.Checkpoint!, tools, "reject", ApprovalDecision.Reject, options);
         var completedUi = AgentHistoryMapper.ProjectForUi(completed, adapter.GetReasoningSnapshot());
         Assert.AreEqual("final reasoning", completedUi.Last().ReasoningContent);
         Assert.AreEqual("done", completedUi.Last().Content);

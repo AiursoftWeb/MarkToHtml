@@ -1,4 +1,4 @@
-using Aiursoft.AgentKit.AgentRunner;
+using Aiursoft.AgentKit;
 using Aiursoft.AgentKit.Evaluator;
 using Aiursoft.AgentKit.Messages;
 using Aiursoft.MarkToHtml.Services.Agent;
@@ -35,10 +35,10 @@ internal static class AgentSessionEvidenceAdapter
             foreach (var call in message.ToolCalls)
             {
                 // Completed batches have one adjacent tool message. Partial batches retain
-                // results only in checkpoint resolutions, not run.Results or transcript.
+                // results in checkpoint CurrentBatch (as well as run.Results snapshot).
                 var result = batch + 1 < run.Transcript.Count
                     ? run.Transcript[batch + 1].ToolResults.SingleOrDefault(item => item.CallId == call.Id)
-                    : run.Checkpoint?.Resolutions.SingleOrDefault(item => item.Call.Id == call.Id)?.Result;
+                    : run.Checkpoint?.CurrentBatch.SingleOrDefault(item => item.Call.Id == call.Id)?.Result;
                 if (result != null && result.Name != call.Name)
                     throw new InvalidOperationException("Canonical tool correlation is inconsistent.");
                 resolutions.Add(new JObject
@@ -51,17 +51,14 @@ internal static class AgentSessionEvidenceAdapter
             }
         }
 
-        // Supplemental observations preserve exact batch identity across runner coalescing;
-        // canonical Run collections are deliberately not rewritten. Without a ledger retain
-        // the strict positional check for standalone snapshots.
-        var traces = snapshot.ObservedTraces == null
-            ? run.Checkpoint?.CompletedTraces ?? run.Traces
-            : dispatched.Where(item => snapshot.ObservedTraces.ContainsKey((item.Batch, item.Call.Id)))
-                .Select(item => snapshot.ObservedTraces[(item.Batch, item.Call.Id)]).ToArray();
-        var correlated = traces.Count == dispatched.Count &&
-            (snapshot.ObservedTraces == null || snapshot.ObservedTraces.Count == dispatched.Count) &&
+        // BoundedAgentRunner preserves every trace across turns and reused call IDs without coalescing,
+        // including Rejected traces. Filter to executed dispatches (Succeeded/Failed) for tool evidence.
+        var traces = run.Traces
+            .Where(trace => trace.Outcome is ToolOutcome.Succeeded or ToolOutcome.Failed)
+            .ToArray();
+        var correlated = traces.Length == dispatched.Count &&
             dispatched.All(item => availableTools.Contains(item.Call.Name));
-        for (var i = 0; correlated && i < traces.Count; i++)
+        for (var i = 0; correlated && i < traces.Length; i++)
         {
             var trace = traces[i];
             var item = dispatched[i];
@@ -73,7 +70,7 @@ internal static class AgentSessionEvidenceAdapter
                     trace.Duration, $"{item.Batch}:{item.Call.Id}", item.Result.Outcome));
         }
         if (!correlated) tools.Clear();
-        var valid = correlated && run.Outcome == OrderedAgentRunOutcome.Completed;
+        var valid = correlated && run.Outcome == AgentRunOutcome.Completed;
         return new EvaluationStepEvidence(stepIndex, null, null, tools.ToArray(), new JObject
         {
             ["DocumentContent"] = documentContent,
@@ -83,6 +80,6 @@ internal static class AgentSessionEvidenceAdapter
             ["Resolutions"] = resolutions
         }, run.FinalText, run.Iterations, TimeSpan.Zero, valid,
             !correlated ? "Canonical dispatch traces cannot be correlated without loss." :
-            valid ? null : $"Agent turn ended with outcome '{run.Outcome}'.");
+            valid ? null : AgentRunEvidenceAdapter.FormatFailureError(run));
     }
 }

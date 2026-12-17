@@ -1,5 +1,4 @@
 using Aiursoft.AgentKit;
-using Aiursoft.AgentKit.AgentRunner;
 using Aiursoft.AgentKit.Messages;
 using Aiursoft.AgentKit.Evaluator;
 using Aiursoft.MarkToHtml.AgentExam;
@@ -30,20 +29,20 @@ public class AgentSessionFacadeTests
         Assert.AreEqual("Original document", f.Advice.Get(ids[0])!.DocumentContentSnapshot);
         Assert.AreEqual("Original document", f.Stored());
         // Neither snapshots nor UI proposal parameters are dispatch inputs.
-        paused.Checkpoint!.Resolutions[1].Call.Arguments["newString"] = "poison";
+        paused.Checkpoint!.CurrentBatch[1].Call.Arguments["newString"] = "poison";
         f.Advice.Get(ids[0])!.Parameters["newString"] = "poison";
         var adviceService = f.Advice;
         f.OnDbResolve = () => Assert.AreEqual(AdviceStatus.Approved, adviceService.Get(ids[0])!.Status,
             "Approval must be visible before persistence dispatch.");
         var partial = await f.Session.ResolveAsync(ids[0], ApprovalDecision.Execute);
         f.OnDbResolve = null;
-        Assert.AreEqual(OrderedAgentRunOutcome.AwaitingApproval, partial.Outcome);
+        Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, partial.Outcome);
         Assert.AreEqual(1, f.Client.Requests.Count);
         Assert.AreEqual("Edited document", f.Stored());
         Assert.AreEqual(AdviceStatus.Executed, f.Advice.Get(ids[0])!.Status);
         CollectionAssert.AreEqual(new[] { ids[1] }, f.Conversation.PendingAdviceIds.ToArray());
         var completed = await f.Session.ResolveAsync(ids[1], ApprovalDecision.Reject);
-        Assert.AreEqual(OrderedAgentRunOutcome.Completed, completed.Outcome);
+        Assert.AreEqual(AgentRunOutcome.Completed, completed.Outcome);
         Assert.AreEqual(AgentState.Completed, f.Conversation.State);
         Assert.AreEqual(2, f.Conversation.LoopCount);
         Assert.AreEqual(AdviceStatus.Rejected, f.Advice.Get(ids[1])!.Status);
@@ -105,7 +104,7 @@ public class AgentSessionFacadeTests
         ((JValue)snapshot.Results.Single().Output!).Value = "tampered";
         f.Conversation.Messages.Clear();
         Assert.AreNotEqual("tampered", (await f.Session.GetSnapshotAsync())!.Results.Single().Output!.Value<string>());
-        Assert.AreEqual(OrderedAgentRunOutcome.Completed, (await f.Session.GetSnapshotAsync())!.Outcome);
+        Assert.AreEqual(AgentRunOutcome.Completed, (await f.Session.GetSnapshotAsync())!.Outcome);
     }
 
     [TestMethod]
@@ -113,15 +112,18 @@ public class AgentSessionFacadeTests
     {
         using var budget = new Fixture(Enumerable.Range(0, 10).Select(i => Calls(Read($"r{i}"))).ToArray());
         var result = await budget.Session.StartAsync();
-        Assert.AreEqual(OrderedAgentRunOutcome.MaxIterations, result.Outcome);
+        Assert.AreEqual(AgentRunOutcome.MaxIterations, result.Outcome);
         Assert.AreEqual(10, budget.Conversation.LoopCount);
         Assert.AreEqual(AgentState.Completed, budget.Conversation.State);
         StringAssert.StartsWith(budget.Conversation.Messages.Last().Content!, "I've reached the maximum number of steps.");
-        Assert.AreEqual(OrderedAgentRunOutcome.MaxIterations, (await budget.Session.GetSnapshotAsync())!.Outcome);
+        Assert.AreEqual(AgentRunOutcome.MaxIterations, (await budget.Session.GetSnapshotAsync())!.Outcome);
         using var failure = new Fixture();
         failure.Client.Error = new InvalidOperationException("sensitive provider body");
         result = await failure.Session.StartAsync();
-        Assert.AreEqual(OrderedAgentRunOutcome.ModelFailure, result.Outcome);
+        Assert.AreEqual(AgentRunOutcome.ModelFailure, result.Outcome);
+        Assert.IsNotNull(result.Failure);
+        Assert.AreEqual(ModelFailureKind.ClientException, result.Failure.ModelFailureKind);
+        Assert.AreEqual("sensitive provider body", result.Failure.Message);
         Assert.AreEqual(AgentState.Error, failure.Conversation.State);
         Assert.AreEqual("Model execution failed.", failure.Conversation.ErrorMessage);
     }
@@ -142,7 +144,7 @@ public class AgentSessionFacadeTests
 
         // Unlike the LegacyBehavior baseline, validation rejects the entire completion before
         // canonical append or Advice creation. This difference still blocks production wiring.
-        Assert.AreEqual(OrderedAgentRunOutcome.ModelFailure, result.Outcome);
+        Assert.AreEqual(AgentRunOutcome.ModelFailure, result.Outcome);
         Assert.AreEqual(AgentState.Error, f.Conversation.State);
         Assert.AreEqual("Model execution failed.", f.Conversation.ErrorMessage);
         Assert.IsNull(result.Checkpoint);
@@ -162,8 +164,8 @@ public class AgentSessionFacadeTests
         var ids = f.Conversation.PendingAdviceIds.ToArray();
         f.OnDbResolve = () => throw new InvalidOperationException("private persistence detail");
         var partial = await f.Session.ResolveAsync(ids[0], ApprovalDecision.Execute);
-        Assert.AreEqual(OrderedAgentRunOutcome.AwaitingApproval, partial.Outcome);
-        var failure = partial.Checkpoint!.Resolutions.Single(item => item.Call.Id == "w1").Result!;
+        Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, partial.Outcome);
+        var failure = partial.Checkpoint!.CurrentBatch.Single(item => item.Call.Id == "w1").Result!;
         Assert.AreEqual(ToolOutcome.Failed, failure.Outcome);
         Assert.IsNull(failure.Output);
         Assert.AreEqual("Tool execution failed.", failure.Error);
@@ -180,11 +182,15 @@ public class AgentSessionFacadeTests
         await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => f.Session.ResolveAsync(ids[0], ApprovalDecision.Execute));
         f.OnDbResolve = null;
         var completed = await f.Session.ResolveAsync(ids[1], ApprovalDecision.Reject);
-        Assert.AreEqual(OrderedAgentRunOutcome.Completed, completed.Outcome);
+        Assert.AreEqual(AgentRunOutcome.Completed, completed.Outcome);
         Assert.AreEqual(ToolOutcome.Failed, completed.Results.Single(item => item.CallId == "w1").Outcome);
         Assert.AreEqual(AdviceStatus.Failed, f.Advice.Get(ids[0])!.Status);
         Assert.AreEqual(2, f.Client.Requests.Count);
-        Assert.IsFalse(JToken.FromObject(completed).ToString().Contains("private persistence detail"));
+        // Model-facing results/transcript and UI messages stay redacted, while host-side ToolTrace retains diagnostics.
+        Assert.IsFalse(JToken.FromObject(completed.Results).ToString().Contains("private persistence detail"));
+        Assert.IsFalse(JToken.FromObject(completed.Transcript).ToString().Contains("private persistence detail"));
+        Assert.IsFalse(JToken.FromObject(f.Conversation.Messages).ToString().Contains("private persistence detail"));
+        Assert.AreEqual("private persistence detail", completed.Traces.Single(trace => trace.CallId == "w1").Error);
     }
 
     [TestMethod]
@@ -196,7 +202,7 @@ public class AgentSessionFacadeTests
         var failedId = f.Conversation.PendingAdviceIds.Single();
         f.OnDbResolve = () => throw new InvalidOperationException("secret connection string");
         var retry = await f.Session.ResolveAsync(failedId, ApprovalDecision.Execute);
-        Assert.AreEqual(OrderedAgentRunOutcome.AwaitingApproval, retry.Outcome);
+        Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, retry.Outcome);
         Assert.AreEqual(3, f.Client.Requests.Count);
         var feedback = f.Client.Requests[1].SelectMany(message => message.Content as List<ClaudeContentBlock> ?? [])
             .Single(block => block.ToolUseId == "same").Content!.ToString()!;
@@ -210,7 +216,7 @@ public class AgentSessionFacadeTests
         Assert.AreEqual(AdviceStatus.Pending, f.Advice.Get(correctedId)!.Status);
         f.OnDbResolve = null;
         var completed = await f.Session.ResolveAsync(correctedId, ApprovalDecision.Execute);
-        Assert.AreEqual(OrderedAgentRunOutcome.Completed, completed.Outcome);
+        Assert.AreEqual(AgentRunOutcome.Completed, completed.Outcome);
         Assert.AreEqual("Corrected document", f.Stored());
         Assert.AreEqual(AdviceStatus.Failed, f.Advice.Get(failedId)!.Status);
         Assert.AreEqual(AdviceStatus.Executed, f.Advice.Get(correctedId)!.Status);
@@ -251,7 +257,7 @@ public class AgentSessionFacadeTests
         var initial = await f.Session.StartAsync();
         f.Conversation.Messages.Clear(); // UI is never a replay source.
         var continued = await f.Session.ContinueAsync("trusted", "review again", "Editor\ncontents");
-        Assert.AreEqual(OrderedAgentRunOutcome.Completed, continued.Outcome);
+        Assert.AreEqual(AgentRunOutcome.Completed, continued.Outcome);
         Assert.AreEqual(2, continued.Iterations);
         Assert.AreEqual(2, f.Conversation.LoopCount);
         Assert.AreEqual("Editor\ncontents", f.Conversation.DocumentContent);
@@ -275,7 +281,7 @@ public class AgentSessionFacadeTests
             .. Enumerable.Range(0, 9).Select(i => Calls(Read($"next{i}"))), Done()]);
         await budget.Session.StartAsync();
         var completed = await budget.Session.ContinueAsync("trusted", "continue");
-        Assert.AreEqual(OrderedAgentRunOutcome.Completed, completed.Outcome);
+        Assert.AreEqual(AgentRunOutcome.Completed, completed.Outcome);
         Assert.AreEqual(10, completed.Iterations);
         Assert.AreEqual(20, budget.Client.Requests.Count);
         Assert.IsTrue(budget.Client.Requests[10].SelectMany(message => message.Content as List<ClaudeContentBlock> ?? [])
@@ -285,7 +291,7 @@ public class AgentSessionFacadeTests
         await failure.Session.StartAsync();
         failure.Client.Error = null;
         completed = await failure.Session.ContinueAsync("trusted", "try again");
-        Assert.AreEqual(OrderedAgentRunOutcome.Completed, completed.Outcome);
+        Assert.AreEqual(AgentRunOutcome.Completed, completed.Outcome);
         Assert.AreEqual(1, completed.Iterations);
         Assert.IsNull(failure.Conversation.ErrorMessage);
     }
@@ -322,7 +328,8 @@ public class AgentSessionFacadeTests
         await f.Session.StartAsync();
         var snapshot = await f.Session.GetRuntimeSnapshotAsync();
         var before = JToken.FromObject(snapshot);
-        snapshot.Run.Checkpoint!.Resolutions.Single(item => item.Call.Id == "w").Call.Arguments["newString"] = "poison";
+        snapshot.Run.Checkpoint!.CurrentBatch.Single(item => item.Call.Id == "w").Call.Arguments["newString"] = "poison";
+        snapshot.Run.PendingCalls.Single(item => item.Id == "w").Arguments["newString"] = "poison";
         snapshot.Run.Transcript.Last().ToolCalls.Single(item => item.Id == "w").Arguments["newString"] = "poison";
         Assert.ThrowsExactly<NotSupportedException>(() => ((ICollection<string>)snapshot.AvailableTools).Clear());
         ((TranscriptMessage[])snapshot.Run.Transcript)[0] = TranscriptMessage.User("poison");
@@ -422,7 +429,9 @@ public class AgentSessionFacadeTests
         Assert.IsFalse(evidence.Valid);
         Assert.AreEqual(10, evidence.Tools.Count);
         Assert.AreEqual(10, evidence.IterationCount);
-        Assert.AreEqual(string.Empty, evidence.Response);
+        // BoundedAgentRunner preserves the last model text ("proposal"), never the host-authored budget notice.
+        Assert.AreEqual("proposal", evidence.Response);
+        Assert.IsFalse(evidence.Response.Contains("maximum number of steps", StringComparison.OrdinalIgnoreCase));
         await budget.Session.ContinueAsync("trusted", "continue");
         evidence = await budget.GetEvidenceAsync(1);
         Assert.IsTrue(evidence.Valid);
@@ -463,29 +472,27 @@ public class AgentSessionFacadeTests
     }
 
     [TestMethod]
-    public async Task Evidence_ReusedIdApprovalTraceLoss_PreservesObservedDispatches()
+    public async Task Evidence_ReusedIdAcrossApprovalTurns_PreservesAllCanonicalTraces()
     {
         using var f = new Fixture(Calls(Read("same")), Calls(Write("same", "Original", "Edited")), Done());
         await f.Session.StartAsync();
         var before = await f.Session.GetRuntimeSnapshotAsync();
-        var readTrace = before.Run.Checkpoint!.CompletedTraces.Single();
+        var readTrace = before.Run.Traces.Single();
         await f.Session.ResolveAsync(f.Conversation.PendingAdviceIds.Single(), ApprovalDecision.Execute);
         var snapshot = await f.Session.GetRuntimeSnapshotAsync();
         var evidence = await f.GetEvidenceAsync(0);
         Assert.IsTrue(evidence.Valid);
         Assert.AreEqual(2, evidence.Tools.Count);
         Assert.AreEqual(2, evidence.Tools.Select(tool => tool.CallId).Distinct().Count());
+        Assert.AreEqual(2, snapshot.Run.Traces.Count);
         Assert.AreEqual(readTrace.Duration, evidence.Tools[0].Elapsed);
-        Assert.AreEqual(snapshot.Run.Traces.Single().Duration, evidence.Tools[1].Elapsed);
+        Assert.AreEqual(snapshot.Run.Traces[1].Duration, evidence.Tools[1].Elapsed);
         Assert.IsTrue(evidence.Tools.All(tool => tool.Outcome == ToolOutcome.Succeeded));
-        Assert.AreEqual(1, snapshot.Run.Traces.Count); // Canonical runner result stays lossy.
         Assert.AreEqual("Edited document", f.Stored());
-        var missing = AgentSessionEvidenceAdapter.ToStepEvidence(0, snapshot with { ObservedTraces = null });
+        var tampered = snapshot with { Run = snapshot.Run with { Traces = [snapshot.Run.Traces[1]] } };
+        var missing = AgentSessionEvidenceAdapter.ToStepEvidence(0, tampered);
         Assert.IsFalse(missing.Valid);
         Assert.AreEqual(0, missing.Tools.Count);
-        var ledger = (Dictionary<(int Batch, string CallId), ToolTrace>)snapshot.ObservedTraces!;
-        ledger.Clear();
-        Assert.IsFalse(AgentSessionEvidenceAdapter.ToStepEvidence(0, snapshot).Valid);
         Assert.IsTrue((await f.GetEvidenceAsync(0)).Valid);
     }
 
@@ -497,7 +504,7 @@ public class AgentSessionFacadeTests
             Calls(Read("fresh"), Write("same", "Edited", "Final"), Write("other", "missing", "ignored")),
             Calls(Read("after")), Done(), Calls(Write("same", "Final", "Next")), Done());
         await f.Session.StartAsync();
-        var first = (await f.Session.GetRuntimeSnapshotAsync()).Run.Checkpoint!.CompletedTraces.Single();
+        var first = (await f.Session.GetRuntimeSnapshotAsync()).Run.Traces.Single();
         var ids = f.Conversation.PendingAdviceIds.ToArray();
         await f.Session.ResolveAsync(ids[1], ApprovalDecision.Reject);
         var partial = await f.GetEvidenceAsync(0);
@@ -519,11 +526,15 @@ public class AgentSessionFacadeTests
         Assert.AreEqual(5, evidence.Tools.Select(tool => tool.CallId).Distinct().Count());
         CollectionAssert.AreEqual(new[] { 1, 2, 3, 3, 4 }, evidence.Tools.Select(tool => tool.Iteration).ToArray());
         Assert.AreEqual(2, evidence.State["Resolutions"]!.Count(item => item["Outcome"]!.Value<string>() == "Rejected"));
-        foreach (var tool in evidence.Tools)
+        Assert.AreEqual(2, snapshot.Run.Traces.Count(trace => trace.Outcome == ToolOutcome.Rejected));
+        var executedTraces = snapshot.Run.Traces
+            .Where(trace => trace.Outcome is ToolOutcome.Succeeded or ToolOutcome.Failed)
+            .ToArray();
+        Assert.AreEqual(evidence.Tools.Count, executedTraces.Length);
+        for (var i = 0; i < evidence.Tools.Count; i++)
         {
-            var trace = snapshot.ObservedTraces!.Single(pair => $"{pair.Key.Batch}:{pair.Key.CallId}" == tool.CallId).Value;
-            Assert.AreEqual(trace.Duration, tool.Elapsed);
-            Assert.AreEqual(trace.Outcome, tool.Outcome);
+            Assert.AreEqual(executedTraces[i].Duration, evidence.Tools[i].Elapsed);
+            Assert.AreEqual(executedTraces[i].Outcome, evidence.Tools[i].Outcome);
         }
         Assert.AreEqual("Final document", f.Stored());
         await f.Session.ContinueAsync("trusted", "next");
@@ -532,7 +543,7 @@ public class AgentSessionFacadeTests
         Assert.IsTrue(next.Valid);
         Assert.AreEqual(1, next.Tools.Count);
         Assert.IsFalse(evidence.Tools.Any(tool => tool.CallId == next.Tools.Single().CallId));
-        Assert.AreEqual(1, (await f.Session.GetRuntimeSnapshotAsync()).ObservedTraces!.Count);
+        Assert.AreEqual(1, (await f.Session.GetRuntimeSnapshotAsync()).Run.Traces.Count);
     }
 
     [TestMethod]
@@ -614,12 +625,13 @@ public class AgentSessionFacadeTests
         var paused = await f.Session.StartAsync();
         Assert.AreEqual("edit", f.Client.Requests[0].Last().Content);
         var ids = f.Conversation.PendingAdviceIds.ToArray();
-        ((JValue)paused.Checkpoint!.CompletedResults.Single().Output!).Value = "poison";
+        ((JValue)paused.Results.Single().Output!).Value = "poison";
+        ((JValue)paused.Checkpoint!.CurrentBatch.Single(item => item.Result != null).Result!.Output!).Value = "poison";
         paused.Checkpoint.Transcript.Last().ToolCalls[1].Arguments["newString"] = "poison";
         var partial = await f.Session.ResolveAsync(ids[0], ApprovalDecision.Execute);
-        partial.Checkpoint!.Resolutions.Last().Call.Arguments["newString"] = "poison";
+        partial.Checkpoint!.CurrentBatch.Last().Call.Arguments["newString"] = "poison";
         var snapshot = (await f.Session.GetSnapshotAsync())!;
-        snapshot.Checkpoint!.Resolutions.Last().Call.Arguments["newString"] = "poison";
+        snapshot.Checkpoint!.CurrentBatch.Last().Call.Arguments["newString"] = "poison";
         await f.Session.ResolveAsync(ids[1], ApprovalDecision.Execute);
         Assert.AreEqual("Edited text", f.Stored());
         Assert.AreEqual("1|Original document", (await f.Session.GetSnapshotAsync())!.Results.First().Output!.Value<string>());

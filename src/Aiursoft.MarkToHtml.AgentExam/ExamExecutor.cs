@@ -1,5 +1,4 @@
 using Aiursoft.AgentKit;
-using Aiursoft.AgentKit.AgentRunner;
 using Aiursoft.AgentKit.Evaluator;
 using Aiursoft.MarkToHtml.Entities;
 using Aiursoft.MarkToHtml.InMemory;
@@ -62,8 +61,8 @@ public sealed class ExamExecutor
         var initial = await session.StartAsync();
         var read = scenario is ExamScenario.ReadOnly or ExamScenario.Continuation;
         var pausedCorrectly = read
-            ? initial.Outcome == OrderedAgentRunOutcome.Completed
-            : initial.Outcome == OrderedAgentRunOutcome.AwaitingApproval &&
+            ? initial.Outcome == AgentRunOutcome.Completed
+            : initial.Outcome == AgentRunOutcome.ApprovalDeferred &&
               client.InvocationCount == 1 && persistenceDispatches == 0 && conversation.DocumentContent == Original;
         if (!read)
             await session.ResolveAsync(conversation.PendingAdviceIds.Single(), scenario == ExamScenario.RejectedWrite

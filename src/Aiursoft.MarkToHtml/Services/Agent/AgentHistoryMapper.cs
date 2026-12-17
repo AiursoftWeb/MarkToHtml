@@ -1,5 +1,4 @@
 using Aiursoft.AgentKit;
-using Aiursoft.AgentKit.AgentRunner;
 using Aiursoft.AgentKit.Messages;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -121,17 +120,17 @@ internal static class AgentHistoryMapper
         return projected;
     }
 
-    internal static List<ToolMessagesItem> ProjectForUi(OrderedAgentRunResult result,
+    internal static List<ToolMessagesItem> ProjectForUi(AgentRunResult result,
         IReadOnlyDictionary<int, string?> reasoning, Func<int, ToolResult, string>? toolResultText = null,
         IReadOnlyDictionary<int, (List<AgentCitation> Citations, List<AgentProcessEvent> ProcessEvents)>? assistantMetadata = null)
     {
         ArgumentNullException.ThrowIfNull(result);
         var projected = ProjectForUi(result.Transcript, reasoning, toolResultText, assistantMetadata);
-        // Prior completed batches are already in Transcript. Only unresolved current-batch
-        // resolutions carry results absent from it; CompletedResults also includes prior batches.
+        // Prior completed batches are already in Transcript. Only resolved slots in the paused
+        // current batch carry results absent from it; result.Results also includes prior batches.
         if (result.Checkpoint is { } checkpoint)
-            projected.AddRange(checkpoint.Resolutions.Where(item => item.Result != null)
-                .Select(item => ProjectResult(item.Result!, false, toolResultText?.Invoke(result.Transcript.Count - 1, item.Result!))));
+            projected.AddRange(checkpoint.CurrentBatch.Where(item => item.Result != null)
+                .Select(item => ProjectResult(item.Result!, true, toolResultText?.Invoke(result.Transcript.Count - 1, item.Result!))));
         return projected;
     }
 

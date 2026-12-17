@@ -1,6 +1,6 @@
 # MarkToHtml Agent Exam Runner
 
-The Runner evaluates candidate models through the real MarkToHtml production agent stack (`AgentSessionFacade` + AgentKit `OrderedAgentRunner`). It reuses the production system prompt, mode reminders, tool schemas, access checks (`DocumentAccessService`), current-user context, and tool implementations without starting the web server or touching a production database.
+The Runner evaluates candidate models through the real MarkToHtml production agent stack (`AgentSessionFacade` + AgentKit `BoundedAgentRunner` in `ApprovalBatchMode.Checkpointed` mode). It reuses the production system prompt, mode reminders, tool schemas, access checks (`DocumentAccessService`), current-user context, and tool implementations without starting the web server or touching a production database.
 
 Each candidate, repetition, and scenario runs in an isolated DI container and EF Core InMemory database. Steps within a scenario share that scenario's database, and continuation steps (`continueConversation: true`) share the same canonical session.
 

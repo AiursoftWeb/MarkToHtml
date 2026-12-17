@@ -177,7 +177,7 @@ The application defaults are defined in [`src/Aiursoft.MarkToHtml/appsettings.js
 
 ## Agent runtime and offline evaluation
 
-The document-editing agent uses AgentKit's `OrderedAgentRunner`. `AgentService` owns
+The document-editing agent uses AgentKit's `BoundedAgentRunner` in `ApprovalBatchMode.Checkpointed` mode. `AgentService` owns
 conversations and queue admission; `AgentSessionFacade` owns canonical execution,
 approval decisions, continuation budgets and UI/Advice projection.
 

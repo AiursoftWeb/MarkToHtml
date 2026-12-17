@@ -16,6 +16,10 @@ public sealed class AgentSessionFacade
 {
     private const int MaxIterations = 10;
     private const string MaxStepsMessage = "I've reached the maximum number of steps. Please refine your request or approve pending actions.";
+    private static readonly AgentRunOptions RunOptions = new(
+        MaxConcurrency: 1,
+        MaxIterations: MaxIterations,
+        ApprovalMode: ApprovalBatchMode.Checkpointed);
     private readonly AgentToolResultMapper _feedback;
     private readonly AgentConversation _conversation;
     private readonly AdviceService _advice;
@@ -23,14 +27,14 @@ public sealed class AgentSessionFacade
     private readonly ToolRegistry _registry;
     private readonly IReadOnlySet<string>? _enabledToolNames;
     private ClaudeAgentModelClient _model;
-    private OrderedAgentRunner _runner;
+    private IResumableAgentRunner _runner;
     private readonly TranscriptMessage[] _initialTranscript;
     private readonly ClaudeClient _client;
     private string[] _toolOrder = [];
     private IReadOnlyList<IAgentTool> _tools = [];
     private readonly AdviceCheckpointMapper _mapper;
     private readonly SemaphoreSlim _gate = new(1, 1);
-    private OrderedAgentRunResult? _result;
+    private AgentRunResult? _result;
     private bool _started;
     private bool _faulted;
     private bool _lastTurnCancelled;
@@ -39,9 +43,6 @@ public sealed class AgentSessionFacade
     private readonly List<AgentProcessEvent> _turnEvents = [];
     private readonly List<AgentCitation> _turnCitations = [];
     private readonly Dictionary<int, (List<AgentCitation> Citations, List<AgentProcessEvent> ProcessEvents)> _assistantMetadata = new();
-    private readonly Dictionary<(int Batch, string CallId), ToolTrace> _observedTraces = new();
-    private List<(int Batch, string CallId)> _runnerTraceKeys = [];
-    private bool _traceCorrelationLost;
 
     public AgentSessionFacade(AgentConversation conversation, ClaudeClient client,
         IServiceScopeFactory scopes, ToolRegistry registry, AdviceService advice,
@@ -69,7 +70,7 @@ public sealed class AgentSessionFacade
         var initial = AgentHistoryMapper.ImportCompletedLegacyHistoryLossy(conversation.Messages);
         _model = CreateModelClient(initial.InitialReasoning);
         _initialTranscript = initial.Transcript.Select(message => message.DeepCopy()).ToArray();
-        _runner = new OrderedAgentRunner(_model);
+        _runner = AgentRunnerFactory.CreateBounded(_model);
         _turnStartIndex = initial.Transcript.Count;
         _mapper = new AdviceCheckpointMapper(conversation.Id, advice, registry, _feedback);
     }
@@ -113,7 +114,7 @@ public sealed class AgentSessionFacade
         }
     }
 
-    public async Task<OrderedAgentRunResult> StartAsync()
+    public async Task<AgentRunResult> StartAsync()
     {
         await _gate.WaitAsync();
         CancellationTokenSource? turnCts = null;
@@ -137,8 +138,8 @@ public sealed class AgentSessionFacade
             }
             try
             {
-                Synchronize(await _runner.RunAsync(new AgentRunRequest(_initialTranscript, _tools,
-                    new AgentRunOptions(MaxIterations: 10)), cancellationToken: turnCts.Token));
+                Synchronize(await _runner.RunAsync(new AgentRunRequest(_initialTranscript, _tools, RunOptions),
+                    cancellationToken: turnCts.Token));
                 return Copy(_result!);
             }
             catch (OperationCanceledException) when (turnCts.IsCancellationRequested)
@@ -201,16 +202,16 @@ public sealed class AgentSessionFacade
         }
     }
 
-    public Task<OrderedAgentRunResult> ResolveAsync(Guid adviceId, ApprovalDecision decision) =>
+    public Task<AgentRunResult> ResolveAsync(Guid adviceId, ApprovalDecision decision) =>
         ResolveCoreAsync(adviceId, decision, reserved: false, latestDocumentContent: null);
 
-    public Task<OrderedAgentRunResult> ResolveAsync(Guid adviceId, ApprovalDecision decision, string? latestDocumentContent) =>
+    public Task<AgentRunResult> ResolveAsync(Guid adviceId, ApprovalDecision decision, string? latestDocumentContent) =>
         ResolveCoreAsync(adviceId, decision, reserved: false, latestDocumentContent);
 
-    internal Task<OrderedAgentRunResult> DispatchReservedAsync(Guid adviceId, ApprovalDecision decision) =>
+    internal Task<AgentRunResult> DispatchReservedAsync(Guid adviceId, ApprovalDecision decision) =>
         ResolveCoreAsync(adviceId, decision, reserved: true, latestDocumentContent: null);
 
-    private async Task<OrderedAgentRunResult> ResolveCoreAsync(
+    private async Task<AgentRunResult> ResolveCoreAsync(
         Guid adviceId,
         ApprovalDecision decision,
         bool reserved,
@@ -280,21 +281,10 @@ public sealed class AgentSessionFacade
 
             try
             {
-                var call = current.Checkpoint!.Resolutions.Single(item => item.Call.Id == callId).Call;
+                var call = current.Checkpoint!.CurrentBatch.Single(item => item.Call.Id == callId).Call;
                 _feedback.Begin(current.Transcript.Count - 1, callId, call.Name);
                 _activeLatestEditorContent = effectiveLatestContent;
-                // Resolve coalesces *all* earlier IDs, then orders current resolutions.
-                // Preserve the already observed ledger; predict only the runner's retained
-                // prefix, never correlate a new trace to an earlier call by bare ID.
-                var resolutionIds = current.Checkpoint.Resolutions.Select(item => item.Call.Id).ToHashSet(StringComparer.Ordinal);
-                var retained = _runnerTraceKeys.Where(key => !resolutionIds.Contains(key.CallId)).ToList();
-                foreach (var resolution in current.Checkpoint.Resolutions)
-                    if (_runnerTraceKeys.Any(key => key.CallId == resolution.Call.Id) ||
-                        resolution.Call.Id == callId && decision == ApprovalDecision.Execute)
-                        retained.Add(resolution.Call.Id == callId && decision == ApprovalDecision.Execute
-                            ? (current.Transcript.Count - 1, callId)
-                            : _runnerTraceKeys.Last(key => key.CallId == resolution.Call.Id));
-                try { Synchronize(await _runner.ResolveAsync(current.Checkpoint, _tools, callId, decision), retained); }
+                try { Synchronize(await _runner.ResolveAsync(current.Checkpoint, _tools, callId, decision, RunOptions)); }
                 finally
                 {
                     _activeLatestEditorContent = null;
@@ -349,7 +339,7 @@ public sealed class AgentSessionFacade
 
     // A trusted caller may supply the latest editor snapshot, but validation must precede
     // every mutation. Never rebuild continuation history from the mutable UI projection.
-    public async Task<OrderedAgentRunResult> ContinueAsync(string userId, string userMessage,
+    public async Task<AgentRunResult> ContinueAsync(string userId, string userMessage,
         string? documentContent = null)
     {
         await _gate.WaitAsync();
@@ -370,10 +360,12 @@ public sealed class AgentSessionFacade
                 var outcomeAllowsContinue = current == null
                     ? _lastTurnCancelled
                     : current.Checkpoint == null &&
-                      (_lastTurnCancelled || current.Outcome is OrderedAgentRunOutcome.Completed
-                          or OrderedAgentRunOutcome.MaxIterations
-                          or OrderedAgentRunOutcome.ModelFailure
-                          or OrderedAgentRunOutcome.Cancelled);
+                      (_lastTurnCancelled || current.Outcome is AgentRunOutcome.Completed
+                          or AgentRunOutcome.MaxIterations
+                          or AgentRunOutcome.ModelFailure
+                          or AgentRunOutcome.Cancelled
+                          or AgentRunOutcome.Length
+                          or AgentRunOutcome.Refused);
                 if (userId != _conversation.UserId || string.IsNullOrWhiteSpace(userMessage) ||
                     _reserved.Count != 0 || !outcomeAllowsContinue)
                     throw new InvalidOperationException("This session cannot continue with this request.");
@@ -389,7 +381,7 @@ public sealed class AgentSessionFacade
             var transcript = baseTranscript.Select(message => message.DeepCopy()).ToList();
             // Preserve the legacy budget notice on the next turn without importing mutable UI.
             // This is host-authored context, not an additional model call/completion.
-            if (current?.Outcome == OrderedAgentRunOutcome.MaxIterations)
+            if (current?.Outcome == AgentRunOutcome.MaxIterations)
                 transcript.Add(TranscriptMessage.Assistant([new TextBlock(MaxStepsMessage)]));
 
             var hasDocument = documentId != Guid.Empty || !string.IsNullOrEmpty(content);
@@ -417,14 +409,11 @@ public sealed class AgentSessionFacade
                 .ToDictionary(pair => pair.Key, pair => pair.Value);
             RefreshTools();
             _model = CreateModelClient(reasoning);
-            _runner = new OrderedAgentRunner(_model);
+            _runner = AgentRunnerFactory.CreateBounded(_model);
             _turnStartIndex = transcript.Count;
             _lastTurnCancelled = false;
             _turnEvents.Clear();
             _turnCitations.Clear();
-            _observedTraces.Clear();
-            _runnerTraceKeys.Clear();
-            _traceCorrelationLost = false;
             turnCts = new CancellationTokenSource();
             lock (_decisions)
             {
@@ -446,8 +435,8 @@ public sealed class AgentSessionFacade
             }
             try
             {
-                Synchronize(await _runner.RunAsync(new AgentRunRequest(transcript, _tools,
-                    new AgentRunOptions(MaxIterations: 10)), cancellationToken: turnCts.Token));
+                Synchronize(await _runner.RunAsync(new AgentRunRequest(transcript, _tools, RunOptions),
+                    cancellationToken: turnCts.Token));
                 return Copy(_result!);
             }
             catch (OperationCanceledException) when (turnCts.IsCancellationRequested)
@@ -481,7 +470,7 @@ public sealed class AgentSessionFacade
         }
     }
 
-    public async Task<OrderedAgentRunResult?> GetSnapshotAsync()
+    public async Task<AgentRunResult?> GetSnapshotAsync()
     {
         await _gate.WaitAsync();
         try { return _result == null ? null : Copy(_result); }
@@ -500,24 +489,23 @@ public sealed class AgentSessionFacade
             lock (_decisions)
                 return new AgentSessionRuntimeSnapshot(
                     Copy(_result ?? throw new InvalidOperationException("This session has not started.")),
-                    _turnStartIndex, _conversation.DocumentContent, Array.AsReadOnly(_toolOrder.ToArray()))
-                {
-                    ObservedTraces = new Dictionary<(int Batch, string CallId), ToolTrace>(
-                        _traceCorrelationLost ? new Dictionary<(int Batch, string CallId), ToolTrace>() : _observedTraces)
-                };
+                    _turnStartIndex, _conversation.DocumentContent, Array.AsReadOnly(_toolOrder.ToArray()));
         }
         finally { _gate.Release(); }
     }
 
-    private void Synchronize(OrderedAgentRunResult result, List<(int Batch, string CallId)>? retained = null)
+    private void Synchronize(AgentRunResult result)
     {
-        lock (_decisions) SynchronizeCore(result, retained);
+        lock (_decisions) SynchronizeCore(result);
     }
 
-    private void SynchronizeCore(OrderedAgentRunResult result, List<(int Batch, string CallId)>? retained)
+    private void SynchronizeCore(AgentRunResult result)
     {
-        CaptureTraces(result, retained ?? []);
         _result = Copy(result); // Canonical evidence survives independently of the lossy UI.
+        if (result.Outcome == AgentRunOutcome.Cancelled)
+        {
+            _lastTurnCancelled = true;
+        }
         // A completion rejected by runner validation may have adapter reasoning but no
         // appended assistant. Pending reasoning is not canonical evidence and cannot project.
         var reasoning = _model.GetReasoningSnapshot()
@@ -525,7 +513,7 @@ public sealed class AgentSessionFacade
                 result.Transcript[pair.Key].Role == TranscriptRole.Assistant)
             .ToDictionary(pair => pair.Key, pair => pair.Value);
 
-        if (result.Outcome == OrderedAgentRunOutcome.Completed && result.Transcript.Count > 0)
+        if (result.Outcome == AgentRunOutcome.Completed && result.Transcript.Count > 0)
         {
             var lastIndex = result.Transcript.Count - 1;
             var lastMessage = result.Transcript[lastIndex];
@@ -544,8 +532,8 @@ public sealed class AgentSessionFacade
 
         var messages = AgentHistoryMapper.ProjectForUi(result, reasoning, _feedback.GetText, _assistantMetadata);
         _mapper.Synchronize(_conversation, result);
-        if (result.Outcome == OrderedAgentRunOutcome.MaxIterations ||
-            result.Outcome == OrderedAgentRunOutcome.Completed &&
+        if (result.Outcome == AgentRunOutcome.MaxIterations ||
+            result.Outcome == AgentRunOutcome.Completed &&
             result.Iterations >= MaxIterations &&
             string.IsNullOrWhiteSpace(result.FinalText))
             messages.Add(new ToolMessagesItem
@@ -562,56 +550,29 @@ public sealed class AgentSessionFacade
             _conversation.ActiveProcessEvents.Clear();
             _conversation.LoopCount = result.Iterations;
             _conversation.LastActivity = DateTime.UtcNow;
-            _conversation.ErrorMessage = result.Outcome == OrderedAgentRunOutcome.ModelFailure ? "Model execution failed." : null;
+            _conversation.ErrorMessage = result.Outcome switch
+            {
+                AgentRunOutcome.ModelFailure => "Model execution failed.",
+                AgentRunOutcome.ApprovalFailure => "Tool approval failed.",
+                AgentRunOutcome.InvalidConfiguration => "Agent configuration is invalid.",
+                AgentRunOutcome.Length => "Response exceeded maximum length.",
+                AgentRunOutcome.Refused => "Model refused to complete this request.",
+                _ => null
+            };
             _conversation.State = result.Outcome switch
             {
-                OrderedAgentRunOutcome.AwaitingApproval => _reserved.Count == 0 ? AgentState.AwaitingApproval : AgentState.Thinking,
-                OrderedAgentRunOutcome.Completed or OrderedAgentRunOutcome.MaxIterations => AgentState.Completed,
-                OrderedAgentRunOutcome.Cancelled => AgentState.Cancelled,
+                AgentRunOutcome.ApprovalDeferred => _reserved.Count == 0 ? AgentState.AwaitingApproval : AgentState.Thinking,
+                AgentRunOutcome.Completed or AgentRunOutcome.MaxIterations => AgentState.Completed,
+                AgentRunOutcome.Cancelled => AgentState.Cancelled,
+                AgentRunOutcome.ModelFailure
+                    or AgentRunOutcome.ApprovalFailure
+                    or AgentRunOutcome.InvalidConfiguration
+                    or AgentRunOutcome.Length
+                    or AgentRunOutcome.Refused => AgentState.Error,
                 _ => AgentState.Error // Unsupported terminal outcomes are not silently presented as success.
             };
             _conversation.Version++;
         }
-    }
-
-    private void CaptureTraces(OrderedAgentRunResult result, List<(int Batch, string CallId)> retained)
-    {
-        if (_traceCorrelationLost) return;
-        var dispatched = new Dictionary<(int Batch, string CallId), ToolResult>();
-        for (var batch = _turnStartIndex; batch < result.Transcript.Count; batch++)
-        {
-            var message = result.Transcript[batch];
-            if (message.Role != TranscriptRole.Assistant) continue;
-            foreach (var call in message.ToolCalls)
-            {
-                var output = batch + 1 < result.Transcript.Count
-                    ? result.Transcript[batch + 1].ToolResults.SingleOrDefault(item => item.CallId == call.Id)
-                    : result.Checkpoint?.Resolutions.SingleOrDefault(item => item.Call.Id == call.Id)?.Result;
-                if (output?.Outcome is ToolOutcome.Succeeded or ToolOutcome.Failed)
-                    dispatched.Add((batch, call.Id), output);
-            }
-        }
-        var keys = retained.Concat(dispatched.Keys.Where(key => !_observedTraces.ContainsKey(key) && !retained.Contains(key))).ToList();
-        var traces = result.Checkpoint?.CompletedTraces ?? result.Traces;
-        if (keys.Count != traces.Count)
-        {
-            _traceCorrelationLost = true;
-            return;
-        }
-        for (var i = 0; i < keys.Count; i++)
-        {
-            var trace = traces[i];
-            var key = keys[i];
-            if (!dispatched.TryGetValue(key, out var output) || trace.CallId != key.CallId ||
-                trace.ToolName != output.Name || trace.Outcome != output.Outcome ||
-                _observedTraces.TryGetValue(key, out var observed) && observed != trace)
-            {
-                _traceCorrelationLost = true;
-                return;
-            }
-        }
-        for (var i = 0; i < keys.Count; i++) _observedTraces[keys[i]] = traces[i];
-        _runnerTraceKeys = keys;
     }
 
     private void HandleTurnCancelled()
@@ -650,8 +611,9 @@ public sealed class AgentSessionFacade
         }
     }
 
-    private static OrderedAgentRunResult Copy(OrderedAgentRunResult result) => result with
+    private static AgentRunResult Copy(AgentRunResult result) => result with
     {
+        PendingCalls = result.PendingCalls.Select(call => call.DeepCopy()).ToArray(),
         Checkpoint = result.Checkpoint?.DeepCopy(),
         Results = result.Results.Select(item => item.DeepCopy()).ToArray(),
         Traces = result.Traces.ToArray(),

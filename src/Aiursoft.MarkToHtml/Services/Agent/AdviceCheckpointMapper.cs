@@ -1,4 +1,4 @@
-using Aiursoft.AgentKit.AgentRunner;
+using Aiursoft.AgentKit;
 using Aiursoft.AgentKit.Messages;
 using Newtonsoft.Json.Linq;
 
@@ -16,7 +16,7 @@ internal sealed class AdviceCheckpointMapper(Guid conversationId, AdviceService 
 {
     private readonly Dictionary<(int Batch, string CallId), (Guid AdviceId, ToolCall Call)> _links = new();
 
-    internal void Synchronize(AgentConversation conversation, OrderedAgentRunResult run)
+    internal void Synchronize(AgentConversation conversation, AgentRunResult run)
     {
         ArgumentNullException.ThrowIfNull(conversation);
         ArgumentNullException.ThrowIfNull(run);
@@ -58,15 +58,19 @@ internal sealed class AdviceCheckpointMapper(Guid conversationId, AdviceService 
         {
             if (!JToken.DeepEquals(JToken.FromObject(checkpoint.Transcript), JToken.FromObject(run.Transcript)) ||
                 pendingBatch != run.Transcript.Count - 1 || pendingBatch < 0 ||
-                checkpoint.Resolutions.Count != calls.Keys.Count(key => key.Batch == pendingBatch))
+                checkpoint.CurrentBatch.Count != calls.Keys.Count(key => key.Batch == pendingBatch))
                 throw new ArgumentException("Checkpoint does not match the pending batch.", nameof(run));
             var seen = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var resolution in checkpoint.Resolutions)
+            foreach (var slot in checkpoint.CurrentBatch)
             {
-                var key = (pendingBatch, resolution.Call.Id);
-                if (!seen.Add(resolution.Call.Id) || !calls.TryGetValue(key, out var call) || !SameCall(call, resolution.Call))
+                var key = (pendingBatch, slot.Call.Id);
+                if (!seen.Add(slot.Call.Id) || !calls.TryGetValue(key, out var call) || !SameCall(call, slot.Call))
                     throw new ArgumentException("Checkpoint call does not match its batch.", nameof(run));
-                if (resolution.Result is { } result) AddResult(pendingBatch, result);
+                if (slot.Result is { } result)
+                {
+                    AddResult(pendingBatch, result);
+                    completed.Add(result);
+                }
                 else
                 {
                     if (!registry.IsWriteTool(call.Name))
@@ -78,8 +82,8 @@ internal sealed class AdviceCheckpointMapper(Guid conversationId, AdviceService 
         else if (pendingBatch >= 0)
             throw new ArgumentException("Unresolved batch requires a checkpoint.", nameof(run));
 
-        // Results has no batch indices and the runner may coalesce reused IDs. Validate it
-        // against canonical history, but project indexed tool messages, never match Advice by ID alone.
+        // Results includes completed prior turns plus resolved current-batch slots, without batch indices.
+        // Validate against canonical history, and project indexed tool messages rather than matching Advice by ID alone.
         var remaining = completed.ToList();
         foreach (var result in run.Results)
         {
@@ -151,7 +155,7 @@ internal sealed class AdviceCheckpointMapper(Guid conversationId, AdviceService 
 
     // Call under the same serialization as Synchronize and dispatch. The absolute batch
     // position is essential: call IDs may be reused by a later model turn.
-    internal string RequireCurrentPendingCall(Guid adviceId, OrderedAgentRunResult run)
+    internal string RequireCurrentPendingCall(Guid adviceId, AgentRunResult run)
     {
         var advice = adviceService.Get(adviceId);
         var checkpoint = run.Checkpoint;
@@ -160,7 +164,7 @@ internal sealed class AdviceCheckpointMapper(Guid conversationId, AdviceService 
             checkpoint == null || !_links.TryGetValue((batch, advice.ToolCallId ?? ""), out var link) ||
             link.AdviceId != adviceId || advice.ToolName != link.Call.Name ||
             !JToken.DeepEquals(JToken.FromObject(checkpoint.Transcript), JToken.FromObject(run.Transcript)) ||
-            !checkpoint.Resolutions.Any(item => item.Result == null && SameCall(item.Call, link.Call)))
+            !checkpoint.CurrentBatch.Any(item => item.Result == null && SameCall(item.Call, link.Call)))
             throw new InvalidOperationException("Advice is not a current pending proposal in this session.");
         return link.Call.Id;
     }

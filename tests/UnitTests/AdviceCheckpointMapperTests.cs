@@ -28,8 +28,9 @@ public class AdviceCheckpointMapperTests
         var model = new ScriptedModel(Calls(Call("r", "ReadFullDocument"), Replace("a"), Replace("b")),
             Calls(Replace("a")), new AgentModelResponse([new TextBlock("done")]));
         IAgentTool[] tools = [read, write];
-        var runner = new OrderedAgentRunner(model);
-        var request = new AgentRunRequest([TranscriptMessage.User("edit")], tools);
+        var runner = AgentRunnerFactory.CreateBounded(model);
+        var options = new AgentRunOptions(MaxConcurrency: 1, ApprovalMode: ApprovalBatchMode.Checkpointed);
+        var request = new AgentRunRequest([TranscriptMessage.User("edit")], tools, options);
         var paused = await runner.RunAsync(request);
         mapper.Synchronize(conversation, paused);
         var ids = conversation.PendingAdviceIds.ToArray();
@@ -53,7 +54,7 @@ public class AdviceCheckpointMapperTests
         mapper.Synchronize(conversation, paused);
         Assert.AreEqual(AdviceStatus.Approved, first.Status);
         CollectionAssert.AreEqual(new[] { second.Id }, conversation.PendingAdviceIds.ToArray());
-        var partial = await runner.ResolveAsync(paused.Checkpoint!, tools, "a", ApprovalDecision.Execute);
+        var partial = await runner.ResolveAsync(paused.Checkpoint!, tools, "a", ApprovalDecision.Execute, options);
         mapper.Synchronize(conversation, partial);
         Assert.AreEqual(AdviceStatus.Executed, first.Status);
         Assert.AreEqual("Error: business result, not a runner failure", first.Result);
@@ -64,7 +65,7 @@ public class AdviceCheckpointMapperTests
         mapper.Synchronize(conversation, partial);
 
         // Last rejection resumes the model into a new batch which reuses the old call ID.
-        var next = await runner.ResolveAsync(partial.Checkpoint!, tools, "b", ApprovalDecision.Reject);
+        var next = await runner.ResolveAsync(partial.Checkpoint!, tools, "b", ApprovalDecision.Reject, options);
         mapper.Synchronize(conversation, next);
         Assert.AreEqual(AdviceStatus.Rejected, second.Status);
         Assert.AreEqual(AgentToolResultMapper.Rejected, second.Result);
@@ -77,7 +78,7 @@ public class AdviceCheckpointMapperTests
         Assert.AreEqual(1, executed.Count);
         mapper.Synchronize(conversation, next);
         Assert.AreEqual(third.Id, conversation.PendingAdviceIds.Single());
-        var final = await runner.ResolveAsync(next.Checkpoint!, tools, "a", ApprovalDecision.Reject);
+        var final = await runner.ResolveAsync(next.Checkpoint!, tools, "a", ApprovalDecision.Reject, options);
         mapper.Synchronize(conversation, final);
         mapper.Synchronize(conversation, final);
         Assert.AreEqual(AdviceStatus.Rejected, third.Status);
@@ -97,31 +98,32 @@ public class AdviceCheckpointMapperTests
         var mapper = new AdviceCheckpointMapper(conversation.Id, service, registry);
         var write = AgentToolAdapter.ForApprovedWrite(registry.GetTool("ReplaceText")!, (_, _) => throw new InvalidOperationException("private"));
         IAgentTool[] tools = [write];
-        var runner = new OrderedAgentRunner(
+        var runner = AgentRunnerFactory.CreateBounded(
             new ScriptedModel(Calls(Replace("a"), Replace("b")), new AgentModelResponse([new TextBlock("done")])));
-        var request = new AgentRunRequest([TranscriptMessage.User("edit")], tools);
+        var options = new AgentRunOptions(MaxConcurrency: 1, ApprovalMode: ApprovalBatchMode.Checkpointed);
+        var request = new AgentRunRequest([TranscriptMessage.User("edit")], tools, options);
         var paused = await runner.RunAsync(request);
         mapper.Synchronize(conversation, paused);
         var ids = conversation.PendingAdviceIds.ToArray();
         var other = new AgentConversation();
         Assert.ThrowsExactly<ArgumentException>(() => mapper.Synchronize(other, paused));
         Assert.AreEqual(0, other.PendingAdviceIds.Count);
-        var partial = await runner.ResolveAsync(paused.Checkpoint!, tools, "a", ApprovalDecision.Execute);
+        var partial = await runner.ResolveAsync(paused.Checkpoint!, tools, "a", ApprovalDecision.Execute, options);
         var mismatched = partial.Checkpoint! with { Transcript = [TranscriptMessage.User("unrelated")] };
         Assert.ThrowsExactly<ArgumentException>(() => mapper.Synchronize(conversation, partial with { Checkpoint = mismatched }));
         Assert.IsTrue(ids.All(id => service.Get(id)!.Status == AdviceStatus.Pending));
         CollectionAssert.AreEqual(ids, conversation.PendingAdviceIds.ToArray());
         var invalid = partial.Checkpoint!.DeepCopy();
-        var badResult = invalid.Resolutions[1].Call;
-        invalid = invalid with { Resolutions = [invalid.Resolutions[0], new OrderedToolResolution(badResult,
-            new ToolResult("wrong-id", badResult.Name, ToolOutcome.Rejected))] };
+        var badResult = invalid.CurrentBatch[1].Call;
+        invalid = invalid with { CurrentBatch = [invalid.CurrentBatch[0], new ToolResolutionSlot(badResult,
+            new ToolResult("wrong-id", badResult.Name, ToolOutcome.Rejected), null)] };
         Assert.ThrowsExactly<ArgumentException>(() => mapper.Synchronize(conversation, partial with { Checkpoint = invalid }));
         Assert.IsTrue(ids.All(id => service.Get(id)!.Status == AdviceStatus.Pending));
         CollectionAssert.AreEqual(ids, conversation.PendingAdviceIds.ToArray());
         mapper.Synchronize(conversation, partial);
         Assert.AreEqual(AdviceStatus.Failed, service.Get(ids[0])!.Status);
         Assert.AreEqual("Tool execution failed.", service.Get(ids[0])!.Error);
-        var final = await runner.ResolveAsync(partial.Checkpoint!, tools, "b", ApprovalDecision.Reject);
+        var final = await runner.ResolveAsync(partial.Checkpoint!, tools, "b", ApprovalDecision.Reject, options);
         var tampered = final with { Results = [final.Results[0] with { CallId = "wrong-id" }, final.Results[1]] };
         Assert.ThrowsExactly<ArgumentException>(() => mapper.Synchronize(conversation, tampered));
         Assert.AreEqual(AdviceStatus.Pending, service.Get(ids[1])!.Status);

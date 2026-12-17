@@ -10,8 +10,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Aiursoft.AgentKit" Version="10.0.1" />
-    <PackageReference Include="Aiursoft.AgentKit.AgentRunner" Version="10.0.1" />
+    <PackageReference Include="Aiursoft.AgentKit" Version="10.1.0" />
+    <PackageReference Include="Aiursoft.AgentKit.AgentRunner" Version="10.1.0" />
     <PackageReference Include="Aiursoft.Canon.ScheduledTasks" Version="10.0.22" />
     <PackageReference Include="Aiursoft.ClickhouseLoggerProvider" Version="10.0.31" />
     <PackageReference Include="Aiursoft.DbTools.Switchable" Version="10.0.33" />

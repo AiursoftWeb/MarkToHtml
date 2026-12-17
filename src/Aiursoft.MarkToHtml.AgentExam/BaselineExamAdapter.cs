@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using Aiursoft.AgentKit;
-using Aiursoft.AgentKit.AgentRunner;
 using Aiursoft.AgentKit.Evaluator;
 using Aiursoft.MarkToHtml.Configuration;
 using Aiursoft.MarkToHtml.Entities;
@@ -77,7 +76,7 @@ public sealed class BaselineExamAdapter
                     ? ApprovalDecision.Reject
                     : ApprovalDecision.Execute;
 
-                OrderedAgentRunResult runResult;
+                AgentRunResult runResult;
                 if (step.ContinueConversation && activeSession != null && activeConversation != null)
                 {
                     runResult = await activeSession.ContinueAsync(
@@ -106,7 +105,7 @@ public sealed class BaselineExamAdapter
                 var approvedWrites = 0;
                 var rejectedWrites = 0;
                 var resolutions = 0;
-                while (runResult.Outcome == OrderedAgentRunOutcome.AwaitingApproval &&
+                while (runResult.Outcome == AgentRunOutcome.ApprovalDeferred &&
                        activeConversation.PendingAdviceIds.Count > 0 &&
                        resolutions < MaxApprovalResolutionsPerStep)
                 {
@@ -420,7 +419,7 @@ public sealed class BaselineExamAdapter
         IServiceProvider provider,
         AliasMap aliases,
         AgentConversation conversation,
-        OrderedAgentRunResult runResult,
+        AgentRunResult runResult,
         int approvedWrites,
         int rejectedWrites,
         CancellationToken ct)

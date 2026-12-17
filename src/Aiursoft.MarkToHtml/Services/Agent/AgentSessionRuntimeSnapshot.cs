@@ -1,5 +1,4 @@
 using Aiursoft.AgentKit;
-using Aiursoft.AgentKit.AgentRunner;
 
 namespace Aiursoft.MarkToHtml.Services.Agent;
 
@@ -10,12 +9,7 @@ namespace Aiursoft.MarkToHtml.Services.Agent;
 /// DocumentContent is in-memory state, not proof of persistence.
 /// </summary>
 public sealed record AgentSessionRuntimeSnapshot(
-    OrderedAgentRunResult Run,
+    AgentRunResult Run,
     int TurnStartIndex,
     string DocumentContent,
-    IReadOnlyCollection<string> AvailableTools)
-{
-    // Supplemental, observed execution evidence keyed by absolute assistant batch and call ID.
-    // Run remains the unmodified canonical runner result, including any coalesced traces.
-    public IReadOnlyDictionary<(int Batch, string CallId), ToolTrace>? ObservedTraces { get; init; }
-}
+    IReadOnlyCollection<string> AvailableTools);
