@@ -10,7 +10,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Aiursoft.AgentKit.AgentRunner" Version="10.1.0" />
+    <PackageReference Include="Aiursoft.AgentKit.AgentRunner" Version="10.2.0" />
     <PackageReference Include="Aiursoft.Dotlang.Analyzers" Version="10.0.79">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
