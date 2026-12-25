@@ -27,9 +27,15 @@
   <ItemGroup>
     <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/admin-markdown-editor.js" TargetPath="wwwroot/scripts/admin-markdown-editor.js" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/agent-widget.js" TargetPath="wwwroot/scripts/agent-widget.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/auto-submit.js" TargetPath="wwwroot/scripts/auto-submit.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/clickable-row.js" TargetPath="wwwroot/scripts/clickable-row.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/delete-account.js" TargetPath="wwwroot/scripts/delete-account.js" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/document-editor.js" TargetPath="wwwroot/scripts/document-editor.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/file-upload.js" TargetPath="wwwroot/scripts/file-upload.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/jobs.js" TargetPath="wwwroot/scripts/jobs.js" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/manage-shares.js" TargetPath="wwwroot/scripts/manage-shares.js" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/public-source-copy.js" TargetPath="wwwroot/scripts/public-source-copy.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/system.js" TargetPath="wwwroot/scripts/system.js" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/tts-player.js" TargetPath="wwwroot/scripts/tts-player.js" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/Aiursoft.MarkToHtml/wwwroot/scripts/uploader.js" TargetPath="wwwroot/scripts/uploader.js" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/Aiursoft.MarkToHtml/wwwroot/styles/agent-widget.css" TargetPath="wwwroot/styles/agent-widget.css" CopyToOutputDirectory="PreserveNewest" />
