@@ -14,6 +14,7 @@ public class AgentStatusViewModel
     public List<AgentCitationViewModel> Citations { get; set; } = [];
     public string? UpdatedDocumentContent { get; set; }
     public string? ErrorMessage { get; set; }
+    public string? StreamingText { get; set; }
 }
 
 public class AgentConversationSummaryViewModel

@@ -75,13 +75,22 @@ public sealed class AgentSessionFacade
         _mapper = new AdviceCheckpointMapper(conversation.Id, advice, registry, _feedback);
     }
 
-    private ClaudeAgentModelClient CreateModelClient(IReadOnlyDictionary<int, string?> initialReasoning) =>
-        new(_client, _toolOrder, initialReasoning: initialReasoning)
+    private ClaudeAgentModelClient CreateModelClient(IReadOnlyDictionary<int, string?> initialReasoning)
+    {
+        AgentConversation conversation;
+        lock (_decisions) conversation = _conversation;
+        return new(_client, _toolOrder, initialReasoning: initialReasoning)
         {
             ToolResultText = _feedback.GetText,
             FinalSynthesisAtAttempt = MaxIterations,
-            FinalSynthesisReminder = AgentService.FinalSynthesisReminder
+            FinalSynthesisReminder = AgentService.FinalSynthesisReminder,
+            OnTextDelta = (delta, reset, _) =>
+            {
+                conversation.PublishTextDelta(delta, reset);
+                return ValueTask.CompletedTask;
+            }
         };
+    }
 
     private void RefreshTools()
     {
@@ -112,6 +121,15 @@ public sealed class AgentSessionFacade
                 _turnCitations.Add(citation);
             }
         }
+
+        lock (_conversation.SyncRoot)
+        {
+            if (_conversation.StreamingText.Length > 0)
+            {
+                _conversation.StreamingText.Clear();
+            }
+            _conversation.NotifySnapshotLocked();
+        }
     }
 
     public async Task<AgentRunResult> StartAsync()
@@ -132,8 +150,10 @@ public sealed class AgentSessionFacade
                 {
                     _conversation.ActiveTurnCts = turnCts;
                     _conversation.ActiveProcessEvents.Clear();
+                    _conversation.StreamingText.Clear();
                     _conversation.State = AgentState.Thinking;
                     _conversation.Version++;
+                    _conversation.NotifySnapshotLocked();
                 }
             }
             try
@@ -426,11 +446,13 @@ public sealed class AgentSessionFacade
                     }
                     _conversation.ActiveTurnCts = turnCts;
                     _conversation.ActiveProcessEvents.Clear();
+                    _conversation.StreamingText.Clear();
                     _conversation.ErrorMessage = null;
                     _conversation.State = AgentState.Thinking;
                     _conversation.LastActivity = DateTime.UtcNow;
                     _conversation.LoopCount = 0;
                     _conversation.Version++;
+                    _conversation.NotifySnapshotLocked();
                 }
             }
             try
@@ -548,6 +570,7 @@ public sealed class AgentSessionFacade
         {
             _conversation.Messages = messages;
             _conversation.ActiveProcessEvents.Clear();
+            _conversation.StreamingText.Clear();
             _conversation.LoopCount = result.Iterations;
             _conversation.LastActivity = DateTime.UtcNow;
             _conversation.ErrorMessage = result.Outcome switch
@@ -572,6 +595,11 @@ public sealed class AgentSessionFacade
                 _ => AgentState.Error // Unsupported terminal outcomes are not silently presented as success.
             };
             _conversation.Version++;
+            _conversation.NotifySnapshotLocked();
+            if (_conversation.State != AgentState.Thinking)
+            {
+                _conversation.CompleteSubscribersLocked();
+            }
         }
     }
 
@@ -583,12 +611,15 @@ public sealed class AgentSessionFacade
             lock (_conversation.SyncRoot)
             {
                 _conversation.ActiveProcessEvents.Clear();
+                _conversation.StreamingText.Clear();
                 if (_conversation.State == AgentState.Thinking)
                 {
                     _conversation.State = AgentState.Cancelled;
                 }
                 _conversation.LastActivity = DateTime.UtcNow;
                 _conversation.Version++;
+                _conversation.NotifySnapshotLocked();
+                _conversation.CompleteSubscribersLocked();
             }
         }
     }
@@ -604,10 +635,13 @@ public sealed class AgentSessionFacade
         lock (_conversation.SyncRoot)
         {
             _conversation.ActiveProcessEvents.Clear();
+            _conversation.StreamingText.Clear();
             _conversation.State = AgentState.Error;
             _conversation.ErrorMessage = "Session execution failed.";
             _conversation.LastActivity = DateTime.UtcNow;
             _conversation.Version++;
+            _conversation.NotifySnapshotLocked();
+            _conversation.CompleteSubscribersLocked();
         }
     }
 

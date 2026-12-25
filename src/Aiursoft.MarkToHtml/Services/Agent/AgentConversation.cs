@@ -1,7 +1,17 @@
 #pragma warning disable IDE0052 // PendingAdviceIds is used externally by AgentService
+using System.Text;
 using System.Text.Json.Serialization;
+using System.Threading.Channels;
 
 namespace Aiursoft.MarkToHtml.Services.Agent;
+
+// ReSharper disable NotAccessedPositionalProperty.Global
+public sealed record AgentStreamEvent(string Kind, string? Text = null, bool Reset = false);
+
+public sealed record AgentConversationSubscription(
+    ChannelReader<AgentStreamEvent> Reader,
+    IDisposable Lease);
+// ReSharper restore NotAccessedPositionalProperty.Global
 
 public class AgentConversation
 {
@@ -62,6 +72,95 @@ public class AgentConversation
     [JsonIgnore]
     [Newtonsoft.Json.JsonIgnore]
     public CancellationTokenSource? ActiveTurnCts { get; set; }
+
+    [JsonIgnore]
+    [Newtonsoft.Json.JsonIgnore]
+    public StringBuilder StreamingText { get; } = new();
+
+    [JsonIgnore]
+    [Newtonsoft.Json.JsonIgnore]
+    private HashSet<Channel<AgentStreamEvent>> Subscribers { get; } = [];
+
+    public AgentConversationSubscription Subscribe()
+    {
+        lock (SyncRoot)
+        {
+            var channel = Channel.CreateBounded<AgentStreamEvent>(new BoundedChannelOptions(256)
+            {
+                SingleReader = true,
+                SingleWriter = false,
+                FullMode = BoundedChannelFullMode.DropOldest
+            });
+            Subscribers.Add(channel);
+            if (State != AgentState.Thinking)
+            {
+                channel.Writer.TryComplete();
+            }
+
+            return new AgentConversationSubscription(
+                channel.Reader,
+                new SubscriptionLease(SyncRoot, Subscribers, channel));
+        }
+    }
+
+    public void PublishTextDelta(string delta, bool reset)
+    {
+        if (string.IsNullOrEmpty(delta) && !reset) return;
+        lock (SyncRoot)
+        {
+            if (State != AgentState.Thinking) return;
+            if (reset)
+            {
+                StreamingText.Clear();
+            }
+
+            if (!string.IsNullOrEmpty(delta) && StreamingText.Length < 24_000)
+            {
+                var remaining = 24_000 - StreamingText.Length;
+                StreamingText.Append(delta.Length <= remaining ? delta : delta[..remaining]);
+            }
+
+            LastActivity = DateTime.UtcNow;
+            BroadcastLocked(new AgentStreamEvent("delta", string.IsNullOrEmpty(delta) ? null : delta, reset));
+        }
+    }
+
+    public void NotifySnapshotLocked()
+    {
+        BroadcastLocked(new AgentStreamEvent("snapshot"));
+    }
+
+    public void CompleteSubscribersLocked()
+    {
+        foreach (var sub in Subscribers)
+        {
+            sub.Writer.TryComplete();
+        }
+    }
+
+    private void BroadcastLocked(AgentStreamEvent ev)
+    {
+        foreach (var sub in Subscribers)
+        {
+            sub.Writer.TryWrite(ev);
+        }
+    }
+
+    private sealed class SubscriptionLease(
+        object syncRoot,
+        HashSet<Channel<AgentStreamEvent>> subscribers,
+        Channel<AgentStreamEvent> channel) : IDisposable
+    {
+        public void Dispose()
+        {
+            lock (syncRoot)
+            {
+                subscribers.Remove(channel);
+            }
+
+            channel.Writer.TryComplete();
+        }
+    }
 
     public AgentCitation RegisterCitation(Guid documentId, string title, string url, string accessLabel)
     {

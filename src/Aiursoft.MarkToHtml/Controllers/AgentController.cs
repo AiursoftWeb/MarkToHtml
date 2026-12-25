@@ -133,12 +133,116 @@ public class AgentController(
         if (conversation.UserId != userId)
             return ForbiddenJson();
 
+        return Ok(BuildStatusViewModel(conversation));
+    }
+
+    [HttpGet]
+    [LimitPerMin(120)]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task Stream(Guid conversationId, CancellationToken cancellationToken)
+    {
+        var conversation = agentService.GetConversation(conversationId);
+        if (conversation == null)
+        {
+            Response.StatusCode = StatusCodes.Status404NotFound;
+            return;
+        }
+
+        var userId = userManager.GetUserId(User)!;
+        if (conversation.UserId != userId)
+        {
+            Response.StatusCode = StatusCodes.Status403Forbidden;
+            return;
+        }
+
+        var subscription = conversation.Subscribe();
+        using var lease = subscription.Lease;
+        Response.Headers.ContentType = "text/event-stream; charset=utf-8";
+        Response.Headers.CacheControl = "no-cache, no-transform";
+        Response.Headers["X-Accel-Buffering"] = "no";
+
+        var initial = BuildStatusViewModel(conversation);
+        var lastSentVersion = initial.Version;
+        await WriteSseEventAsync("snapshot", initial, cancellationToken);
+        if (initial.State != nameof(AgentState.Thinking))
+        {
+            return;
+        }
+
+        try
+        {
+            while (!cancellationToken.IsCancellationRequested)
+            {
+                using var keepaliveCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                keepaliveCts.CancelAfter(TimeSpan.FromSeconds(15));
+                bool hasNext;
+                try
+                {
+                    hasNext = await subscription.Reader.WaitToReadAsync(keepaliveCts.Token);
+                }
+                catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+                {
+                    await Response.WriteAsync(": keepalive\n\n", cancellationToken);
+                    await Response.Body.FlushAsync(cancellationToken);
+                    continue;
+                }
+
+                if (!hasNext)
+                {
+                    var finalVm = BuildStatusViewModel(conversation);
+                    if (finalVm.Version != lastSentVersion)
+                    {
+                        await WriteSseEventAsync("snapshot", finalVm, cancellationToken);
+                    }
+                    break;
+                }
+
+                while (subscription.Reader.TryRead(out var ev))
+                {
+                    if (ev.Kind == "delta")
+                    {
+                        await WriteSseEventAsync("delta", new { ev.Text, ev.Reset }, cancellationToken);
+                    }
+                    else
+                    {
+                        var vm = BuildStatusViewModel(conversation);
+                        if (vm.Version != lastSentVersion)
+                        {
+                            lastSentVersion = vm.Version;
+                            await WriteSseEventAsync("snapshot", vm, cancellationToken);
+                        }
+
+                        if (vm.State != nameof(AgentState.Thinking))
+                        {
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // Client disconnected.
+        }
+    }
+
+    private async Task WriteSseEventAsync(string eventName, object payload, CancellationToken cancellationToken)
+    {
+        var json = JsonConvert.SerializeObject(payload);
+        await Response.WriteAsync($"event: {eventName}\ndata: {json}\n\n", cancellationToken);
+        await Response.Body.FlushAsync(cancellationToken);
+    }
+
+    private AgentStatusViewModel BuildStatusViewModel(AgentConversation conversation)
+    {
+        var conversationId = conversation.Id;
         List<ChatMessageViewModel> messages;
         List<AgentProcessEventViewModel> activeEvents;
         List<AgentCitationViewModel> allCitations;
         string state;
         int version;
         string? errorMessage;
+        string? streamingText;
         string? updatedContent = null;
 
         lock (conversation.SyncRoot)
@@ -166,6 +270,7 @@ public class AgentController(
             state = conversation.State.ToString();
             version = conversation.Version;
             errorMessage = conversation.ErrorMessage;
+            streamingText = conversation.StreamingText.Length > 0 ? conversation.StreamingText.ToString() : null;
 
             if (conversation.DocumentContentUpdated)
             {
@@ -213,7 +318,7 @@ public class AgentController(
             }).ToList()
         }).ToList();
 
-        return Ok(new AgentStatusViewModel
+        return new AgentStatusViewModel
         {
             ConversationId = conversation.Id,
             DocumentId = conversation.DocumentId,
@@ -226,8 +331,9 @@ public class AgentController(
             ActiveProcessEvents = activeEvents,
             Citations = allCitations,
             UpdatedDocumentContent = updatedContent,
-            ErrorMessage = errorMessage
-        });
+            ErrorMessage = errorMessage,
+            StreamingText = streamingText
+        };
     }
 
     [HttpGet]

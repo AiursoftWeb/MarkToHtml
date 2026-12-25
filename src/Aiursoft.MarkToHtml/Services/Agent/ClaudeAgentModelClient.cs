@@ -20,6 +20,7 @@ public sealed class ClaudeAgentModelClient : IAgentModelClient
     internal Func<int, ToolResult, string>? ToolResultText { get; init; }
     internal int? FinalSynthesisAtAttempt { get; init; }
     internal string? FinalSynthesisReminder { get; init; }
+    internal Func<string, bool, CancellationToken, ValueTask>? OnTextDelta { get; init; }
 
     private readonly ClaudeClient _client;
     private readonly string[] _toolOrder;
@@ -133,7 +134,9 @@ public sealed class ClaudeAgentModelClient : IAgentModelClient
             requestTools = null;
         }
 
-        var response = await _client.SendAsync(systemPrompt, messages, requestTools, cancellationToken, _maxTokens);
+        var response = OnTextDelta is not null
+            ? await _client.SendStreamingAsync(systemPrompt, messages, requestTools, OnTextDelta, cancellationToken, _maxTokens)
+            : await _client.SendAsync(systemPrompt, messages, requestTools, cancellationToken, _maxTokens);
         var content = new List<AgentContentBlock>();
         // Preserve legacy GetText's newline join, not AgentKit's concatenation of text blocks.
         var responseText = response.GetText();
