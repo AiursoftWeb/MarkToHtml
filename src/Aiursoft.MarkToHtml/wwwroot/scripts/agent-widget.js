@@ -474,6 +474,90 @@
             renderHistoryList();
         }
 
+        function createCheckIconSvg() {
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', '0 0 16 16');
+            svg.setAttribute('fill', 'none');
+            const path = document.createElementNS(ns, 'path');
+            path.setAttribute('d', 'M3.5 8.4L6.6 11.4L12.5 4.8');
+            path.setAttribute('stroke', 'currentColor');
+            path.setAttribute('stroke-width', '1.8');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            svg.append(path);
+            return svg;
+        }
+
+        function createWarnIconSvg() {
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', '0 0 16 16');
+            svg.setAttribute('fill', 'none');
+            const line = document.createElementNS(ns, 'path');
+            line.setAttribute('d', 'M8 4.4V8.8');
+            line.setAttribute('stroke', 'currentColor');
+            line.setAttribute('stroke-width', '1.8');
+            line.setAttribute('stroke-linecap', 'round');
+            const dot = document.createElementNS(ns, 'circle');
+            dot.setAttribute('cx', '8');
+            dot.setAttribute('cy', '11.4');
+            dot.setAttribute('r', '1');
+            dot.setAttribute('fill', 'currentColor');
+            svg.append(line, dot);
+            return svg;
+        }
+
+        function renderDocTimelineList(events, activeTrailingText = null) {
+            const list = document.createElement('ol');
+            list.className = 'doc-timeline';
+
+            for (const ev of events || []) {
+                const isWarn = (typeof ev.ResultCount === 'number' && ev.ResultCount === 0) || ev.Status === 'Failed';
+                const li = document.createElement('li');
+                li.className = `doc-timeline-step ${isWarn ? 'is-warn' : 'is-done'}`;
+
+                const dot = document.createElement('span');
+                dot.className = 'doc-timeline-dot';
+                dot.append(isWarn ? createWarnIconSvg() : createCheckIconSvg());
+
+                const text = document.createElement('span');
+                text.className = 'doc-timeline-text';
+                const baseLabel = ev.Label || (ev.ToolName || '').replace(/_/g, ' ');
+                text.textContent = ev.Query ? `${baseLabel}: “${ev.Query}”` : baseLabel;
+
+                li.append(dot, text);
+
+                if (typeof ev.ResultCount === 'number') {
+                    const meta = document.createElement('span');
+                    meta.className = 'doc-timeline-meta';
+                    meta.textContent = ev.ResultCount === 0
+                        ? (form.dataset.trailNoMatch || '0')
+                        : String(ev.ResultCount);
+                    li.append(meta);
+                }
+
+                list.append(li);
+            }
+
+            if (activeTrailingText) {
+                const li = document.createElement('li');
+                li.className = 'doc-timeline-step is-active';
+                const dot = document.createElement('span');
+                dot.className = 'doc-timeline-dot';
+                const spinner = document.createElement('span');
+                spinner.className = 'doc-timeline-spinner';
+                dot.append(spinner);
+                const text = document.createElement('span');
+                text.className = 'doc-timeline-text';
+                text.textContent = activeTrailingText;
+                li.append(dot, text);
+                list.append(li);
+            }
+
+            return list;
+        }
+
         function createTrailElement(events) {
             if (!events || events.length === 0) return null;
             const details = document.createElement('details');
@@ -481,30 +565,27 @@
 
             const summary = document.createElement('summary');
             summary.className = 'doc-trail-summary';
-            summary.textContent = `${form.dataset.trailReviewed} (${events.length})`;
+            const summaryLabel = document.createElement('span');
+            summaryLabel.textContent = `${form.dataset.trailReviewed} (${events.length})`;
+            const ns = 'http://www.w3.org/2000/svg';
+            const chevron = document.createElementNS(ns, 'svg');
+            chevron.setAttribute('viewBox', '0 0 16 16');
+            chevron.setAttribute('fill', 'none');
+            chevron.setAttribute('class', 'doc-trail-chevron');
+            const chevPath = document.createElementNS(ns, 'path');
+            chevPath.setAttribute('d', 'M4.5 6.2L8 9.7L11.5 6.2');
+            chevPath.setAttribute('stroke', 'currentColor');
+            chevPath.setAttribute('stroke-width', '1.5');
+            chevPath.setAttribute('stroke-linecap', 'round');
+            chevPath.setAttribute('stroke-linejoin', 'round');
+            chevron.append(chevPath);
+            summary.append(summaryLabel, chevron);
             details.append(summary);
 
-            const list = document.createElement('div');
-            list.className = 'doc-trail-list';
-            for (const ev of events) {
-                const item = document.createElement('div');
-                item.className = 'doc-trail-item';
-                const label = document.createElement('strong');
-                label.textContent = ev.Label || ev.ToolName || '';
-                item.append(label);
-                if (ev.Query) {
-                    const q = document.createElement('span');
-                    q.textContent = `“${ev.Query}”`;
-                    item.append(q);
-                }
-                if (typeof ev.ResultCount === 'number' && ev.ResultCount === 0) {
-                    const none = document.createElement('span');
-                    none.textContent = `— ${form.dataset.trailNoMatch}`;
-                    item.append(none);
-                }
-                list.append(item);
-            }
-            details.append(list);
+            const body = document.createElement('div');
+            body.className = 'doc-trail-list';
+            body.append(renderDocTimelineList(events));
+            details.append(body);
             return details;
         }
 
@@ -707,15 +788,12 @@
             if (events.length > 0) {
                 const stream = document.createElement('div');
                 stream.className = 'doc-live-stream';
-                const seenDocs = new Set();
+                stream.append(renderDocTimelineList(events, headline.textContent));
 
-                for (const ev of events.slice(-4)) {
-                    if (ev.Query) {
-                        const pill = document.createElement('div');
-                        pill.className = 'doc-live-query-pill';
-                        pill.textContent = `${ev.Label || ev.ToolName}: ${ev.Query}`;
-                        stream.append(pill);
-                    }
+                const seenDocs = new Set();
+                const docsGrid = document.createElement('div');
+                docsGrid.className = 'doc-live-docs-grid';
+                for (const ev of events) {
                     for (const c of ev.Citations || []) {
                         if (!c?.DocumentId || seenDocs.has(c.DocumentId)) continue;
                         seenDocs.add(c.DocumentId);
@@ -725,12 +803,13 @@
                         docCard.className = 'doc-live-doc-card';
                         docCard.href = href;
                         docCard.textContent = `[${c.Label}] ${c.Title}`;
-                        stream.append(docCard);
+                        docsGrid.append(docCard);
                     }
                 }
-                if (stream.childElementCount > 0) {
-                    liveEl.append(stream);
+                if (docsGrid.childElementCount > 0) {
+                    stream.append(docsGrid);
                 }
+                liveEl.append(stream);
             }
         }
 

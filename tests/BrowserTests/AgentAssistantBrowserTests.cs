@@ -176,7 +176,7 @@ public class AgentAssistantBrowserTests : BrowserTestBase
 
             var liveStage = Page.Locator("#doc-assistant-live");
             await Expect(liveStage).ToBeVisibleAsync(new() { Timeout = 10_000 });
-            await Expect(liveStage.Locator(".doc-live-query-pill")).ToContainTextAsync(token);
+            await Expect(liveStage.Locator(".doc-timeline-step").First).ToContainTextAsync(token);
             await Expect(liveStage.Locator(".doc-live-doc-card").First).ToContainTextAsync($"{token} Launch Checklist");
 
             // 6. Release synthesis and assert rendered Markdown, inline [D1] citation, sources, trail & HTML sanitization
@@ -188,6 +188,10 @@ public class AgentAssistantBrowserTests : BrowserTestBase
             await Expect(assistantMsg.Locator(".doc-inline-citation")).ToHaveTextAsync("D1");
             await Expect(assistantMsg.Locator(".doc-source-chip")).ToContainTextAsync($"{token} Launch Checklist");
             await Expect(assistantMsg.Locator(".doc-trail-summary")).ToContainTextAsync("Search activity");
+            await Expect(assistantMsg.Locator(".doc-trail-details")).Not.ToHaveAttributeAsync("open", "");
+            await assistantMsg.Locator(".doc-trail-summary").ClickAsync();
+            await Expect(assistantMsg.Locator(".doc-trail-details .doc-timeline-step.is-done").First).ToContainTextAsync(token);
+            await assistantMsg.Locator(".doc-trail-summary").ClickAsync();
 
             // HTML sanitization checks on rendered assistant output
             await Expect(assistantMsg.Locator("img")).ToHaveCountAsync(0);
