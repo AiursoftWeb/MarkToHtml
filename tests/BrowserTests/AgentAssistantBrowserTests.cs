@@ -186,6 +186,10 @@ public class AgentAssistantBrowserTests : BrowserTestBase
             await Expect(assistantMsg).ToBeVisibleAsync(new() { Timeout = 10_000 });
             await Expect(assistantMsg.Locator(".doc-assistant-markdown strong").First).ToHaveTextAsync("critical launch checklist");
             await Expect(assistantMsg.Locator(".doc-inline-citation")).ToHaveTextAsync("D1");
+            await assistantMsg.Locator(".doc-inline-citation").HoverAsync();
+            var citationPopover = Page.Locator(".doc-citation-popover");
+            await Expect(citationPopover).ToBeVisibleAsync();
+            await Expect(citationPopover.Locator(".doc-citation-popover-title")).ToContainTextAsync($"{token} Launch Checklist");
             await Expect(assistantMsg.Locator(".doc-source-chip")).ToContainTextAsync($"{token} Launch Checklist");
             await Expect(assistantMsg.Locator(".doc-trail-summary")).ToContainTextAsync("Search activity");
             await Expect(assistantMsg.Locator(".doc-trail-details")).Not.ToHaveAttributeAsync("open", "");
