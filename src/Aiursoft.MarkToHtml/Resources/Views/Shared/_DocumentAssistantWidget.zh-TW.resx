@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -34,7 +33,7 @@
     <value>核准並套用</value>
   </data>
   <data name="Ask Document Assistant" xml:space="preserve">
-    <value>詢問文件助手</value>
+    <value>詢問文件助理</value>
   </data>
   <data name="Ask a question across your own and shared documents…" xml:space="preserve">
     <value>針對您自己的文件和共用文件提出問題…</value>
@@ -67,7 +66,7 @@
     <value>文件問答</value>
   </data>
   <data name="Find related documents I can access" xml:space="preserve">
-    <value>尋找我可以存取的相关文件</value>
+    <value>尋找我可以存取的相關文件</value>
   </data>
   <data name="Find related documents and compare key points" xml:space="preserve">
     <value>尋找相關文件並比較重點</value>

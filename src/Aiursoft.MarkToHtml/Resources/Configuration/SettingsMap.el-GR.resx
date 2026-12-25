@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -31,10 +30,10 @@
     <value>Στοιχείο Επαλήθευσης API Agent</value>
   </data>
   <data name="Agent System Prompt" xml:space="preserve">
-    <value>Σύστημα Ενημέρωσης Πράκτορα</value>
+    <value>Μήνυμα συστήματος πράκτορα</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Επιτρέψτε στον Χρήστη Επεξεργασία Κωδικού</value>
+    <value>Επιτρέψτε στον χρήστη να προσαρμόσει το ψευδώνυμο</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Επιτρέψτε στους χρήστες να τροποποιήσουν το ψευδώνυμό τους στη σελίδα διαχείρισης προφίλ.</value>
@@ -46,7 +45,7 @@
     <value>Σημείο σύνδεσης Anthropic Messages API για τον βοηθό AI του χώρου εργασίας (π.χ. https://api.anthropic.com/v1/messages). Αφήστε κενό για απενεργοποίηση.</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
-    <value>Συμβολική φράση για το EndPoint Ενσωμάτωσης. Αφήστε κενό εάν δεν απαιτείται πιστοποίηση.</value>
+    <value>Διακριτικό Bearer (Bearer token) για το τελικό σημείο ενσωματώσεων. Αφήστε το κενό εάν δεν απαιτείται έλεγχος ταυτότητας.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL Αρχικής Σελίδας Μάρκας</value>
@@ -64,7 +63,7 @@
     <value>Τηλέφωνο Εταιρείας</value>
   </data>
   <data name="Company Postcode" xml:space="preserve">
-    <value>Αριθμός Ταχυδρομικής Κώδικος Εταιρείας</value>
+    <value>Ταχυδρομικός Κώδικας Εταιρείας</value>
   </data>
   <data name="Contract Logo" xml:space="preserve">
     <value>Λογότυπο Συμβολαίου</value>
@@ -103,7 +102,7 @@
     <value>Όνομα μοντέλου για τον βοηθό AI του χώρου εργασίας, π.χ. claude-sonnet-5.</value>
   </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
-    <value>Βάση URL της API του Ollama για τη δημιουργία ενσωματώσεων εγγράφων και ερωτημάτων (π.χ. https://ollama.example.com). Το /api/embed προσαρτάται αυτόματα.</value>
+    <value>Βασικό URL του Ollama API για τη δημιουργία ενσωματώσεων εγγράφων και ερωτημάτων (π.χ. https://ollama.example.com). Το /api/embed προστίθεται αυτόματα.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Λογότυπο Έργου</value>
@@ -115,10 +114,10 @@
     <value>Εμφάνιση Κεφαλίδας Συμβολαίου</value>
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>Εντολή συστήματος για τον βοηθό επεξεργασίας AI. Χρησιμοποιήστε τα {{documentTitle}} και {{documentContentLength}} ως υποκαταστάτες.</value>
+    <value>Εντολή συστήματος για τον βοηθό επεξεργασίας AI. Χρησιμοποιήστε τα {documentTitle} και {documentContentLength} ως υποκαταστάτες.</value>
   </data>
   <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>Συστηματικό μήνυμα για τον βοηθό AI του χώρου εργασίας. Χρησιμοποιήστε τα {{documentTitle}} και {{documentContentLength}} ως υποκαταστάτες.</value>
+    <value>Συστηματικό μήνυμα για τον βοηθό AI του χώρου εργασίας. Χρησιμοποιήστε τα {documentTitle} και {documentContentLength} ως υποκαταστάτες.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Ο αριθμός άδειας ICP για χρήστες της Κίνας. Αφήστε κενό για να κρυφτεί.</value>
@@ -133,7 +132,7 @@
     <value>Το όνομα της εταιρείας ή του έργου. Π.χ. Aiursoft.</value>
   </data>
   <data name="The email address of the company or project." xml:space="preserve">
-    <value>Το διεύθυνση ηλεκτρονικού ταχυδρομείου της εταιρείας ή του έργου.</value>
+    <value>Η διεύθυνση ηλεκτρονικού ταχυδρομείου της εταιρείας ή του έργου.</value>
   </data>
   <data name="The logo of the contract displayed in the header. Support jpg and png. Separate from system logo." xml:space="preserve">
     <value>Το λογότυπο του συμβολαίου που εμφανίζεται στο κεφαλάκι. Υποστηρίζει jpg και png. Διαχωρισμένο από το λογότυπο του συστήματος.</value>
@@ -154,7 +153,7 @@
     <value>Ο αριθμός τηλεφώνου της εταιρείας ή του έργου</value>
   </data>
   <data name="The postcode of the company or project." xml:space="preserve">
-    <value>Το ταχυδρομικό κώδικας της εταιρείας ή του έργου.</value>
+    <value>Ο ταχυδρομικός κώδικας της εταιρείας ή του έργου.</value>
   </data>
   <data name="Whether to show the contract header (Logo, address, etc.) in the contract view." xml:space="preserve">
     <value>Αν θα εμφανίζεται η κεφαλίδα της σύμβασης (Λογότυπο, διεύθυνση κ.λπ.) στην προβολή της σύμβασης.</value>

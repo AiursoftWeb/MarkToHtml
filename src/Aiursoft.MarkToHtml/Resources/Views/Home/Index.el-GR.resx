@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -244,7 +243,7 @@
     <value>Εξουσιοδότηση RBAC</value>
   </data>
   <data name="Read Aloud" xml:space="preserve">
-    <value>Read Aloud</value>
+    <value>Ανάγνωση φωναχτά</value>
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>Διαβάστε το έγγραφο</value>
@@ -288,7 +287,7 @@
   <data name="Share this document publicly with a unique link that anyone can access without logging in." xml:space="preserve">
     <value>Μοιραστείτε δημόσια αυτό το έγγραφο με έναν μοναδικό σύνδεσμο που μπορεί να προσεγγίσει οποιοσδήποτε χωρίς να χρειαστεί σύνδεση.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>Έξυπνη λειτουργία σκούρου θέματος που προσαρμόζεται αυτόματα στις ρυθμίσεις συστήματος του χρήστη.</value>
   </data>
   <data name="Split View" xml:space="preserve">

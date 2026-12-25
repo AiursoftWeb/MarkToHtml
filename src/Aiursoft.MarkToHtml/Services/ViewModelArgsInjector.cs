@@ -112,13 +112,26 @@ public class ViewModelArgsInjector(
         _ = localizer["Delete Account"];
     }
 
+    private string LocalizePageTitle(string? pageTitle)
+    {
+        var title = pageTitle ?? "View";
+        const string converterSuffix = " - Markdown to HTML Converter";
+        if (title.EndsWith(converterSuffix, StringComparison.Ordinal))
+        {
+            var prefix = title[..^converterSuffix.Length];
+            var localizedPrefix = prefix == "Untitled Document" ? localizer["Untitled Document"].Value : prefix;
+            return $"{localizedPrefix} - {localizer["Markdown to HTML Converter"].Value}";
+        }
+        #pragma warning disable DL0001
+        return localizer[title];
+        #pragma warning restore DL0001
+    }
+
     public void InjectSimple(
         HttpContext context,
         UiStackLayoutViewModel toInject)
     {
-        #pragma warning disable DL0001
-        toInject.PageTitle = localizer[toInject.PageTitle ?? "View"];
-        #pragma warning restore DL0001
+        toInject.PageTitle = LocalizePageTitle(toInject.PageTitle);
         toInject.AppName = globalSettingsService.GetSettingValueAsync(SettingsMap.ProjectName).GetAwaiter().GetResult();
         toInject.Theme = UiTheme.Light;
         toInject.SidebarTheme = UiSidebarTheme.Default;
@@ -134,9 +147,7 @@ public class ViewModelArgsInjector(
         var projectName = globalSettingsService.GetSettingValueAsync(SettingsMap.ProjectName).GetAwaiter().GetResult();
         var brandName = globalSettingsService.GetSettingValueAsync(SettingsMap.BrandName).GetAwaiter().GetResult();
         var brandHomeUrl = globalSettingsService.GetSettingValueAsync(SettingsMap.BrandHomeUrl).GetAwaiter().GetResult();
-        #pragma warning disable DL0001
-        toInject.PageTitle = localizer[toInject.PageTitle ?? "View"];
-        #pragma warning restore DL0001
+        toInject.PageTitle = LocalizePageTitle(toInject.PageTitle);
         toInject.AppName = projectName;
         toInject.Theme = preferDarkTheme ? UiTheme.Dark : UiTheme.Light;
         toInject.SidebarTheme = preferDarkTheme ? UiSidebarTheme.Dark : UiSidebarTheme.Default;

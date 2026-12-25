@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -115,16 +114,16 @@
     <value>Vis kontraktoverskrift</value>
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>Systemprompt til AI-redigeringsassistenten. Brug {{documentTitle}} og {{documentContentLength}} som pladsholdere.</value>
+    <value>Systemprompt til AI-redigeringsassistenten. Brug {documentTitle} og {documentContentLength} som pladsholdere.</value>
   </data>
   <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>Systemprompt til AI-arbejdspladsassistenten. Brug {{documentTitle}} og {{documentContentLength}} som pladsholdere.</value>
+    <value>Systemprompt til AI-arbejdspladsassistenten. Brug {documentTitle} og {documentContentLength} som pladsholdere.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>ICP-licensenr. for brugere i Kina&apos;s hovedland. Lad stå tomt for at skjule.</value>
+    <value>ICP-licensenr. for brugere i Kina's hovedland. Lad stå tomt for at skjule.</value>
   </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
-    <value>URL&apos;en for virksomheden eller projektet. F.eks. https://www.aiursoft.com</value>
+    <value>URL'en for virksomheden eller projektet. F.eks. https://www.aiursoft.com</value>
   </data>
   <data name="The address of the company or project." xml:space="preserve">
     <value>Adressen for virksomheden eller projektet.</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -187,34 +186,16 @@
     <value>ロール</value>
   </data>
   <data name="Search" xml:space="preserve">
-    <value>Translated word here...
-```
-
-Thus answer: ```検索```. However, check instructions: The user wants to output only the translated content, nothing else. So we should output exactly:
-
-```検索```
-
-The translation is &quot;検索&quot;. Could also be &quot;検索する&quot;? But likely just &quot;検索&quot;. That&apos;s fine.
-
-Thus final answer: three backticks with &quot;検索&quot;. Ensure no extra spaces. Use three backticks with newline for code block? The example shows a code block. Must be exactly like:
-
-```
-検索
-```
-
-Thus final.
-&lt;/think&gt;
-
-```検索</value>
+    <value>検索</value>
   </data>
   <data name="Search my documents..." xml:space="preserve">
-    <value>マイドキュメントを検索...</value>
+    <value>ドキュメントを検索...</value>
   </data>
   <data name="Self Host" xml:space="preserve">
     <value>セルフホスト</value>
   </data>
   <data name="Self host a new server" xml:space="preserve">
-    <value>新しいサーバーを自己ホストする</value>
+    <value>新しいサーバーをセルフホスト</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>設定</value>
@@ -226,7 +207,7 @@ Thus final.
     <value>共有ドキュメント</value>
   </data>
   <data name="Shared with me" xml:space="preserve">
-    <value>共有されたファイル</value>
+    <value>共有ドキュメント</value>
   </data>
   <data name="Sign out" xml:space="preserve">
     <value>サインアウト</value>

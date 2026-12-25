@@ -88,7 +88,7 @@
     <value>저는 사용자의 개인 문서와 공유 문서 내에서만 엄격하게 검색하며, 모든 답변에 클릭 가능한 출처 참조를 첨부합니다.</value>
   </data>
   <data name="List my recent documents and documents shared with me" xml:space="preserve">
-    <value>최근 문서와 나与他人에게 공유된 문서를 나열해 주세요</value>
+    <value>최근 문서와 내게 공유된 문서를 나열해 주세요</value>
   </data>
   <data name="Minimize assistant" xml:space="preserve">
     <value>도움말 최소화</value>

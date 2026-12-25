@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="All contents of this folder will be permanently deleted." xml:space="preserve">
-    <value>此資料夾中嘅所有內容都會被永久刪除。</value>
+    <value>此資料夾中的所有內容將被永久刪除。</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>

@@ -877,7 +877,7 @@ public class HomeController(
             .Where(r => roleIds.Contains(r.Id))
             .ToDictionaryAsync(r => r.Id, r => r.Name!);
 
-        var model = new SharedWithMeViewModel("Shared with Me")
+        var model = new SharedWithMeViewModel("Shared with me")
         {
             Shares = shares,
             RoleNames = roles

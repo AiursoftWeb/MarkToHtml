@@ -154,7 +154,7 @@
     <value>وضع داكن ذكي يتكيف تلقائيًا مع إعدادات النظام الخاصة بالمستخدم.</value>
   </data>
   <data name="Start a new project" xml:space="preserve">
-    <value>시작 مشروع جديد</value>
+    <value>ابدأ مشروعًا جديدًا</value>
   </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>يدعم متغيرات البيئة والإعدادات المخزنة في قاعدة البيانات، مع منح الأولوية التلقائية لمتغيرات البيئة لضمان التجاوزات السلسة.</value>
