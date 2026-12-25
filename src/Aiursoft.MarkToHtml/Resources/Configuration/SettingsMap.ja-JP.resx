@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -46,7 +45,7 @@
     <value>AIワークスペースアシスタント用のAnthropic Messages APIエンドポイント（例: https://api.anthropic.com/v1/messages）。無効にする場合は空にしてください。</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
-    <value>Embedding Endpoint用のBearer トークン。認証が不要の場合は空にしてください。</value>
+    <value>埋め込みエンドポイント用の Bearer トークン。認証不要の場合は空のままにします。</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>ブランドホームURL</value>
@@ -79,22 +78,22 @@
     <value>埋め込みモデル</value>
   </data>
   <data name="Embedding Query Cache Limit" xml:space="preserve">
-    <value>埋め込みクエリキャッシュの上限</value>
+    <value>埋め込みクエリキャッシュ上限</value>
   </data>
   <data name="Embedding model name for vector search, e.g. bge-m3:latest." xml:space="preserve">
-    <value>ベクトル検索用のEmbeddingモデル名（例：bge-m3:latest）。</value>
+    <value>ベクトル検索用の埋め込みモデル名（例: bge-m3:latest）。</value>
   </data>
   <data name="Enable Embedding-Based Search" xml:space="preserve">
-    <value>埋め込みベース検索を有効にする</value>
+    <value>埋め込みベースの検索を有効にする</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP番号</value>
   </data>
   <data name="Master switch for semantic (vector-based) search. Falls back to keyword search when disabled." xml:space="preserve">
-    <value>セマンティック（ベクトルベース）検索の主スイッチ。無効化するとキーワード検索にフォールバックします。</value>
+    <value>セマンティック（ベクトルベース）検索のマスタースイッチ。無効にするとキーワード検索にフォールバックします。</value>
   </data>
   <data name="Maximum number of cached search-query embeddings stored in the database (LRU). Default 2000." xml:space="preserve">
-    <value>データベースにキャッシュされた検索クエリ埋め込みの最大数（LRU）。既定値 2000。</value>
+    <value>データベースにキャッシュされる検索クエリ埋め込みの最大数（LRU）。デフォルトは 2000。</value>
   </data>
   <data name="Model name for the AI editor assistant, e.g. claude-sonnet-5." xml:space="preserve">
     <value>AIエディターアシスタントのモデル名。例: claude-sonnet-5。</value>
@@ -103,7 +102,7 @@
     <value>AIワークスペースアシスタントのモデル名（例: claude-sonnet-5）。</value>
   </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
-    <value>Ollama APIのベースURLは、ドキュメントとクエリの埋め込みを生成するために使用します（例：https://ollama.example.com）。/api/embedは自動的に追加されます。</value>
+    <value>ドキュメントおよびクエリの埋め込みを生成する Ollama API のベース URL（例: https://ollama.example.com）。/api/embed は自動的に付加されます。</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>プロジェクトロゴ</value>
@@ -115,10 +114,10 @@
     <value>契約ヘッダーを表示</value>
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>AI エディターアシスタント用のシステムプロンプト。{{documentTitle}} と {{documentContentLength}} をプレースホルダーとして使用してください。</value>
+    <value>AI エディターアシスタント用のシステムプロンプト。{documentTitle} と {documentContentLength} をプレースホルダーとして使用してください。</value>
   </data>
   <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>AIワークスペースアシスタントのシステムプロンプト。{{documentTitle}} と {{documentContentLength}} をプレースホルダーとして使用してください。</value>
+    <value>AIワークスペースアシスタントのシステムプロンプト。{documentTitle} と {documentContentLength} をプレースホルダーとして使用してください。</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>中国本土ユーザー向けのICPライセンス番号。空欄のままにすると非表示になります。</value>

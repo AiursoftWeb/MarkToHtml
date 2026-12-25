@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -49,7 +48,7 @@
     <value>बैकग्राउंड जॉब क्यूज और उनके निष्पादन स्थिति को मॉनिटर करें और प्रबंधित करें।</value>
   </data>
   <data name="Monitor and manage background job queues. Trigger any registered job manually or let the scheduler run it automatically." xml:space="preserve">
-    <value>पृष्ठभूमि कार्य कतारों की निगरानी और प्रबंधन करें। किसी भी पंजीकृत कार्य को मैन्युअली ट्रिगर करें या इसे स्वचालित रूप से चालक द्वारा चलने दें।</value>
+    <value>पृष्ठभूमि जॉब कतारों की निगरानी और प्रबंधन करें। किसी भी पंजीकृत जॉब को मैन्युअल रूप से ट्रिगर करें या शेड्यूलर को इसे स्वचालित रूप से चलाने दें।</value>
   </data>
   <data name="Never executed" xml:space="preserve">
     <value>कभी नहीं चला</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,16 +18,16 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
-    <value>內建嘅角色存取控制（RBAC）系統，用於精細嘅權限管理。</value>
+    <value>內建基於角色的存取控制（RBAC）系統，用於精細的權限管理。</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
-    <value>一個完整嘅用戶驗證同檔案管理解決方案，開箱即用。</value>
+    <value>開箱即用的完整用戶驗證及個人檔案管理解決方案。</value>
   </data>
   <data name="A fully responsive layout that looks great on both desktop and mobile devices." xml:space="preserve">
-    <value>完全響應式佈局，喺桌面同流動裝置上都睇落好靚。</value>
+    <value>完全響應式佈局，在桌面及流動裝置上均呈現出色效果。</value>
   </data>
   <data name="A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
-    <value>一個現代化、功能豐富且高度可擴展嘅基礎，為您嘅下一個網頁應用程式提供強大支援。</value>
+    <value>一個現代化、功能豐富且高度可擴展的基礎，為您的下一個網頁應用程式提供強大支援。</value>
   </data>
   <data name="A simple tool to convert your Markdown into clean, sanitized HTML." xml:space="preserve">
     <value>一個簡單工具，將您的 Markdown 轉換為乾淨、安全的 HTML。</value>
@@ -43,7 +42,7 @@
     <value>人工智能驅動翻譯</value>
   </data>
   <data name="After making this document private, the existing public link will no longer work. Are you sure you want to proceed?" xml:space="preserve">
-    <value>將此文件設為私人後，現有嘅公開連結將會失效。你確定要繼續嗎？</value>
+    <value>將此文件設為私人後，現有的公開連結將會失效。您確定要繼續嗎？</value>
   </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>所有依賴項都會自動註冊，並可隨時透過構造函數注入使用。</value>
@@ -67,7 +66,7 @@
     <value>自動依賴注入</value>
   </data>
   <data name="Automatic, AI-driven translation into 28 languages for global reach." xml:space="preserve">
-    <value>自動化、人工智能驅動嘅翻譯，支援 28 種語言，助您拓展全球市場。</value>
+    <value>自動化、人工智能驅動的翻譯，支援 28 種語言，助您拓展全球市場。</value>
   </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>內建用戶管理</value>
@@ -175,7 +174,7 @@
     <value>圖片上傳失敗！</value>
   </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
-    <value>包含豐富嘅文檔同實用例子，讓你快速上手。</value>
+    <value>包含豐富的文件與實用範例，讓您快速上手。</value>
   </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>整合式檔案管理</value>
@@ -238,13 +237,13 @@
     <value>公開</value>
   </data>
   <data name="Public - Anyone with link" xml:space="preserve">
-    <value>公開 - 任何有連結嘅人都可以存取</value>
+    <value>公開 - 任何擁有連結的人皆可存取</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>基於角色的存取控制授權</value>
   </data>
   <data name="Read Aloud" xml:space="preserve">
-    <value>Read Aloud</value>
+    <value>朗讀</value>
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>閱讀文件</value>
@@ -288,8 +287,8 @@
   <data name="Share this document publicly with a unique link that anyone can access without logging in." xml:space="preserve">
     <value>使用獨特連結公開分享此文件，任何人無需登入即可存取。</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
-    <value>智能深色模式，會自動適應使用者嘅系統設定。</value>
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
+    <value>智能深色模式，會自動適應使用者的系統設定。</value>
   </data>
   <data name="Split View" xml:space="preserve">
     <value>分割視窗</value>

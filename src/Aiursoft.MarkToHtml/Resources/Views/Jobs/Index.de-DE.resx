@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -43,13 +42,13 @@
     <value>Auftragsname</value>
   </data>
   <data name="Last run" xml:space="preserve">
-    <value>Zuletzt ausgeführt:</value>
+    <value>Zuletzt ausgeführt</value>
   </data>
   <data name="Monitor and manage background job queues and their execution status." xml:space="preserve">
     <value>Überwachen und Verwalten von Hintergrund-Auftrags-Warteschlangen und deren Ausführungsstatus.</value>
   </data>
   <data name="Monitor and manage background job queues. Trigger any registered job manually or let the scheduler run it automatically." xml:space="preserve">
-    <value>Hintergrund-Job-Warteschlangen überwachen und verwalten. Trigger Sie jeden registrierten Job manuell oder lassen Sie den Scheduler ihn automatisch ausführen.</value>
+    <value>Überwachen und verwalten Sie Hintergrundjob-Warteschlangen. Starten Sie jeden registrierten Job manuell oder lassen Sie ihn automatisch vom Zeitplaner ausführen.</value>
   </data>
   <data name="Never executed" xml:space="preserve">
     <value>Nie ausgeführt</value>
@@ -88,7 +87,7 @@
     <value>Aktuelle Ausführungshistorie</value>
   </data>
   <data name="Registered Jobs" xml:space="preserve">
-    <value>Angemeldete Jobs</value>
+    <value>Registrierte Jobs</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>

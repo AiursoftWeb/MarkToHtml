@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -34,7 +33,7 @@
     <value>Approuver et appliquer</value>
   </data>
   <data name="Ask Document Assistant" xml:space="preserve">
-    <value>Demander à l&apos;assistant de document</value>
+    <value>Demander à l'assistant documentaire</value>
   </data>
   <data name="Ask a question across your own and shared documents…" xml:space="preserve">
     <value>Posez une question sur vos propres documents et les documents partagés…</value>
@@ -52,7 +51,7 @@
     <value>Connexion interrompue. Reconnexion…</value>
   </data>
   <data name="Could not apply" xml:space="preserve">
-    <value>Impossible d&apos;appliquer</value>
+    <value>Impossible d'appliquer</value>
   </data>
   <data name="Current" xml:space="preserve">
     <value>Actuel</value>
@@ -67,7 +66,7 @@
     <value>Questions-réponses sur les documents</value>
   </data>
   <data name="Find related documents I can access" xml:space="preserve">
-    <value>Trouver les documents liés auxquels j&apos;ai accès</value>
+    <value>Trouver les documents liés auxquels j'ai accès</value>
   </data>
   <data name="Find related documents and compare key points" xml:space="preserve">
     <value>Rechercher des documents liés et comparer les points clés</value>
@@ -76,13 +75,13 @@
     <value>Génération…</value>
   </data>
   <data name="Hi! Ask me anything across your documents." xml:space="preserve">
-    <value>Bonjour ! Posez-moi n&apos;importe quelle question sur l&apos;ensemble de vos documents.</value>
+    <value>Bonjour ! Posez-moi n'importe quelle question sur l'ensemble de vos documents.</value>
   </data>
   <data name="I can answer questions about this document and search across your own and shared documents with clickable citations." xml:space="preserve">
     <value>Je peux répondre aux questions sur ce document et rechercher dans vos documents personnels et partagés avec des citations cliquables.</value>
   </data>
   <data name="I can search your own and shared documents with citations, and propose diff-reviewed edits to the document you are editing." xml:space="preserve">
-    <value>Je peux rechercher dans vos documents personnels et partagés avec des citations, et proposer des modifications révisées par diff pour le document que vous êtes en train d&apos;éditer.</value>
+    <value>Je peux rechercher dans vos documents personnels et partagés avec des citations, et proposer des modifications révisées par diff pour le document que vous êtes en train d'éditer.</value>
   </data>
   <data name="I search strictly across your own and shared documents and attach clickable source references to every answer." xml:space="preserve">
     <value>Je recherche uniquement dans vos propres documents et ceux partagés, et je joins des références sources cliquables à chaque réponse.</value>
@@ -91,7 +90,7 @@
     <value>Listez mes documents récents et les documents partagés avec moi</value>
   </data>
   <data name="Minimize assistant" xml:space="preserve">
-    <value>Réduire l&apos;assistant</value>
+    <value>Réduire l'assistant</value>
   </data>
   <data name="New conversation" xml:space="preserve">
     <value>Nouvelle conversation</value>
@@ -103,7 +102,7 @@
     <value>Aucune conversation récente pour le moment.</value>
   </data>
   <data name="Pending approval" xml:space="preserve">
-    <value>En attente d&apos;approbation</value>
+    <value>En attente d'approbation</value>
   </data>
   <data name="Polish the wording and fix any typos in this document" xml:space="preserve">
     <value>Améliorez la formulation et corrigez les coquilles dans ce document</value>
@@ -142,7 +141,7 @@
     <value>Remplacer</value>
   </data>
   <data name="Review the proposed edit below before applying." xml:space="preserve">
-    <value>Vérifiez la modification proposée ci-dessous avant de l&apos;appliquer.</value>
+    <value>Vérifiez la modification proposée ci-dessous avant de l'appliquer.</value>
   </data>
   <data name="Review this document and propose clear, focused improvements" xml:space="preserve">
     <value>Examinez ce document et proposez des améliorations claires et ciblées</value>
@@ -187,7 +186,7 @@
     <value>Basculer la largeur du panneau</value>
   </data>
   <data name="Up to 10 recent chats" xml:space="preserve">
-    <value>Jusqu&apos;à 10 conversations récentes</value>
+    <value>Jusqu'à 10 conversations récentes</value>
   </data>
   <data name="With" xml:space="preserve">
     <value>Avec</value>

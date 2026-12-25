@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -115,10 +114,10 @@
     <value>Показати заголовок договору</value>
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>Системний запит для AI-помічника редактора. Використовуйте {{documentTitle}} та {{documentContentLength}} як заповнювачі.</value>
+    <value>Системний запит для AI-помічника редактора. Використовуйте {documentTitle} та {documentContentLength} як заповнювачі.</value>
   </data>
   <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>Системний промпт для штучного інтелекту робочого простору. Використовуйте {{documentTitle}} та {{documentContentLength}} як заповнювачі.</value>
+    <value>Системний промпт для штучного інтелекту робочого простору. Використовуйте {documentTitle} та {documentContentLength} як заповнювачі.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Номер ліцензії ICP для користувачів Китайської Народної Республіки. Залиште порожнім, щоб приховати.</value>

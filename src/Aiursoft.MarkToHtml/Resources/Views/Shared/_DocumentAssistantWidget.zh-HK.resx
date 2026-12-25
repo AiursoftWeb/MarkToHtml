@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="Analyzing your question…" xml:space="preserve">
-    <value>分析緊你嘅問題…</value>
+    <value>正在分析您的問題…</value>
   </data>
   <data name="Analyzing your request with this document…" xml:space="preserve">
     <value>正在根據此文件分析您的請求…</value>
@@ -67,19 +66,19 @@
     <value>文件問答</value>
   </data>
   <data name="Find related documents I can access" xml:space="preserve">
-    <value>搵返我可以存取嘅相關文件</value>
+    <value>尋找我可以存取的相關文件</value>
   </data>
   <data name="Find related documents and compare key points" xml:space="preserve">
-    <value>搵返相關文件並比較重點</value>
+    <value>尋找相關文件並比較重點</value>
   </data>
   <data name="Generating…" xml:space="preserve">
     <value>生成中…</value>
   </data>
   <data name="Hi! Ask me anything across your documents." xml:space="preserve">
-    <value>你好！可以就你嘅文件問我任何問題。</value>
+    <value>您好！歡迎就您的文件向我提出任何問題。</value>
   </data>
   <data name="I can answer questions about this document and search across your own and shared documents with clickable citations." xml:space="preserve">
-    <value>我可以回答關於此文件嘅問題，並喺你擁有同共享嘅文件中搜尋，同時提供可點擊嘅引用。</value>
+    <value>我可以回答關於此文件的問題，並在您擁有及共享的文件中搜尋，同時提供可點擊的引用來源。</value>
   </data>
   <data name="I can search your own and shared documents with citations, and propose diff-reviewed edits to the document you are editing." xml:space="preserve">
     <value>我可以搜尋您個人及共享的文件並附上引用來源，並為您正在編輯的文件提出經差異審查的修改建議。</value>
@@ -106,7 +105,7 @@
     <value>待審批</value>
   </data>
   <data name="Polish the wording and fix any typos in this document" xml:space="preserve">
-    <value>潤飾用詞並修正呢份文件入面嘅錯別字</value>
+    <value>潤飾用詞並修正此文件中的錯別字</value>
   </data>
   <data name="Proposed Edit" xml:space="preserve">
     <value>建議編輯</value>
@@ -172,7 +171,7 @@
     <value>正在停止目前回合…</value>
   </data>
   <data name="Summarize the key takeaways of this document" xml:space="preserve">
-    <value>總結呢份文件嘅重點內容</value>
+    <value>總結此文件的重點內容</value>
   </data>
   <data name="Summarize what topics are covered in my documents" xml:space="preserve">
     <value>總結我文件中所涵蓋的主題</value>

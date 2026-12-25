@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -115,10 +114,10 @@
     <value>Afișează antetul contractului</value>
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>Promptul de sistem pentru asistentul editor AI. Folosiți {{documentTitle}} și {{documentContentLength}} ca locuri rezervate.</value>
+    <value>Promptul de sistem pentru asistentul editor AI. Folosiți {documentTitle} și {documentContentLength} ca locuri rezervate.</value>
   </data>
   <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>Prompt de sistem pentru asistentul AI al spațiului de lucru. Folosiți {{documentTitle}} și {{documentContentLength}} ca placeholder-uri.</value>
+    <value>Prompt de sistem pentru asistentul AI al spațiului de lucru. Folosiți {documentTitle} și {documentContentLength} ca placeholder-uri.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Numărul de înregistrare ICP pentru utilizatorii din China continentală. Lăsați gol pentru a ascunde.</value>

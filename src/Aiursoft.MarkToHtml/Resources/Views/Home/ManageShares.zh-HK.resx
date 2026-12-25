@@ -43,7 +43,7 @@
     <value>以匿名方式檢視不會更改上述使用者或角色權限。</value>
   </data>
   <data name="Anyone with the link can view this document." xml:space="preserve">
-    <value>任何擁有此連結嘅人都可以檢視呢份文件。</value>
+    <value>任何擁有此連結的人皆可檢視此文件。</value>
   </data>
   <data name="Anyone with the link can view without signing in." xml:space="preserve">
     <value>任何持有連結的人都可以查看，無須登入。</value>

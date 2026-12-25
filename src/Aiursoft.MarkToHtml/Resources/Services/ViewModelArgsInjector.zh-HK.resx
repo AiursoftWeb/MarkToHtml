@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -40,7 +39,7 @@
     <value>匿名</value>
   </data>
   <data name="Background Jobs" xml:space="preserve">
-    <value>後台工作</value>
+    <value>背景工作</value>
   </data>
   <data name="Bad Request" xml:space="preserve">
     <value>錯誤的請求</value>
@@ -175,7 +174,7 @@
     <value>個人檔案</value>
   </data>
   <data name="Profile Settings" xml:space="preserve">
-    <value>檔案設定</value>
+    <value>個人檔案設定</value>
   </data>
   <data name="Register" xml:space="preserve">
     <value>註冊</value>
@@ -187,30 +186,13 @@
     <value>角色</value>
   </data>
   <data name="Search" xml:space="preserve">
-    <value>), like this:
-
-```
-Translated word here...
-```&quot;
-
-Thus we must output only the translation wrapped in backticks, with the translation. No extra explanation.
-
-Thus output:
-
-```Search```? Wait, translation. In zh-HK, traditional Chinese for &quot;Search&quot; is &quot;搜尋&quot; (traditional). But need to consider Hong Kong variant: &quot;搜尋&quot; (Simplified Chinese uses &quot;搜索&quot;). Hong Kong uses traditional Chinese characters but with local usage. Common phrase for search is &quot;搜尋&quot;. &quot;Search&quot; is &quot;搜尋&quot;. The user wants translation for zh-HK. So answer is &quot;搜尋&quot;. Should we include any punctuation? No. Just translation inside code fences.
-
-Thus output:
-
-```搜尋```
-&lt;/think&gt;
-
-```搜尋</value>
+    <value>搜尋</value>
   </data>
   <data name="Search my documents..." xml:space="preserve">
     <value>搜尋我的文件...</value>
   </data>
   <data name="Self Host" xml:space="preserve">
-    <value>自托管</value>
+    <value>自架設</value>
   </data>
   <data name="Self host a new server" xml:space="preserve">
     <value>自架設新伺服器</value>
