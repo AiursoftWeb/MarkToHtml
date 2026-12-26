@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="API token (x-api-key header) for the Agent API Endpoint." xml:space="preserve">
-    <value>Token API (intestazione x-api-key) per l'endpoint dell'API Agent.</value>
+    <value>Token API (intestazione x-api-key) per l&apos;endpoint dell&apos;API Agent.</value>
   </data>
   <data name="Agent API Endpoint" xml:space="preserve">
     <value>Endpoint API Agente</value>
@@ -27,25 +28,25 @@
     <value>Modello API Agente</value>
   </data>
   <data name="Agent API Token" xml:space="preserve">
-    <value>Token API dell'agente</value>
+    <value>Token API dell&apos;agente</value>
   </data>
   <data name="Agent System Prompt" xml:space="preserve">
-    <value>Prompt di sistema dell'agente</value>
+    <value>Prompt di sistema dell&apos;agente</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Consenti all'utente di modificare il soprannome</value>
+    <value>Consenti all&apos;utente di modificare il soprannome</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Consenti agli utenti di modificare il proprio nickname nella pagina di gestione del profilo.</value>
   </data>
   <data name="Anthropic Messages API endpoint for the AI editor assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
-    <value>Endpoint API Anthropic Messages per l'assistente editor AI (es. https://api.anthropic.com/v1/messages). Lasciare vuoto per disabilitare.</value>
+    <value>Endpoint API Anthropic Messages per l&apos;assistente editor AI (es. https://api.anthropic.com/v1/messages). Lasciare vuoto per disabilitare.</value>
   </data>
   <data name="Anthropic Messages API endpoint for the AI workspace assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
-    <value>Endpoint dell'API Anthropic Messages per l'assistente AI dello spazio di lavoro (es. https://api.anthropic.com/v1/messages). Lasciare vuoto per disattivare.</value>
+    <value>Endpoint dell&apos;API Anthropic Messages per l&apos;assistente AI dello spazio di lavoro (es. https://api.anthropic.com/v1/messages). Lasciare vuoto per disattivare.</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
-    <value>Token Bearer per l'endpoint di embedding. Lasciare vuoto se non è richiesta autenticazione.</value>
+    <value>Token Bearer per l&apos;endpoint di embedding. Lasciare vuoto se non è richiesta autenticazione.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL home del marchio</value>
@@ -96,13 +97,13 @@
     <value>Numero massimo di embedding di query di ricerca memorizzati nella cache del database (LRU). Predefinito: 2000.</value>
   </data>
   <data name="Model name for the AI editor assistant, e.g. claude-sonnet-5." xml:space="preserve">
-    <value>Nome del modello per l'assistente editor AI, ad es. claude-sonnet-5.</value>
+    <value>Nome del modello per l&apos;assistente editor AI, ad es. claude-sonnet-5.</value>
   </data>
   <data name="Model name for the AI workspace assistant, e.g. claude-sonnet-5." xml:space="preserve">
-    <value>Nome del modello per l'assistente AI dello spazio di lavoro, ad es. claude-sonnet-5.</value>
+    <value>Nome del modello per l&apos;assistente AI dello spazio di lavoro, ad es. claude-sonnet-5.</value>
   </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
-    <value>URL base dell'API Ollama per generare embedding di documenti e query (es. https://ollama.example.com). /api/embed viene aggiunto automaticamente.</value>
+    <value>URL base dell&apos;API Ollama per generare embedding di documenti e query (es. https://ollama.example.com). /api/embed viene aggiunto automaticamente.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo del progetto</value>
@@ -114,31 +115,31 @@
     <value>Mostra intestazione contratto</value>
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>Prompt di sistema per l'assistente editoriale AI. Usa {documentTitle} e {documentContentLength} come segnaposto.</value>
+    <value>Prompt di sistema per l&apos;assistente editoriale AI. Usa {documentTitle} e {documentContentLength} come segnaposto.</value>
   </data>
   <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>Prompt di sistema per l'assistente AI dello spazio di lavoro. Utilizza {documentTitle} e {documentContentLength} come segnaposto.</value>
+    <value>Prompt di sistema per l&apos;assistente AI dello spazio di lavoro. Utilizza {documentTitle} e {documentContentLength} come segnaposto.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Il numero di licenza ICP per gli utenti della Cina continentale. Lasciare vuoto per nascondere.</value>
   </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
-    <value>L'URL dell'azienda o del progetto. Esempio: https://www.aiursoft.com</value>
+    <value>L&apos;URL dell&apos;azienda o del progetto. Esempio: https://www.aiursoft.com</value>
   </data>
   <data name="The address of the company or project." xml:space="preserve">
-    <value>L'indirizzo della società o del progetto.</value>
+    <value>L&apos;indirizzo della società o del progetto.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
-    <value>Il nome del marchio dell'azienda o del progetto. Esempio: Aiursoft.</value>
+    <value>Il nome del marchio dell&apos;azienda o del progetto. Esempio: Aiursoft.</value>
   </data>
   <data name="The email address of the company or project." xml:space="preserve">
-    <value>L'indirizzo email della società o del progetto.</value>
+    <value>L&apos;indirizzo email della società o del progetto.</value>
   </data>
   <data name="The logo of the contract displayed in the header. Support jpg and png. Separate from system logo." xml:space="preserve">
-    <value>Il logo del contratto visualizzato nell'intestazione. Supporta jpg e png. Distinto dal logo di sistema.</value>
+    <value>Il logo del contratto visualizzato nell&apos;intestazione. Supporta jpg e png. Distinto dal logo di sistema.</value>
   </data>
   <data name="The logo of the contract displayed in the header. Support jpg, png, svg. Separate from system logo." xml:space="preserve">
-    <value>Il logo del contratto visualizzato nell'intestazione. Supporta jpg, png, svg. Separato dal logo di sistema.</value>
+    <value>Il logo del contratto visualizzato nell&apos;intestazione. Supporta jpg, png, svg. Separato dal logo di sistema.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg and png." xml:space="preserve">
     <value>Il logo del progetto visualizzato nella barra di navigazione e nel piè di pagina. Supporta jpg e png.</value>
@@ -147,16 +148,16 @@
     <value>Il logo del progetto visualizzato nella barra di navigazione e nel piè di pagina. Supporta jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>Il nome del progetto visualizzato nell'interfaccia utente</value>
+    <value>Il nome del progetto visualizzato nell&apos;interfaccia utente</value>
   </data>
   <data name="The phone number of the company or project." xml:space="preserve">
     <value>Il numero di telefono della società o del progetto.</value>
   </data>
   <data name="The postcode of the company or project." xml:space="preserve">
-    <value>Il codice postale dell'azienda o del progetto.</value>
+    <value>Il codice postale dell&apos;azienda o del progetto.</value>
   </data>
   <data name="Whether to show the contract header (Logo, address, etc.) in the contract view." xml:space="preserve">
-    <value>Se mostrare l'intestazione del contratto (Logo, indirizzo, ecc.) nella visualizzazione del contratto.</value>
+    <value>Se mostrare l&apos;intestazione del contratto (Logo, indirizzo, ecc.) nella visualizzazione del contratto.</value>
   </data>
 
 </root>
