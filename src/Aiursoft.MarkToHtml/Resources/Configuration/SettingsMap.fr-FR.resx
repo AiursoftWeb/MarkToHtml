@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,52 +19,52 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="API token (x-api-key header) for the Agent API Endpoint." xml:space="preserve">
-    <value>Jeton API (en-tête x-api-key) pour le point de terminaison de l'API Agent.</value>
+    <value>Jeton API (en-tête x-api-key) pour le point de terminaison de l&apos;API Agent.</value>
   </data>
   <data name="Agent API Endpoint" xml:space="preserve">
-    <value>Point de terminaison de l'API de l'agent</value>
+    <value>Point de terminaison de l&apos;API de l&apos;agent</value>
   </data>
   <data name="Agent API Model" xml:space="preserve">
-    <value>Modèle de l'API Agent</value>
+    <value>Modèle de l&apos;API Agent</value>
   </data>
   <data name="Agent API Token" xml:space="preserve">
-    <value>Jeton API de l'agent</value>
+    <value>Jeton API de l&apos;agent</value>
   </data>
   <data name="Agent System Prompt" xml:space="preserve">
-    <value>Invite système de l'agent</value>
+    <value>Invite système de l&apos;agent</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Autoriser l'utilisateur à modifier son surnom</value>
+    <value>Autoriser l&apos;utilisateur à modifier son surnom</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Autoriser les utilisateurs à modifier leur surnom sur la page de gestion du profil.</value>
   </data>
   <data name="Anthropic Messages API endpoint for the AI editor assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
-    <value>Point de terminaison de l'API Anthropic Messages pour l'assistant d'édition IA (par ex. https://api.anthropic.com/v1/messages). Laissez vide pour désactiver.</value>
+    <value>Point de terminaison de l&apos;API Anthropic Messages pour l&apos;assistant d&apos;édition IA (par ex. https://api.anthropic.com/v1/messages). Laissez vide pour désactiver.</value>
   </data>
   <data name="Anthropic Messages API endpoint for the AI workspace assistant (e.g. https://api.anthropic.com/v1/messages). Leave empty to disable." xml:space="preserve">
-    <value>Point de terminaison de l'API Messages d'Anthropic pour l'assistant d'espace de travail IA (ex. : https://api.anthropic.com/v1/messages). Laisser vide pour désactiver.</value>
+    <value>Point de terminaison de l&apos;API Messages d&apos;Anthropic pour l&apos;assistant d&apos;espace de travail IA (ex. : https://api.anthropic.com/v1/messages). Laisser vide pour désactiver.</value>
   </data>
   <data name="Bearer token for the Embedding Endpoint. Leave empty if no auth required." xml:space="preserve">
-    <value>Jeton Bearer pour le point de terminaison des embeddings. Laisser vide si aucune authentification n'est requise.</value>
+    <value>Jeton Bearer pour le point de terminaison des embeddings. Laisser vide si aucune authentification n&apos;est requise.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>URL de la page d'accueil de la marque</value>
+    <value>URL de la page d&apos;accueil de la marque</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Nom de marque</value>
   </data>
   <data name="Company Address" xml:space="preserve">
-    <value>Adresse de l'entreprise</value>
+    <value>Adresse de l&apos;entreprise</value>
   </data>
   <data name="Company Email" xml:space="preserve">
-    <value>Email de l'entreprise</value>
+    <value>Email de l&apos;entreprise</value>
   </data>
   <data name="Company Phone" xml:space="preserve">
-    <value>Téléphone de l'entreprise</value>
+    <value>Téléphone de l&apos;entreprise</value>
   </data>
   <data name="Company Postcode" xml:space="preserve">
-    <value>Code postal de l'entreprise</value>
+    <value>Code postal de l&apos;entreprise</value>
   </data>
   <data name="Contract Logo" xml:space="preserve">
     <value>Logo du contrat</value>
@@ -75,13 +76,13 @@
     <value>Point de terminaison des embeddings</value>
   </data>
   <data name="Embedding Model" xml:space="preserve">
-    <value>Modèle d'embeddings</value>
+    <value>Modèle d&apos;embeddings</value>
   </data>
   <data name="Embedding Query Cache Limit" xml:space="preserve">
-    <value>Limite du cache de requêtes d'embeddings</value>
+    <value>Limite du cache de requêtes d&apos;embeddings</value>
   </data>
   <data name="Embedding model name for vector search, e.g. bge-m3:latest." xml:space="preserve">
-    <value>Nom du modèle d'embeddings pour la recherche vectorielle, par ex. bge-m3:latest.</value>
+    <value>Nom du modèle d&apos;embeddings pour la recherche vectorielle, par ex. bge-m3:latest.</value>
   </data>
   <data name="Enable Embedding-Based Search" xml:space="preserve">
     <value>Activer la recherche par embeddings</value>
@@ -90,19 +91,19 @@
     <value>Numéro ICP</value>
   </data>
   <data name="Master switch for semantic (vector-based) search. Falls back to keyword search when disabled." xml:space="preserve">
-    <value>Interrupteur principal pour la recherche sémantique (vectorielle). Revient à la recherche par mots-clés lorsqu'il est désactivé.</value>
+    <value>Interrupteur principal pour la recherche sémantique (vectorielle). Revient à la recherche par mots-clés lorsqu&apos;il est désactivé.</value>
   </data>
   <data name="Maximum number of cached search-query embeddings stored in the database (LRU). Default 2000." xml:space="preserve">
-    <value>Nombre maximal d'embeddings de requêtes de recherche mis en cache dans la base de données (LRU). Par défaut : 2000.</value>
+    <value>Nombre maximal d&apos;embeddings de requêtes de recherche mis en cache dans la base de données (LRU). Par défaut : 2000.</value>
   </data>
   <data name="Model name for the AI editor assistant, e.g. claude-sonnet-5." xml:space="preserve">
-    <value>Nom du modèle pour l'assistant de rédaction IA, par ex. claude-sonnet-5.</value>
+    <value>Nom du modèle pour l&apos;assistant de rédaction IA, par ex. claude-sonnet-5.</value>
   </data>
   <data name="Model name for the AI workspace assistant, e.g. claude-sonnet-5." xml:space="preserve">
-    <value>Nom du modèle pour l'assistant IA de l'espace de travail, par ex. claude-sonnet-5.</value>
+    <value>Nom du modèle pour l&apos;assistant IA de l&apos;espace de travail, par ex. claude-sonnet-5.</value>
   </data>
   <data name="Ollama API base URL for generating document and query embeddings (e.g. https://ollama.example.com). /api/embed is appended automatically." xml:space="preserve">
-    <value>URL de base de l'API Ollama pour générer des embeddings de documents et de requêtes (par ex. https://ollama.example.com). /api/embed est ajouté automatiquement.</value>
+    <value>URL de base de l&apos;API Ollama pour générer des embeddings de documents et de requêtes (par ex. https://ollama.example.com). /api/embed est ajouté automatiquement.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo du projet</value>
@@ -111,34 +112,34 @@
     <value>Nom du projet</value>
   </data>
   <data name="Show Contract Header" xml:space="preserve">
-    <value>Afficher l'en-tête du contrat</value>
+    <value>Afficher l&apos;en-tête du contrat</value>
   </data>
   <data name="System prompt for the AI editor assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>Invite système pour l'assistant d'édition IA. Utilisez {documentTitle} et {documentContentLength} comme espaces réservés.</value>
+    <value>Invite système pour l&apos;assistant d&apos;édition IA. Utilisez {documentTitle} et {documentContentLength} comme espaces réservés.</value>
   </data>
   <data name="System prompt for the AI workspace assistant. Use {documentTitle} and {documentContentLength} as placeholders." xml:space="preserve">
-    <value>Invite système pour l'assistant d'espace de travail IA. Utilisez {documentTitle} et {documentContentLength} comme espaces réservés.</value>
+    <value>Invite système pour l&apos;assistant d&apos;espace de travail IA. Utilisez {documentTitle} et {documentContentLength} comme espaces réservés.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Le numéro de licence ICP pour les utilisateurs du continent chinois. Laissez vide pour masquer.</value>
   </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
-    <value>L'URL de l'entreprise ou du projet. Par exemple : https://www.aiursoft.com</value>
+    <value>L&apos;URL de l&apos;entreprise ou du projet. Par exemple : https://www.aiursoft.com</value>
   </data>
   <data name="The address of the company or project." xml:space="preserve">
-    <value>L'adresse de la société ou du projet.</value>
+    <value>L&apos;adresse de la société ou du projet.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
-    <value>Le nom de marque de l'entreprise ou du projet. Par exemple : Aiursoft.</value>
+    <value>Le nom de marque de l&apos;entreprise ou du projet. Par exemple : Aiursoft.</value>
   </data>
   <data name="The email address of the company or project." xml:space="preserve">
-    <value>L'adresse e-mail de l'entreprise ou du projet.</value>
+    <value>L&apos;adresse e-mail de l&apos;entreprise ou du projet.</value>
   </data>
   <data name="The logo of the contract displayed in the header. Support jpg and png. Separate from system logo." xml:space="preserve">
     <value>Logo du contrat affiché dans l’en-tête. Formats JPG et PNG pris en charge. Indépendant du logo système.</value>
   </data>
   <data name="The logo of the contract displayed in the header. Support jpg, png, svg. Separate from system logo." xml:space="preserve">
-    <value>Le logo du contrat affiché dans l'en-tête. Formats pris en charge : jpg, png, svg. Distinct du logo du système.</value>
+    <value>Le logo du contrat affiché dans l&apos;en-tête. Formats pris en charge : jpg, png, svg. Distinct du logo du système.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg and png." xml:space="preserve">
     <value>Le logo du projet affiché dans la barre de navigation et le pied de page. Formats JPG et PNG pris en charge.</value>
@@ -147,16 +148,16 @@
     <value>Le logo du projet affiché dans la barre de navigation et le pied de page. Prise en charge des formats jpg, png et svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>Le nom du projet affiché dans l'interface utilisateur.</value>
+    <value>Le nom du projet affiché dans l&apos;interface utilisateur.</value>
   </data>
   <data name="The phone number of the company or project." xml:space="preserve">
-    <value>Le numéro de téléphone de l'entreprise ou du projet.</value>
+    <value>Le numéro de téléphone de l&apos;entreprise ou du projet.</value>
   </data>
   <data name="The postcode of the company or project." xml:space="preserve">
-    <value>Le code postal de l'entreprise ou du projet.</value>
+    <value>Le code postal de l&apos;entreprise ou du projet.</value>
   </data>
   <data name="Whether to show the contract header (Logo, address, etc.) in the contract view." xml:space="preserve">
-    <value>Afficher ou non l'en-tête du contrat (logo, adresse, etc.) dans la vue du contrat.</value>
+    <value>Afficher ou non l&apos;en-tête du contrat (logo, adresse, etc.) dans la vue du contrat.</value>
   </data>
 
 </root>
