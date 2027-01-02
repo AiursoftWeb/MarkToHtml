@@ -1,7 +1,10 @@
 using System.Net;
 using System.Text;
+using System.Text.Json;
 using Aiursoft.MarkToHtml.Configuration;
+using Aiursoft.MarkToHtml.Controllers;
 using Aiursoft.MarkToHtml.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
@@ -161,5 +164,56 @@ public class TtsServiceTests
         Assert.IsTrue(result.Count > 0);
         var recombined = string.Join("", result);
         Assert.AreEqual(text, recombined);
+    }
+
+    [TestMethod]
+    public async Task TtsController_Voices_OmitsInternalFileMetadata()
+    {
+        var jsonResponse = "[{\"name\":\"broadcasting\",\"filename\":\"/internal/voices/secret-model.onnx\",\"size_kb\":4567.8}]";
+        using var fakeResponse = new HttpResponseMessage(HttpStatusCode.OK);
+        fakeResponse.Content = new StringContent(jsonResponse, Encoding.UTF8, "application/json");
+        using var httpClient = new HttpClient(new FakeHttpMessageHandler(fakeResponse));
+        var settings = Options.Create(new TtsSettings { BaseUrl = "http://tts.local", ApiToken = "token" });
+        var service = new TtsService(new FakeHttpClientFactory(httpClient), settings, NullLogger<TtsService>.Instance);
+        using var controller = new TtsController(service, settings, NullLogger<TtsController>.Instance);
+
+        var actionResult = await controller.Voices();
+        var contentResult = actionResult as ContentResult;
+        Assert.IsNotNull(contentResult);
+        var body = contentResult.Content ?? string.Empty;
+        Assert.Contains("broadcasting", body);
+        Assert.DoesNotContain("secret-model.onnx", body);
+        Assert.DoesNotContain("filename", body, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("sizeKb", body, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [TestMethod]
+    public async Task TtsController_UpstreamError_DoesNotLeakUpstreamBodyOrException()
+    {
+        const string internalSecret = "INTERNAL_UPSTREAM_STACKTRACE_AND_KEY_999";
+        using var voicesFailure = new HttpResponseMessage(HttpStatusCode.InternalServerError);
+        voicesFailure.Content = new StringContent(internalSecret, Encoding.UTF8, "text/plain");
+        using var voicesClient = new HttpClient(new FakeHttpMessageHandler(voicesFailure));
+        var settings = Options.Create(new TtsSettings { BaseUrl = "http://tts.local", ApiToken = "token" });
+        var voicesService = new TtsService(new FakeHttpClientFactory(voicesClient), settings, NullLogger<TtsService>.Instance);
+        using var voicesController = new TtsController(voicesService, settings, NullLogger<TtsController>.Instance);
+
+        var voicesResult = await voicesController.Voices() as ObjectResult;
+        Assert.IsNotNull(voicesResult);
+        Assert.AreEqual(502, voicesResult.StatusCode);
+        var voicesPayload = JsonSerializer.Serialize(voicesResult.Value);
+        Assert.DoesNotContain(internalSecret, voicesPayload);
+
+        using var speechFailure = new HttpResponseMessage(HttpStatusCode.InternalServerError);
+        speechFailure.Content = new StringContent(internalSecret, Encoding.UTF8, "text/plain");
+        using var speechClient = new HttpClient(new FakeHttpMessageHandler(speechFailure));
+        var speechService = new TtsService(new FakeHttpClientFactory(speechClient), settings, NullLogger<TtsService>.Instance);
+        using var speechController = new TtsController(speechService, settings, NullLogger<TtsController>.Instance);
+
+        var speechResult = await speechController.Speech("Hello world", "broadcasting", "mp3", 1.0f) as ObjectResult;
+        Assert.IsNotNull(speechResult);
+        Assert.AreEqual(502, speechResult.StatusCode);
+        var speechPayload = JsonSerializer.Serialize(speechResult.Value);
+        Assert.DoesNotContain(internalSecret, speechPayload);
     }
 }

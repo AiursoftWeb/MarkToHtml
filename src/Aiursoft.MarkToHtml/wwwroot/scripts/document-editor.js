@@ -273,18 +273,21 @@
         }
 
         // --- Read Aloud (TTS) ---
-        new TtsPlayer({
-            button: document.getElementById('read-aloud-button'),
-            voiceSelect: document.getElementById('voice-select'),
-            getText: () => (document.getElementById('printable-area')?.textContent || '').trim(),
-            labels: {
-                play: iconLabel('volume-2', 'play'),
-                pause: iconLabel('pause', 'pause'),
-                resume: iconLabel('volume-2', 'resume')
-            },
-            playingClass: 'btn-primary',
-            idleClass: 'btn-white'
-        });
+        const readAloudButton = document.getElementById('read-aloud-button');
+        if (readAloudButton && typeof TtsPlayer !== 'undefined') {
+            new TtsPlayer({
+                button: readAloudButton,
+                voiceSelect: document.getElementById('voice-select'),
+                getText: () => (document.getElementById('printable-area')?.textContent || '').trim(),
+                labels: {
+                    play: iconLabel('volume-2', 'play'),
+                    pause: iconLabel('pause', 'pause'),
+                    resume: iconLabel('volume-2', 'resume')
+                },
+                playingClass: 'btn-primary',
+                idleClass: 'btn-white'
+            });
+        }
 
         // --- Public Link Copy ---
         const cpLink = document.getElementById('copy-link-button');

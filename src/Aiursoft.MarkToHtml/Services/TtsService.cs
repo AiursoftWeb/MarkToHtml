@@ -6,7 +6,7 @@ using Microsoft.Extensions.Options;
 
 namespace Aiursoft.MarkToHtml.Services;
 
-public record VoiceItem(string Name, string Filename, double SizeKb);
+public record VoiceItem(string Name);
 
 public class TtsService(
     IHttpClientFactory httpClientFactory,

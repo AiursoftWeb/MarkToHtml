@@ -56,8 +56,8 @@ class TtsPlayer {
 
         if (this.button) {
             this.button.addEventListener('click', () => this.toggle());
+            this._loadVoices();
         }
-        this._loadVoices();
     }
 
     // ---- public API ----
@@ -182,8 +182,15 @@ class TtsPlayer {
         var voice = this.voiceSelect ? this.voiceSelect.value : '';
         if (voice) formData.append('voice', voice);
 
+        var csrfInput = document.querySelector('input[name="__RequestVerificationToken"]');
+        var csrfToken = csrfInput ? csrfInput.value : '';
+        if (csrfToken) {
+            formData.append('__RequestVerificationToken', csrfToken);
+        }
+
         var response = await fetch('/tts/speech', {
             method: 'POST',
+            headers: csrfToken ? { RequestVerificationToken: csrfToken } : undefined,
             body: formData,
             signal: this.abortController ? this.abortController.signal : undefined
         });

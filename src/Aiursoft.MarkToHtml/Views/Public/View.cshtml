@@ -4,7 +4,7 @@
 @model Aiursoft.MarkToHtml.Models.PublicViewModels.PublicDocumentViewModel
 @inject Microsoft.Extensions.Options.IOptions<TtsSettings> TtsOptions
 @{
-    var ttsEnabled = !string.IsNullOrWhiteSpace(TtsOptions.Value.ApiToken);
+    var ttsEnabled = User.Identity?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(TtsOptions.Value.ApiToken);
 }
 
 @* --- Metadata Section --- *@
@@ -66,6 +66,7 @@
                         </button>
                         @if (ttsEnabled)
                         {
+                            <span class="d-none">@Html.AntiForgeryToken()</span>
                             <button type="button" id="read-aloud-button" class="btn btn-sm btn-outline-secondary"
                                 title="@Localizer["Read Aloud"]">
                                 <i class="align-middle" data-lucide="volume-2"></i> <span
@@ -153,6 +154,9 @@
             });
         }
 
+        @if (ttsEnabled)
+        {
+            <text>
         // 3. Read Aloud (TTS)
         new TtsPlayer({
             button: document.getElementById('read-aloud-button'),
@@ -166,6 +170,8 @@
             playingClass: 'btn-primary',
             idleClass: 'btn-outline-secondary'
         });
+            </text>
+        }
 
     });
 </script>
@@ -214,7 +220,10 @@
     {
         <script src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
     }
-    <script src="~/scripts/tts-player.js" asp-append-version="true"></script>
+    @if (ttsEnabled)
+    {
+        <script src="~/scripts/tts-player.js" asp-append-version="true"></script>
+    }
     <script src="~/scripts/public-source-copy.js" asp-append-version="true" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
